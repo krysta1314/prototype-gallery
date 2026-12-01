@@ -11,7 +11,7 @@ import { OA_WRAP } from "../../../(v1.13)/site/oa/kit";
 import { GuidePage } from "../../../(v1.13)/site/learn/LearnTemplate";
 import { TUTORIALS, YOUTUBE } from "./content";
 import { TutorialsHub, YouTubePlayer } from "./Hub";
-import { clock, videoLd, videoOf, watchUrl } from "./videos";
+import { clock, hasVideo, videoLd, videoOf, watchUrl } from "./videos";
 
 const BASE = "/prototypes/site/tutorials";
 
@@ -45,7 +45,7 @@ export function TutorialsShell({ slug }: { slug?: string }) {
           {video && (
             <section className="bg-black pt-8 text-white">
               <div className={OA_WRAP}>
-                {video.youtubeId ? (
+                {hasVideo(video) ? (
                   <div className="grid gap-x-10 gap-y-6 lg:grid-cols-[1.4fr_0.6fr]">
                     <div>
                       <YouTubePlayer v={video} />
@@ -58,10 +58,17 @@ export function TutorialsShell({ slug }: { slug?: string }) {
                         <ol className="mt-4 space-y-2 text-[14.5px]">
                           {video.chapters.map(([t, name]) => (
                             <li key={t}>
-                              <a href={`${watchUrl(video)}&t=${t}s`} target="_blank" rel="noopener noreferrer" className="group flex gap-3 text-white/85 hover:text-white">
-                                <span className="w-10 shrink-0 font-semibold tabular-nums text-[#FF744D]">{clock(t)}</span>
-                                <span className="group-hover:underline">{name}</span>
-                              </a>
+                              {watchUrl(video) ? (
+                                <a href={`${watchUrl(video)}&t=${t}s`} target="_blank" rel="noopener noreferrer" className="group flex gap-3 text-white/85 hover:text-white">
+                                  <span className="w-10 shrink-0 font-semibold tabular-nums text-[#FF744D]">{clock(t)}</span>
+                                  <span className="group-hover:underline">{name}</span>
+                                </a>
+                              ) : (
+                                <span className="flex gap-3 text-white/85">
+                                  <span className="w-10 shrink-0 font-semibold tabular-nums text-[#FF744D]">{clock(t)}</span>
+                                  <span>{name}</span>
+                                </span>
+                              )}
                             </li>
                           ))}
                         </ol>

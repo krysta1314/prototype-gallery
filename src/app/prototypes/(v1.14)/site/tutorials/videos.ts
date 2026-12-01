@@ -32,6 +32,11 @@ export type TutorialVideo = {
   /** 第几期。第二期的视频还没排期：有教程页的显示「Written guide」,没有的不上首页 */
   phase: 1 | 2;
   youtubeId?: string;
+  /** 成片做好、YouTube 还没发布时先放 BuzzVideo 上的 mp4(2026-12-01 Monica:「现在就放，之后 YouTube 发布之后有链接我们就换上」)。
+      填了 youtubeId 后自动改用 YouTube 播放器，这两项可以留着不删 */
+  videoUrl?: string;
+  /** 本期的 YouTube 封面(满屏品牌橙风格，每期单独做)。没发布前卡片和播放器用它，发布后用 YouTube 上的封面 */
+  poster?: string;
   published?: string;
   duration?: number;
   chapters?: [number, string][];
@@ -121,6 +126,21 @@ export const VIDEOS: TutorialVideo[] = [
     category: "start",
     startHere: 2,
     phase: 1,
+    videoUrl: "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-01/385974355290546176.mp4",
+    poster: "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-01/385985581462642688.jpg",
+    duration: 205,
+    // 章节按成片时间线(film/tl.js 每句旁白的起点);发布时 YouTube 描述里的时间戳照抄这份
+    chapters: [
+      [0, "What you'll make"],
+      [17, "Upload your photo"],
+      [42, "Pick a model"],
+      [58, "Write the motion prompt"],
+      [103, "Model settings"],
+      [136, "Generate"],
+      [140, "Why longer clips drift"],
+      [165, "Fix a result"],
+      [180, "Use it for ads"],
+    ],
     cover: cover("IMAGE", "TO VIDEO", "cream", 2),
   },
   // ── AI models ──
@@ -370,7 +390,9 @@ export const VIDEOS: TutorialVideo[] = [
 export const TRAILER = VIDEOS.find((v) => v.id === "trailer")!;
 export const videoOf = (slug: string) => VIDEOS.find((v) => v.slug === slug);
 export const watchUrl = (v: TutorialVideo) => (v.youtubeId ? `https://www.youtube.com/watch?v=${v.youtubeId}` : undefined);
-export const thumbUrl = (v: TutorialVideo) => (v.youtubeId ? `https://i.ytimg.com/vi/${v.youtubeId}/maxresdefault.jpg` : undefined);
+export const thumbUrl = (v: TutorialVideo) => (v.youtubeId ? `https://i.ytimg.com/vi/${v.youtubeId}/maxresdefault.jpg` : v.poster);
+/** 页面上能看这条视频了(YouTube 已发布，或先放了 BuzzVideo 上的 mp4) */
+export const hasVideo = (v: TutorialVideo) => !!(v.youtubeId || v.videoUrl);
 export const embedUrl = (v: TutorialVideo) => (v.youtubeId ? `https://www.youtube-nocookie.com/embed/${v.youtubeId}` : undefined);
 /** 3:07 这种显示用时长 */
 export const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;

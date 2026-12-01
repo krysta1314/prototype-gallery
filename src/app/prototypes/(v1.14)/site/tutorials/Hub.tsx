@@ -18,12 +18,12 @@ import { Space_Grotesk } from "@/app/fonts/google/space-grotesk";
 import type { OnLink } from "../../../(v1.13)/site-nav/SiteNavHeader";
 import { SIGNUP_CREDITS } from "../../../(v1.13)/site/tools/credits";
 import { TUTORIALS } from "./content";
-import { CATEGORIES, CHANNEL_URL, TRAILER, VIDEOS, clock, embedUrl, thumbUrl, videoLd, watchUrl, type Category, type TutorialVideo } from "./videos";
+import { CATEGORIES, CHANNEL_URL, TRAILER, VIDEOS, clock, embedUrl, hasVideo, thumbUrl, videoLd, watchUrl, type Category, type TutorialVideo } from "./videos";
 
 const BASE = "/prototypes/site/tutorials";
 const SITE = "https://buzzvideo.ai/tutorials";
 const HOST = "/prototypes/site/tutorials/host";
-const WRAP = "mx-auto w-full max-w-[1200px] px-4 sm:px-6";
+const WRAP = "mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10"; // 2026-12-01 Monica:正文再宽一点(原 1200)
 const DISPLAY = { fontFamily: "var(--font-grotesk), ui-sans-serif, system-ui, sans-serif" } as const;
 const H2 = "text-[24px] font-medium uppercase leading-[1.1] tracking-[0.01em] text-white [text-wrap:balance] md:text-[28px]";
 const BTN =
@@ -39,6 +39,8 @@ const stepsOf = (slug?: string) => TUTORIALS.find((t) => t.slug === slug)?.howto
 const LESSONS = VIDEOS.filter((v) => v.id !== "trailer");
 const LINKED = LESSONS.filter((v) => v.slug);
 const START = LESSONS.filter((v) => v.startHere).sort((a, b) => a.startHere! - b.startHere!);
+/* 置顶播放器：预告片还没做好时，先放第一条已经能看的新手教程(2026-12-01 第一条 Image to Video 成片先上) */
+const FEATURED = hasVideo(TRAILER) ? TRAILER : (START.find(hasVideo) ?? TRAILER);
 
 /* FAQ 问句照真实搜索说法写(第一期调研的 YouTube 联想词 + GEO 问题);答案第一句直接回答，只写核实过的事实 */
 const FAQ = [
@@ -80,7 +82,7 @@ function ld() {
 /* ── 封面：发布后用 YouTube 封面;发布前用代码画的(两行大字 + 主持人表情) ── */
 function Cover({ v, priority = false }: { v: TutorialVideo; priority?: boolean }) {
   const yt = thumbUrl(v);
-  const badge = v.youtubeId ? (v.duration ? clock(v.duration) : undefined) : v.phase === 1 ? "Coming soon" : "Written guide";
+  const badge = hasVideo(v) ? (v.duration ? clock(v.duration) : undefined) : v.phase === 1 ? "Coming soon" : "Written guide";
   if (yt)
     return (
       <div className="relative aspect-video overflow-hidden rounded-[14px] bg-black">
@@ -107,7 +109,13 @@ function Cover({ v, priority = false }: { v: TutorialVideo; priority?: boolean }
 export function YouTubePlayer({ v }: { v: TutorialVideo }) {
   const [on, setOn] = useState(false);
   const src = embedUrl(v);
-  if (!src) return <Cover v={v} priority />;
+  if (!src && !v.videoUrl) return <Cover v={v} priority />;
+  if (on && !src)
+    return (
+      <div className="aspect-video overflow-hidden rounded-[14px] bg-black">
+        <video src={v.videoUrl} poster={v.poster} controls autoPlay playsInline className="size-full" aria-label={v.title} />
+      </div>
+    );
   if (on)
     return (
       <div className="aspect-video overflow-hidden rounded-[14px] bg-black">
@@ -232,12 +240,19 @@ export function TutorialsHub({ onLink }: { onLink: OnLink }) {
           <section>
             <div className={`${WRAP} grid gap-x-10 gap-y-10 lg:grid-cols-[1.25fr_0.75fr]`}>
               <div>
-                <YouTubePlayer v={TRAILER} />
-                <p className="mt-4 text-[17px] font-semibold tracking-[-0.01em]">{TRAILER.title}</p>
-                <p className="mt-1.5 max-w-[40rem] text-[14.5px] leading-relaxed text-white/60">{TRAILER.blurb}</p>
-                <a href={watchUrl(TRAILER) ?? CHANNEL_URL} onClick={watchUrl(TRAILER) ? undefined : youtube} target={watchUrl(TRAILER) ? "_blank" : undefined} rel="noopener noreferrer" className="group mt-3 inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#FF744D] hover:underline">
-                  {watchUrl(TRAILER) ? "Watch on YouTube" : "Subscribe on YouTube"} <ArrowUpRight className="size-4" aria-hidden />
-                </a>
+                <YouTubePlayer v={FEATURED} />
+                <p className="mt-4 text-[17px] font-semibold tracking-[-0.01em]">{FEATURED.title}</p>
+                <p className="mt-1.5 max-w-[40rem] text-[14.5px] leading-relaxed text-white/60">{FEATURED.blurb}</p>
+                <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2">
+                  {FEATURED.slug && (
+                    <a href={`${BASE}/${FEATURED.slug}`} className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#FF744D] hover:underline">
+                      Read the written guide <ArrowRight className="size-4" aria-hidden />
+                    </a>
+                  )}
+                  <a href={watchUrl(FEATURED) ?? CHANNEL_URL} onClick={watchUrl(FEATURED) ? undefined : youtube} target={watchUrl(FEATURED) ? "_blank" : undefined} rel="noopener noreferrer" className="group inline-flex items-center gap-1.5 text-[14.5px] font-medium text-[#FF744D] hover:underline">
+                    {watchUrl(FEATURED) ? "Watch on YouTube" : "Subscribe on YouTube"} <ArrowUpRight className="size-4" aria-hidden />
+                  </a>
+                </div>
               </div>
               <div>
                 <h2 className={H2} style={DISPLAY}>
@@ -255,7 +270,7 @@ export function TutorialsHub({ onLink }: { onLink: OnLink }) {
                             </span>
                             <span className="min-w-0 flex-1">
                               <span className="block text-[15.5px] font-semibold leading-snug transition-colors duration-200 group-hover:text-[#FF744D]">{v.title}</span>
-                              <span className="mt-0.5 block text-[13px] text-white/45">{v.slug ? `${stepsOf(v.slug)} steps` : "Coming soon"}</span>
+                              <span className="mt-0.5 block text-[13px] text-white/45">{v.slug ? `${hasVideo(v) && v.duration ? `${clock(v.duration)} video · ` : ""}${stepsOf(v.slug)} steps` : "Coming soon"}</span>
                             </span>
                             {v.slug && <ArrowRight className="size-4 shrink-0 text-white/40 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden />}
                           </>
