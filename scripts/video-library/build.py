@@ -85,11 +85,12 @@ def add(fid, cat, title, versions, desc='', order=0):
 # ---------------- YouTube 教程（官网教程中心 / YouTube 频道，主持人 Chloe） ----------------
 YT_TUTORIALS = [
     ('01_image-to-video', '01_Image-to-Video-Beginner-Tutorial', 'Image to Video AI: Beginner Tutorial', '图生视频入门：在 Marketing Agent 页传图、选 Seedance 2.5、写 prompt、设置、生成，讲清为什么长片子会跑偏'),
+    ('02_ai-ugc-ads', '02_AI-UGC-Ads-That-Look-Real', 'How to Make AI UGC Ads That Look Real', 'AI UGC 广告：从 Use Cases → UGC Ads 进入，一张产品照，按「谁、在哪、怎么拍、光、说什么」五步写 prompt，选 Seedance 2.5，换钩子和换人做变体，三个常见错误'),
 ]
 for i, (d, name, title, desc) in enumerate(YT_TUTORIALS):
     f = D('BuzzVideo教程工程/02-视频', d, '成片', name + '.mp4')
     if os.path.exists(f):
-        add('yt-tutorial-' + d[:2], '教程', f'YouTube {d[:2]} · {title}', [version('最新版', [fmeta(f, '1080p 成片')])], desc, -10 + i)
+        add('yt-tutorial-' + d[:2], 'YouTube', f'YouTube {d[:2]} · {title}', [version('最新版', [fmeta(f, '1080p 成片')])], desc, -10 + i)
 
 # ---------------- 宣讲片 ----------------
 TALKS = [

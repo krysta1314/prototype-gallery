@@ -11,13 +11,12 @@ import data from "./assets.json";
 type Asset = {
   id: string; url: string; type: "image" | "video" | "audio"; ext: string; date: string;
   projects: string[]; labels: string[]; prompt: string; model: string; mode: string;
-  ratio: string; res: string; dur: number | null; cost: number | null; sources: string[]; used: string[];
+  ratio: string; res: string; dur: number | null; cost: number | null; sources: string[]; used: string[]; w?: number; h?: number;
 };
 const ALL = (data as unknown as { generated: string; assets: Asset[] }).assets;
 const GENERATED = (data as unknown as { generated: string }).generated;
 
 const FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif';
-const PAGE = 72;
 const TYPES = [
   { v: "all", label: "全部" },
   { v: "image", label: "图片" },
@@ -50,7 +49,7 @@ function useCopy() {
 }
 
 /** 进入视口才加载的视频首帧；悬停播放。 */
-function VideoThumb({ url }: { url: string }) {
+function VideoThumb({ url, onRatio }: { url: string; onRatio?: (r: number) => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
   useEffect(() => {
@@ -69,20 +68,46 @@ function VideoThumb({ url }: { url: string }) {
       loop
       playsInline
       className="size-full object-cover"
+      onLoadedMetadata={(e) => { const v = e.currentTarget; if (v.videoWidth && v.videoHeight) onRatio?.(v.videoWidth / v.videoHeight); }}
       onMouseEnter={(e) => void e.currentTarget.play().catch(() => {})}
       onMouseLeave={(e) => e.currentTarget.pause()}
     />
   );
 }
 
-function Tile({ a, onOpen }: { a: Asset; onOpen: () => void }) {
+/** 素材本身的宽高比(宽/高)。清单里的 ratio 形如 16:9、9x16、1x1;没有就等加载后量 */
+const parseRatio = (r: string) => {
+  const m = /(\d+(?:\.\d+)?)\s*[:x×]\s*(\d+(?:\.\d+)?)/i.exec(r || "");
+  return m ? Number(m[1]) / Number(m[2]) : 0;
+};
+const ratioOf = (a: Asset) => (a.w && a.h ? a.w / a.h : parseRatio(a.ratio));
+
+/* 2026-12-01 Monica:「不要瀑布流，按照尺寸来分组」——每组内卡片同一比例、整齐网格。宽高由 scripts/material-library/dims.py 量好写进清单 */
+const GROUPS = [
+  { key: "9x16", name: "竖版 9:16", ratio: 9 / 16, min: 170, test: (r: number) => r > 0 && r < 0.62 },
+  { key: "3x4", name: "竖版 3:4 · 4:5", ratio: 4 / 5, min: 190, test: (r: number) => r >= 0.62 && r < 0.9 },
+  { key: "1x1", name: "方形 1:1", ratio: 1, min: 200, test: (r: number) => r >= 0.9 && r < 1.12 },
+  { key: "4x3", name: "横版 4:3 · 3:2", ratio: 4 / 3, min: 240, test: (r: number) => r >= 1.12 && r < 1.6 },
+  { key: "16x9", name: "横版 16:9", ratio: 16 / 9, min: 280, test: (r: number) => r >= 1.6 && r < 2 },
+  { key: "wide", name: "超宽横幅", ratio: 21 / 9, min: 340, test: (r: number) => r >= 2 },
+  { key: "audio", name: "音频", ratio: 2, min: 220, test: () => false },
+  { key: "other", name: "尺寸未知", ratio: 1, min: 200, test: () => false },
+] as const;
+const groupOf = (a: Asset) => {
+  if (a.type === "audio") return "audio";
+  const r = ratioOf(a);
+  return GROUPS.find((g) => g.test(r))?.key ?? "other";
+};
+const GROUP_PAGE = 36;
+
+function Tile({ a, onOpen, ratio }: { a: Asset; onOpen: () => void; ratio: number }) {
   const [broken, setBroken] = useState(false);
   return (
     <button
       onClick={onOpen}
       className="group relative block w-full overflow-hidden rounded-xl bg-[#F7F7F7] text-left outline-none transition-shadow duration-150 focus-visible:ring-2 focus-visible:ring-[#FF5E1A] focus-visible:ring-offset-2"
     >
-      <div className="relative aspect-[4/5] w-full overflow-hidden">
+      <div className="relative w-full overflow-hidden" style={{ aspectRatio: String(ratio) }}>
         {broken ? (
           <div className="flex size-full items-center justify-center text-[12px] text-[#9E9E9E]">链接打不开</div>
         ) : a.type === "image" ? (
@@ -208,9 +233,9 @@ export default function AssetLibrary() {
   const [project, setProject] = useState("all");
   const [model, setModel] = useState("all");
   const [sort, setSort] = useState<"new" | "old">("new");
-  const [limit, setLimit] = useState(PAGE);
+  const [size, setSize] = useState<string>("all");
+  const [moreState, setMoreState] = useState<{ key: string; n: Record<string, number> }>({ key: "", n: {} });
   const [openId, setOpenId] = useState<string | null>(null);
-  const more = useRef<HTMLDivElement>(null);
 
   const projects = useMemo(() => {
     const c = new Map<string, number>();
@@ -233,14 +258,14 @@ export default function AssetLibrary() {
     return sort === "new" ? r : [...r].reverse();
   }, [q, type, project, model, sort]);
 
-  useEffect(() => setLimit(PAGE), [q, type, project, model, sort]);
-  useEffect(() => {
-    const el = more.current;
-    if (!el) return;
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setLimit((n) => n + PAGE)), { rootMargin: "600px" });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [shown.length]);
+  // 每组已展开的数量；筛选条件一变就回到默认(用 key 对比，不在 effect 里 setState)
+  const filterKey = [q, type, project, model, sort, size].join("|");
+  const more = moreState.key === filterKey ? moreState.n : {};
+  const grouped = useMemo(() => {
+    const m = new Map<string, Asset[]>();
+    shown.forEach((a) => { const k = groupOf(a); (m.get(k) ?? m.set(k, []).get(k)!).push(a); });
+    return GROUPS.map((g) => ({ ...g, items: m.get(g.key) ?? [] })).filter((g) => g.items.length);
+  }, [shown]);
 
   const openIdx = openId ? shown.findIndex((a) => a.id === openId) : -1;
   const step = useCallback((d: number) => {
@@ -256,7 +281,7 @@ export default function AssetLibrary() {
 
   return (
     <div className="min-h-screen bg-white text-[#250B03]" style={{ fontFamily: FONT }}>
-      <header className="mx-auto max-w-[1400px] px-6 pb-5 pt-10">
+      <header className="px-4 pb-5 pt-10">
         <h1 className="text-[28px] font-bold tracking-tight">素材库</h1>
         <p className="mt-2 max-w-3xl text-[14px] leading-relaxed text-[#6F6C6C]">
           用 BuzzVideo 生成过的 {counts.image.toLocaleString()} 张图片、{counts.video.toLocaleString()} 条视频、{counts.audio.toLocaleString()} 段音频都在这里，全部带 BuzzVideo 链接，可以直接放进页面或视频里用。
@@ -266,7 +291,7 @@ export default function AssetLibrary() {
       </header>
 
       <div className="sticky top-0 z-20 border-y border-[#E8E8E8] bg-white/95 backdrop-blur">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-2 px-6 py-2.5">
+        <div className="flex flex-wrap items-center gap-2 px-4 py-2.5">
           <label className="relative flex min-w-[260px] flex-1 items-center">
             <Search className="pointer-events-none absolute left-3 size-4 text-[#9E9E9E]" />
             <input
@@ -299,7 +324,7 @@ export default function AssetLibrary() {
         </div>
       </div>
 
-      <main className="mx-auto max-w-[1400px] px-6 pb-20 pt-4">
+      <main className="px-4 pb-20 pt-4">
         <div className="mb-3 flex items-center gap-3 text-[12px] text-[#6F6C6C]">
           <span>{filtered ? `找到 ${shown.length.toLocaleString()} 个` : `共 ${ALL.length.toLocaleString()} 个`}</span>
           {filtered && (
@@ -317,11 +342,37 @@ export default function AssetLibrary() {
             </p>
           </div>
         ) : (
-          <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(168px,1fr))]">
-            {shown.slice(0, limit).map((a) => <Tile key={a.id} a={a} onOpen={() => setOpenId(a.id)} />)}
-          </div>
+          <>
+            <div className="mb-5 flex flex-wrap gap-1.5">
+              {[{ key: "all", name: "全部尺寸", n: shown.length }, ...grouped.map((g) => ({ key: g.key as string, name: g.name as string, n: g.items.length }))].map((c) => (
+                <button key={c.key} onClick={() => setSize(c.key)}
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12px] transition-colors duration-150 ${size === c.key ? "border-[#250B03] bg-[#250B03] font-semibold text-white" : "border-[#E8E8E8] bg-white text-[#250B03] hover:bg-[#F7F7F7]"}`}>
+                  {c.name}<span className={size === c.key ? "text-white/70" : "text-[#9E9E9E]"}>{c.n.toLocaleString()}</span>
+                </button>
+              ))}
+            </div>
+            {grouped.filter((g) => size === "all" || g.key === size).map((g) => {
+              const n = more[g.key] ?? (size === "all" ? GROUP_PAGE / 3 : GROUP_PAGE * 2);
+              return (
+                <section key={g.key} className="mb-10">
+                  <div className="mb-3 flex items-baseline gap-2">
+                    <h2 className="text-[16px] font-bold">{g.name}</h2>
+                    <span className="text-[12px] text-[#6F6C6C]">{g.items.length.toLocaleString()} 个</span>
+                  </div>
+                  <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${g.min}px, 1fr))` }}>
+                    {g.items.slice(0, n).map((a) => <Tile key={a.id} a={a} ratio={g.ratio} onOpen={() => setOpenId(a.id)} />)}
+                  </div>
+                  {n < g.items.length && (
+                    <button onClick={() => setMoreState({ key: filterKey, n: { ...more, [g.key]: n + GROUP_PAGE * 2 } })}
+                      className="mt-4 inline-flex h-9 items-center rounded-md border border-[#E8E8E8] bg-white px-4 text-[13px] font-medium text-[#250B03] transition-colors duration-150 hover:bg-[#F7F7F7]">
+                      再显示 {Math.min(GROUP_PAGE * 2, g.items.length - n)} 个（还有 {(g.items.length - n).toLocaleString()} 个）
+                    </button>
+                  )}
+                </section>
+              );
+            })}
+          </>
         )}
-        {limit < shown.length && <div ref={more} className="py-8 text-center text-[12px] text-[#6F6C6C]">正在加载更多…</div>}
       </main>
 
       {openIdx >= 0 && <Detail a={shown[openIdx]} onClose={close} onStep={step} pos={`第 ${openIdx + 1} / ${shown.length} 个`} />}

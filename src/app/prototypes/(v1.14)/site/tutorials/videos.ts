@@ -177,13 +177,28 @@ export const VIDEOS: TutorialVideo[] = [
   // ── Ads and UGC ──
   {
     id: "ai-ugc-ads",
-    minutes: [7, 9],
+    minutes: [5, 6],
     slug: "ai-ugc-video",
     title: "How to Make AI UGC Ads That Look Real (Full Tutorial)",
-    blurb: "Start from UGC Avatar with one product photo, describe the creator and the hook, and get a creator-style 9:16 ad for TikTok and Reels with script and voice.",
+    blurb: "Start from UGC Ads with one product photo, describe the creator, the room and the hook, pick the model and get a creator-style 9:16 ad for TikTok and Reels.",
     category: "ads",
     startHere: 3,
     phase: 1,
+    videoUrl: "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-01/386120460670132224.mp4",
+    poster: "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-01/386120466059812864.jpg",
+    duration: 322,
+    // 章节按成片时间线(02_ai-ugc-ads/film/tl.js 各章节卡的起点);发布时 YouTube 描述里的时间戳照抄这份
+    chapters: [
+      [0, "What you'll make"],
+      [28, "Why AI UGC looks fake"],
+      [54, "Step 1: Start from UGC Ads"],
+      [83, "Step 2: Write it like a real person"],
+      [170, "Step 3: Pick the model"],
+      [195, "The result"],
+      [233, "Change one thing"],
+      [270, "3 mistakes to avoid"],
+      [300, "Recap"],
+    ],
     cover: cover("AI UGC", "ADS", "orange", 6),
   },
   {

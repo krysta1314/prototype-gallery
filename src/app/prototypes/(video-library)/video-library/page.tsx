@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Clock, Download, Film, Layers, Play, Search, X, FolderOpen, Check, Copy } from "lucide-react";
 import data from "./library.json";
+import { HOST, KIT } from "./youtube-kit";
 
 const APPLE_FONT =
   '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif';
@@ -24,7 +25,7 @@ type FilmT = {
 };
 
 const FILMS = (data as { generated: string; films: FilmT[] }).films;
-const CATEGORIES = ["宣讲片", "模型宣传片", "产品 Demo", "教程", "产品内视频", "Enterprise 画布案例", "Skill 示例", "博客视频"];
+const CATEGORIES = ["YouTube", "宣讲片", "模型宣传片", "产品 Demo", "教程", "产品内视频", "Enterprise 画布案例", "Skill 示例", "博客视频"];
 
 const fmtSize = (b: number) => (b > 1e9 ? `${(b / 1e9).toFixed(2)} GB` : `${Math.max(1, Math.round(b / 1e6))} MB`);
 const fmtDur = (s: number | null) => (s == null ? "" : s >= 60 ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}` : `${Math.round(s)}s`);
@@ -111,7 +112,7 @@ export default function VideoLibrary() {
             )}
           </label>
           <div className="flex flex-wrap gap-1.5">
-            {["全部", ...CATEGORIES.filter((c) => counts[c])].map((c) => (
+            {["全部", ...CATEGORIES.filter((c) => counts[c] || c === "YouTube")].map((c) => (
               <button
                 key={c}
                 onClick={() => setCat(c)}
@@ -122,7 +123,7 @@ export default function VideoLibrary() {
                 }`}
               >
                 {c}
-                <span className={`ml-1.5 tabular-nums ${cat === c ? "text-white/80" : "text-[#9a9aab]"}`}>{c === "全部" ? FILMS.length : counts[c]}</span>
+                <span className={`ml-1.5 tabular-nums ${cat === c ? "text-white/80" : "text-[#9a9aab]"}`}>{c === "全部" ? FILMS.length : counts[c] ?? 0}</span>
               </button>
             ))}
           </div>
@@ -141,6 +142,8 @@ export default function VideoLibrary() {
             </div>
           </section>
         )}
+
+        {cat === "YouTube" && !q && <YouTubeKit />}
 
         {grouped.map(({ c, films }) => (
           <section key={c} className="pt-12">
@@ -353,5 +356,67 @@ function FilmDrawer({ f, onClose }: { f: FilmT; onClose: () => void }) {
         </aside>
       </div>
     </div>
+  );
+}
+
+/* YouTube 分类顶部：频道素材(主持人 Chloe 的样子、衣服、场景、封面姿势、出镜片段、声音)。数据在 youtube-kit.ts */
+function YouTubeKit() {
+  return (
+    <section className="pt-10">
+      <div className="flex items-baseline gap-3">
+        <h2 className="text-[clamp(22px,3vw,28px)] font-extrabold tracking-tight">频道素材</h2>
+        <span className="text-[13px] text-[#9a9aab]">做 YouTube 视频时直接拿这些当参考</span>
+      </div>
+      <div className="mt-5 grid gap-6 rounded-2xl border border-[#ececf1] bg-[#faf8f6] p-5 sm:grid-cols-[220px_1fr]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/video-library/youtube/host-front.jpg" alt="主持人 Chloe 正脸" className="aspect-[3/4] w-full rounded-xl object-cover" />
+        <div>
+          <div className="text-[12px] font-bold uppercase tracking-[0.12em] text-[#ff5e1a]">主持人</div>
+          <div className="mt-1 text-[24px] font-extrabold">{HOST.name}</div>
+          <p className="mt-1 text-[14px] text-[#6a6b7b]">{HOST.summary}</p>
+          <dl className="mt-4 grid gap-x-6 gap-y-2 text-[14px] sm:grid-cols-2">
+            {HOST.facts.map(([k, v]) => (
+              <div key={k} className="flex gap-3">
+                <dt className="w-10 shrink-0 font-semibold text-[#4a4b5c]">{k}</dt>
+                <dd className="text-[#1a1a2e]">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+      {KIT.map((g) => (
+        <div key={g.title} className="mt-10">
+          <h3 className="text-[17px] font-bold">{g.title}</h3>
+          <p className="mt-1 text-[13.5px] text-[#6a6b7b]">{g.desc}</p>
+          <div className={`mt-4 grid gap-4 ${g.cols ?? "grid-cols-3"}`}>
+            {g.items.map((it) => (
+              <figure key={it.src}>
+                {it.kind === "audio" ? (
+                  <audio src={it.src} controls preload="none" className="w-full max-w-md" />
+                ) : it.kind === "video" ? (
+                  <video src={`${it.src}#t=0.5`} controls preload="metadata" playsInline className="w-full rounded-xl bg-[#14151b]" style={{ aspectRatio: it.ratio }} />
+                ) : (
+                  <a href={it.src} target="_blank" rel="noopener noreferrer" className="block">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={it.src}
+                      alt={it.label}
+                      loading="lazy"
+                      className={`w-full rounded-xl ${it.kind === "cutout" ? "bg-[linear-gradient(135deg,#FF5A1F,#FFA53A)] object-contain" : "object-cover"}`}
+                      style={{ aspectRatio: it.ratio }}
+                    />
+                  </a>
+                )}
+                <figcaption className="mt-2 text-[13px] font-semibold">
+                  {it.label}
+                  {it.note && <span className="ml-1.5 font-normal text-[#9a9aab]">{it.note}</span>}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p className="mt-6 text-[12px] text-[#9a9aab]">原图在 ~/Desktop/BuzzVideo教程工程/01-形象/。下面是已经做好的 YouTube 成片。</p>
+    </section>
   );
 }

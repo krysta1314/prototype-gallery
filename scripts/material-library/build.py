@@ -216,6 +216,12 @@ for a in assets.values():
         'ratio': t.get('ratio', ''), 'res': t.get('res', ''), 'dur': t.get('dur'), 'cost': t.get('cost'),
         'sources': [s for s in srcs if '/原型设计/' not in s][:4], 'used': used[:6],
     })
+# 真实宽高（dims.py 量好缓存在 dims-cache.json；没量到的留空，页面归到「其他」）
+DIMS_F = os.path.join(HERE, 'dims-cache.json')
+dims = json.load(open(DIMS_F)) if os.path.exists(DIMS_F) else {}
+for o in out:
+    d = dims.get(o['url'])
+    if d: o['w'], o['h'] = d
 out.sort(key=lambda x: (x['date'], x['id']), reverse=True)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump({'generated': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'assets': out}, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))

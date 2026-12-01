@@ -26,3 +26,6 @@ if a and a[0] != '--build':
         open(F, 'a', encoding='utf-8').write('\t'.join(row) + '\n')
         print('已登记：', url)
 subprocess.run([sys.executable, os.path.join(HERE, 'build.py')])
+# 量新素材的真实宽高，再重建一次把 w / h 写进清单（页面按尺寸分组要用）
+subprocess.run([sys.executable, os.path.join(HERE, 'dims.py')])
+subprocess.run([sys.executable, os.path.join(HERE, 'build.py')])

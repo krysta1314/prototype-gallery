@@ -1,9 +1,9 @@
 {
- "generated": "2026-11-30 18:54",
+ "generated": "2026-12-01 19:45",
  "films": [
   {
    "id": "yt-tutorial-01",
-   "category": "教程",
+   "category": "YouTube",
    "title": "YouTube 01 · Image to Video AI: Beginner Tutorial",
    "desc": "图生视频入门：在 Marketing Agent 页传图、选 Seedance 2.5、写 prompt、设置、生成，讲清为什么长片子会跑偏",
    "order": -10,
@@ -22,7 +22,7 @@
        "h": 1080,
        "dur": 205.3,
        "key": "87f6f915ab46/01_Image-to-Video-Beginner-Tutorial.mp4",
-       "url": null,
+       "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-01/385974355290546176.mp4",
        "local": "~/Desktop/BuzzVideo教程工程/02-视频/01_image-to-video/成片/01_Image-to-Video-Beginner-Tutorial.mp4"
       }
      ]
@@ -30,6 +30,36 @@
    ],
    "poster": "/video-library/posters/yt-tutorial-01.jpg",
    "updated": "2026-11-30"
+  },
+  {
+   "id": "yt-tutorial-02",
+   "category": "YouTube",
+   "title": "YouTube 02 · How to Make AI UGC Ads That Look Real",
+   "desc": "AI UGC 广告：从 Use Cases → UGC Ads 进入，一张产品照，按「谁、在哪、怎么拍、光、说什么」五步写 prompt，选 Seedance 2.5，换钩子和换人做变体，三个常见错误",
+   "order": -9,
+   "versions": [
+    {
+     "label": "最新版",
+     "date": "2026-12-01",
+     "note": "",
+     "files": [
+      {
+       "label": "1080p 成片",
+       "name": "02_AI-UGC-Ads-That-Look-Real.mp4",
+       "size": 159951611,
+       "mtime": "2026-12-01",
+       "w": 1920,
+       "h": 1080,
+       "dur": 322.3,
+       "key": "b8deb9a0046a/02_AI-UGC-Ads-That-Look-Real.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo教程工程/02-视频/02_ai-ugc-ads/成片/02_AI-UGC-Ads-That-Look-Real.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/yt-tutorial-02.jpg",
+   "updated": "2026-12-01"
   },
   {
    "id": "talk-01",
@@ -2616,6 +2646,144 @@
    ],
    "poster": "/video-library/posters/blog-tiktok-ads-mcp.jpg",
    "updated": "2026-11-30"
+  },
+  {
+   "id": "blog-facebook-video-ad-specs",
+   "category": "博客视频",
+   "title": "facebook-video-ad-specs",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-01",
+     "date": "2026-12-01",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "snow-globe-45.mp4",
+       "size": 4104574,
+       "mtime": "2026-12-01",
+       "w": 1080,
+       "h": 1350,
+       "dur": 8.1,
+       "key": "375a07044c75/snow-globe-45.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-01/facebook-video-ad-specs/snow-globe-45.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "snow-globe-916.mp4",
+       "size": 5058325,
+       "mtime": "2026-12-01",
+       "w": 1080,
+       "h": 1920,
+       "dur": 8.1,
+       "key": "4a9c31fafe62/snow-globe-916.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-01/facebook-video-ad-specs/snow-globe-916.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-facebook-video-ad-specs.jpg",
+   "updated": "2026-12-01"
+  },
+  {
+   "id": "blog-media",
+   "category": "博客视频",
+   "title": "media",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-01",
+     "date": "2026-12-01",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "brulee_final.mp4",
+       "size": 3189768,
+       "mtime": "2026-12-01",
+       "w": 1080,
+       "h": 1920,
+       "dur": 6.9,
+       "key": "4dc9af44acc7/brulee_final.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-01/media/brulee_final.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "cafe_final.mp4",
+       "size": 2498680,
+       "mtime": "2026-12-01",
+       "w": 1080,
+       "h": 1920,
+       "dur": 8.1,
+       "key": "11869f920be9/cafe_final.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-01/media/cafe_final.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "globe_45.mp4",
+       "size": 4104574,
+       "mtime": "2026-12-01",
+       "w": 1080,
+       "h": 1350,
+       "dur": 8.1,
+       "key": "409a4962c975/globe_45.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-01/media/globe_45.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "globe_916.mp4",
+       "size": 5058325,
+       "mtime": "2026-12-01",
+       "w": 1080,
+       "h": 1920,
+       "dur": 8.1,
+       "key": "8e3062c159ee/globe_916.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-01/media/globe_916.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-media.jpg",
+   "updated": "2026-12-01"
+  },
+  {
+   "id": "blog-ugc-video-cost",
+   "category": "博客视频",
+   "title": "ugc-video-cost",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-01",
+     "date": "2026-12-01",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "cafe-lip-oil.mp4",
+       "size": 2498680,
+       "mtime": "2026-12-01",
+       "w": 1080,
+       "h": 1920,
+       "dur": 8.1,
+       "key": "12faa723a9a5/cafe-lip-oil.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-01/ugc-video-cost/cafe-lip-oil.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-ugc-video-cost.jpg",
+   "updated": "2026-12-01"
   }
  ]
 }
