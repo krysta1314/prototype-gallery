@@ -2,51 +2,18 @@
 /* 教程中心外壳(v1.14,2026-11-26):复用 v1.13 官网的顶栏 / 页脚 / 解答页模板。
    不带 slug = 教程中心首页(教程卡片列表);带 slug = 单篇教程(GuidePage:视频位 + 步骤 + FAQ)。
    视频：现在放站内现有成片;发布到 YouTube 后把链接填进 content.ts 的 YOUTUBE,页面出现「Watch on YouTube」。 */
-import { ArrowUpRight, Play } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { useToast } from "../../../(v1.7)/blog/toast";
 import { APPLE_FONT } from "../../../(v1.12)/hybrid-reel/agent/chat/shell";
 import { SiteNavHeader, type OnLink } from "../../../(v1.13)/site-nav/SiteNavHeader";
 import { SiteFooter } from "../../../(v1.13)/site-nav/SiteFooter";
-import { OA_WRAP, PicView } from "../../../(v1.13)/site/oa/kit";
-import { GuidePage, resolveMedia } from "../../../(v1.13)/site/learn/LearnTemplate";
+import { OA_WRAP } from "../../../(v1.13)/site/oa/kit";
+import { GuidePage } from "../../../(v1.13)/site/learn/LearnTemplate";
 import { TUTORIALS, YOUTUBE } from "./content";
+import { TutorialsHub, YouTubePlayer } from "./Hub";
+import { clock, videoLd, videoOf, watchUrl } from "./videos";
 
 const BASE = "/prototypes/site/tutorials";
-
-function Hub() {
-  return (
-    <main className="bg-black text-white">
-      <section className="relative isolate overflow-hidden">
-        <div aria-hidden className="pointer-events-none absolute left-[-10%] top-[-260px] -z-10 h-[520px] w-[900px] rounded-full bg-[#FF744D]/[0.14] blur-[120px]" />
-        <div className={`${OA_WRAP} pb-12 pt-14 md:pb-16 md:pt-24`}>
-          <h1 className="max-w-[14ch] text-[clamp(40px,5.6vw,76px)] font-black leading-[0.98] tracking-[-0.035em] [text-wrap:balance]">BuzzVideo tutorials</h1>
-          <p className="mt-7 max-w-[40rem] text-[19px] leading-[1.6] text-white/85 [text-wrap:pretty]">
-            Step-by-step guides to making ads, product videos, avatars and workflows on BuzzVideo. Each one shows the steps, the settings to pick and a finished example.
-          </p>
-        </div>
-      </section>
-      <div className={`${OA_WRAP} pb-24 md:pb-32`}>
-        <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {TUTORIALS.map((t) => {
-            const pic = resolveMedia(t.media);
-            return (
-              <li key={t.slug}>
-                <a href={`${BASE}/${t.slug}`} className="group block">
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-white/[0.06] ring-1 ring-white/10">
-                    {pic ? <PicView p={pic} className="size-full" /> : <div className="grid size-full place-items-center text-white/40"><Play className="size-8" aria-hidden /></div>}
-                  </div>
-                  <h2 className="mt-4 text-[19px] font-bold leading-snug transition group-hover:text-[#FF744D]">{t.h1}</h2>
-                  <p className="mt-1.5 text-[14.5px] leading-relaxed text-[#B5B5B5]">{t.card}</p>
-                  {t.howto && <p className="mt-2 text-[13px] text-[#9F9F9F]">{t.howto.steps.length} steps</p>}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </main>
-  );
-}
 
 export function TutorialsShell({ slug }: { slug?: string }) {
   const [notify, toast] = useToast();
@@ -54,6 +21,7 @@ export function TutorialsShell({ slug }: { slug?: string }) {
   const onLink: OnLink = (l) => info(`${l.label} → ${l.href}(待建，后续批次)`);
   const g = slug ? TUTORIALS.find((t) => t.slug === slug) : undefined;
   const yt = slug ? YOUTUBE[slug] : undefined;
+  const video = slug ? videoOf(slug) : undefined;
   return (
     <div className="min-h-dvh bg-black text-[#240A03]" style={{ fontFamily: APPLE_FONT }}>
       {toast}
@@ -72,10 +40,45 @@ export function TutorialsShell({ slug }: { slug?: string }) {
               )}
             </div>
           </nav>
+          {/* 2026-11-30:教程页接 YouTube。视频发布(videos.ts 填了 youtubeId)后这里出现播放器、章节和 VideoObject 结构化数据;
+              没发布时只提示一句，不放假播放器 */}
+          {video && (
+            <section className="bg-black pt-8 text-white">
+              <div className={OA_WRAP}>
+                {video.youtubeId ? (
+                  <div className="grid gap-x-10 gap-y-6 lg:grid-cols-[1.4fr_0.6fr]">
+                    <div>
+                      <YouTubePlayer v={video} />
+                      <p className="mt-3 text-[15px] font-semibold">{video.title}</p>
+                    </div>
+                    <div>
+                      <h2 className="text-[17px] font-bold">In this video</h2>
+                      <p className="mt-2 text-[14.5px] leading-relaxed text-[#B5B5B5]">{video.blurb}</p>
+                      {video.chapters?.length ? (
+                        <ol className="mt-4 space-y-2 text-[14.5px]">
+                          {video.chapters.map(([t, name]) => (
+                            <li key={t}>
+                              <a href={`${watchUrl(video)}&t=${t}s`} target="_blank" rel="noopener noreferrer" className="group flex gap-3 text-white/85 hover:text-white">
+                                <span className="w-10 shrink-0 font-semibold tabular-nums text-[#FF744D]">{clock(t)}</span>
+                                <span className="group-hover:underline">{name}</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ol>
+                      ) : null}
+                    </div>
+                    {videoLd(video, `https://buzzvideo.ai/tutorials/${g.slug}`) && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoLd(video, `https://buzzvideo.ai/tutorials/${g.slug}`)) }} />}
+                  </div>
+                ) : video.phase === 1 ? (
+                  <p className="text-[14px] text-[#9F9F9F]">The video version of this tutorial is coming to the BuzzVideo YouTube channel. The written steps below are ready now.</p>
+                ) : null}
+              </div>
+            </section>
+          )}
           <GuidePage g={g} onLink={onLink} />
         </>
       ) : (
-        <Hub />
+        <TutorialsHub onLink={onLink} />
       )}
       <SiteFooter mark={false} onLink={onLink} notify={info} />
     </div>

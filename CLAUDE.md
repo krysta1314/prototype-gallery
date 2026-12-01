@@ -67,6 +67,17 @@ Monica(PressLogic PM)的个人原型管理系统。一个 demo 画廊:首页列�
 - 视频文件在 Vercel Blob（store `video-library`），`node scripts/video-library/upload.mjs` 上传新文件并回写链接（token 在 `.env.local` 的 `BLOB_READ_WRITE_TOKEN`，已上传的跳过）。
 - **新成片交付后**：在 build.py 加来源（或放进已扫描的文件夹）→ `python3 scripts/video-library/build.py` → `node scripts/video-library/upload.mjs` → 提交 library.json、posters 和 urls.json。
 
+## 素材库（BuzzVideo 生成的图片 / 视频 / 音频）
+
+- 页面 `/prototypes/material-library`（路由组 `(video-library)`，画廊顶部「视频库」切换下）。和 v1.4 的产品原型 `asset-library` 不是一回事。
+- **做页面、教程、视频前先来这里搜能复用的素材，没有再生成**（省 token 和积分）。
+- 素材全部用 BuzzVideo 链接（`assets.presslogic.com`）直接渲染，不走 Vercel Blob；图片缩略图走 CDN 缩放。
+- 清单 `assets.json` 由 `python3 scripts/material-library/build.py` 生成：扫桌面各工程文件夹和本仓库里出现过的链接（来源列表在脚本的 `ROOTS`）。AIGC 接口生成的素材，链接文件名就是任务 ID，带上 `AIGC_TOKEN=<dev token>` 环境变量跑会反查 prompt / 模型 / 比例 / 时长并缓存到 `tasks-cache.json`（token 不落盘）。
+- **生成完素材当场入库（Monica 2026-12-01 要求，别等事后补）**：每次用 BuzzVideo 生成图片 / 视频 / 音频、或上传到 BuzzVideo 拿到链接后，同一轮里就入库：
+  - 用 AIGC 接口生成、链接已写进工程文件（state json 等）的：跑 `python3 scripts/material-library/add.py --build`。
+  - 用 MCP、画布、上传拿到的链接（不会写进本机文件）：逐个登记 `python3 scripts/material-library/add.py <链接> "<prompt 或说明>" [工程名]`，它会追加到 `imports/added.tsv` 并重建清单。
+  - 交付时告诉 Monica 这次入库了几个。账号里的历史素材靠 MCP `list_assets` 整批拉到 `imports/mcp-dev.tsv` / `mcp-uat.tsv`（2026-11-30 拉过一次）。
+
 ## 设计文档
 
 - **`design.md`(根目录)** — 视觉/交互设计基线:品牌色、字体、复用样式 token、圆角阴影间距、组件与动效规范。做任何原型前先读它,旗舰页 `2026-06-09-affiliate` 是活样板。

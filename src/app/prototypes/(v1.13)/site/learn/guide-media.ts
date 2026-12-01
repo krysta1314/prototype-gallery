@@ -8,6 +8,10 @@ import { isTextHeavy, type Pic } from "../oa/pool";
 
 /** 个别页面 related / CTA 指向的落地页素材不够切题，手工指定从哪几个落地页取 */
 const TOPIC: Record<string, string[]> = {
+  /* 2026-11-30 Monica:讲哪个模型的教程，里面的视频 / 图片就只用这个模型生成的(示例区也一样，不从相关页面借别的模型的片) */
+  "seedance-2-5-tutorial": ["seedance-2-5"],
+  "kling-4-vs-seedance-2-5": ["kling-4-0", "seedance-2-5"],
+  "nano-banana-2-1-tutorial": ["nano-banana-2-1"],
   "what-is-lip-sync": ["ai-lip-sync", "ai-dubbing", "talking-avatar"],
   "what-is-ai-dubbing": ["ai-dubbing", "ai-lip-sync"],
   "how-to-face-swap-a-video": ["video-face-swap", "ai-face-swap"],
@@ -65,6 +69,8 @@ function mediaOfPage(slug: string): Pic[] {
 const DIAGRAM = /(faq|steps?|models|runs-on)(-poster)?\.webp$/;
 const usable = (p: Pic, audioOk: boolean) => (p.kind === "audio" ? audioOk : !isTextHeavy(p) && !DIAGRAM.test(p.src) && !/-before(-poster)?\./.test(p.src));
 
+/** 模型教程：示例只从 TOPIC 指定的模型里取，不用 CTA / related 补位 */
+const MODEL_ONLY = new Set(["seedance-2-5-tutorial", "kling-4-vs-seedance-2-5", "nano-banana-2-1-tutorial"]);
 export function guideMedia(page: { slug: string; related: string[]; cta?: string }, n = 3, skip: Pic[] = []): Pic[] {
   const audioOk = /speech|voice|audio|dubbing/.test(page.slug);
   const listsOf = (slugs: string[]) =>
@@ -76,7 +82,8 @@ export function guideMedia(page: { slug: string; related: string[]; cta?: string
   const seen = new Set(skip.flatMap((p) => [p.src, p.poster ?? ""]));
   const out: Pic[] = [];
   /* 手工指定的来源先取完，不够再用 CTA / related 指向的落地页补 */
-  for (const lists of [listsOf(TOPIC[page.slug] ?? []), listsOf([...(page.cta ? [slugOf(page.cta)] : []), ...page.related.map(slugOf)])])
+  const sources = [listsOf(TOPIC[page.slug] ?? []), ...(MODEL_ONLY.has(page.slug) ? [] : [listsOf([...(page.cta ? [slugOf(page.cta)] : []), ...page.related.map(slugOf)])])];
+  for (const lists of sources)
     for (let round = 0; out.length < n && round < 6; round++)
       for (const l of lists) {
         const p = l.find((x) => !seen.has(x.src));

@@ -15,8 +15,9 @@ import { Badge, NavA, STATUS_DOT, type OnLink } from "./SiteNavHeader";
 const LOGO = "/prototypes/ai-tools/logo.svg";
 
 /** 和 llms.txt 开头一致的实体定义(改这里要同步改 llms.txt) */
+/* 2026-11-30 出海对齐：定位统一为「AI ad production studio by PressLogic」(Notion「BuzzVideo 出海：定位、Free 口径与条款对齐方案」) */
 export const ENTITY_DEFINITION =
-  "BuzzVideo is an AI ad generator for marketers and creators. Its Marketing Agent turns a product photo, link or idea into campaign-ready video and image ads, using leading models such as Seedance, Kling, Nano Banana and GPT Image in one place.";
+  "BuzzVideo is an AI ad production studio by PressLogic. Its Marketing Agent turns a product photo, link or idea into campaign-ready video and image ads, using leading models such as Seedance, Kling, Nano Banana and GPT Image in one place.";
 
 /* Instagram 图标(lucide 新版去掉了品牌图标，这里内联同款线条图形) */
 function InstagramGlyph() {
@@ -120,6 +121,12 @@ export function SiteFooter({ mark, onLink, notify, compact = false }: { mark: bo
             </span>
             <span className="whitespace-nowrap text-[20px] font-extrabold tracking-tight text-[#240A03]">BuzzVideo AI</span>
           </NavA>
+            {/* 2026-11-30 母品牌背书：照 PressLogic Academy 的「POWERED BY + PressLogic 标」排法;PressLogic 官方白色横版 logo 原样引用 */}
+            <a href="https://www.presslogic.com" target="_blank" rel="noopener" aria-label="Powered by PressLogic" className="flex items-center gap-2.5 opacity-90 transition hover:opacity-100">
+              <span className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#240A03]/65">Powered by</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/prototypes/site/logos/presslogic-white.png" alt="PressLogic" className="h-[28px] w-auto" />
+            </a>
             {/* 社交：Instagram 图标(2026-11-19 Monica:从底条挪到 logo 下面，用图标) */}
             <div className="flex gap-2">
               {SOCIAL.map((so) => (
@@ -139,7 +146,7 @@ export function SiteFooter({ mark, onLink, notify, compact = false }: { mark: bo
       <div className="bg-[#240A03] px-4 py-5 text-[13px] text-white/70 sm:px-6">
         <div className="mx-auto flex max-w-[1360px] flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <p>© 2026 BuzzVideo AI · PressLogic. All rights reserved.</p>
+            <p>© 2026 PressLogic Limited. All Rights Reserved.</p>
           </div>
           <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
             {LEGAL_LINKS.map((l) => (

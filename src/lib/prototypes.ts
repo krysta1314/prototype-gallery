@@ -98,6 +98,14 @@ export type Prototype = {
 
 export const PROTOTYPES: Prototype[] = [
   {
+    slug: "material-library",
+    title: "素材库 · BuzzVideo 生成的图片 / 视频 / 音频",
+    desc: "所有用 BuzzVideo 生成过、带 assets.presslogic.com 链接的素材集中在这里(约 2,700 个:图片、视频、音频)。做页面、教程、视频前先来搜，能复用就不再生成，省 token 和积分。页面直接用 BuzzVideo 链接渲染(图片走 CDN 缩略图)，不依赖 Vercel Blob。可按类型 / 工程 / 模型筛选、搜 prompt;点开看大图或播放，复制链接、复制 prompt，并能看到这个素材已经用在哪个页面、来自哪个工程文件。清单由 `scripts/material-library/build.py` 扫桌面各工程和原型仓库生成，AIGC 接口生成的素材会按任务 ID 反查 prompt、模型、比例、时长。新素材只要链接写进过工程文件，重跑 build.py 就会收进来。",
+    date: "2026-11-30",
+    href: "/prototypes/material-library",
+    version: "视频库",
+  },
+  {
     slug: "video-library",
     title: "视频库 · 所有宣传片与历史版本",
     desc: "我们做过的所有视频集中在这里:宣讲片 01–06、模型宣传片、30 秒产品 Demo、MCP 教程、产品内弹窗 / 引导视频、Enterprise 画布案例、MCP Skill 测试成片(含 round1–4 各轮)、博客视频。每支片子有封面、版本列表(最新版标出)和各种格式(4K 原版 / 4K 压缩 / 1080p 分享版 / 50MB 以内版),页面里直接播放、下载、复制链接或本机路径;可按分类筛选和搜索片名 / 文件名。视频文件放 Vercel Blob,清单由 `scripts/video-library/build.py` 扫桌面工程文件夹生成，新成片加进 build.py 的来源后重跑 build + upload 即可。宣讲片旧版本按「只留最新版」规则已进废纸篓，恢复后可补。",
@@ -115,8 +123,8 @@ export const PROTOTYPES: Prototype[] = [
   },
   {
     slug: "tutorials",
-    title: "官网教程中心 · 10 篇分步教程",
-    desc: "官网的教程中心(buzzvideo.ai/tutorials),2026-11-26 SEO / GEO 缺口审核后定的新页面类型:Google AI 模式抽查的 29 个非品牌问题里，28 个的回答引用了 YouTube 教程。首页是教程卡片列表，每篇教程有视频位、分步说明、设置建议和 FAQ,覆盖 Marketing Agent、URL to Video、AI UGC、商品图转视频、图生视频、提示词改视频、Talking Avatar、Canvas、BuzzVideo MCP、角色一致性。视频位现在放站内现有成片;教程视频做好发布到 YouTube 后，把链接填进 `content.ts` 的 `YOUTUBE` 即可。复用 v1.13 官网的顶栏、页脚和解答页模板。",
+    title: "官网教程中心 · YouTube 视频库 + 16 篇分步教程",
+    desc: "官网的教程中心(buzzvideo.ai/tutorials),SEO / GEO 效果导向(2026-11-30 Monica:这里出现的视频都是 YouTube 会出现的，发布后替换链接)。首页是 YouTube 频道在官网上的镜像，结构参考 openart.ai/tutorials:标题 + 首段直答 + 搜索 + 分类标签 → 置顶预告片和「新手从这三条开始」→ 按目的分行的视频卡片(H2 用真实搜索说法)→ 每条教程里有什么 + 主持人 → FAQ。卡片点进去是站内教程页(YouTube 播放器 + 章节 + 分步文字 + FAQ),不直接跳走。结构化数据:ItemList + FAQPage,视频发布后自动输出 VideoObject(时长 / 发布日期 / 章节)。视频清单只有一份:`tutorials/videos.ts`,发布后把 youtubeId、发布日期、时长、章节填进去，首页卡片、教程页播放器、结构化数据一起生效;没填的显示 Coming soon。视觉：深色底、Space Grotesk 全大写标题、品牌橙(照 higgsfield.ai/academy 实测)。主持人是 UAT 画布定稿的 3D 卡通形象。第一期视频方案见 `docs/research/2026-11-30-youtube-phase1-plan.md`。",
     date: "2026-11-26",
     href: "/prototypes/site/tutorials",
     version: "v1.14",

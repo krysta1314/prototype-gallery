@@ -13,8 +13,16 @@
 // 不写积分数字(生成前产品里会显示),不换算美元。
 import type { Guide } from "../../../(v1.13)/site/learn/content";
 import { SIGNUP_CREDITS } from "../../../(v1.13)/site/tools/credits";
+import { VIDEOS, watchUrl } from "./videos";
+/* 2026-11-30 第一期新写的 6 篇(各自一个文件，见 new/) */
+import { guide as startMakingAiVideos } from "./new/start-making-ai-videos";
+import { guide as seedanceTutorial } from "./new/seedance-2-5-tutorial";
+import { guide as klingVsSeedance } from "./new/kling-4-vs-seedance-2-5";
+import { guide as nanoBananaTutorial } from "./new/nano-banana-2-1-tutorial";
+import { guide as facelessChannel } from "./new/faceless-youtube-channel";
+import { guide as aiCartoonShow } from "./new/ai-cartoon-show";
 
-const NO_FREE_VIDEO = `Video models on BuzzVideo need a Starter, Pro or Ultra plan. The ${SIGNUP_CREDITS} free credits new accounts get work on Seedream 4.5, Seedream 5.0 lite (images) and Seed Audio 1.0 (voice and music).`;
+const NO_FREE_VIDEO = `Video models on BuzzVideo need a paid plan, and the [pricing page](/pricing) shows which plan includes each model. The ${SIGNUP_CREDITS} free credits new accounts get work on Seedream 4.5, Seedream 5.0 lite (images) and Seed Audio 1.0 (voice and music).`;
 const MCP_URL = "https://mcp.buzzvideo.ai/mcp";
 
 export const TUTORIALS: Guide[] = [
@@ -28,7 +36,7 @@ export const TUTORIALS: Guide[] = [
     answer:
       "Open the Marketing Agent, describe your product and the ads you want in plain words, add a product photo or a product page link, then confirm the plan it shows. The agent breaks the job into steps, picks a model for each one and returns ad copy, image ads and video ads in the same chat. A short brief is enough to start.",
     card: "Brief the agent, confirm its plan, get video and image ads.",
-    media: { from: "video", match: "product commercial made from photos", caption: "A product ad made on BuzzVideo from one product photo." },
+    media: { from: "extra", match: "agent-ad", caption: "A lifestyle commercial shot made on BuzzVideo." },
     sections: [
       {
         id: "before-you-start",
@@ -40,7 +48,7 @@ export const TUTORIALS: Guide[] = [
               "A BuzzVideo account. Creating one is free, and the Marketing Agent is included on every plan.",
               "A brief in plain words: what the product is, who it is for, where the ads will run and how many you want.",
               "A product photo or a product page link, if you have one. The upload box takes images, videos, PDFs and audio.",
-              "A Starter, Pro or Ultra plan if you want video ads. Image ads and voiceovers can run on free credits.",
+              "A paid plan if you want video ads. The [pricing page](/pricing) shows which plan includes each video model. Image ads and voiceovers can run on free credits.",
             ],
           },
           { kind: "note", text: NO_FREE_VIDEO },
@@ -85,18 +93,18 @@ export const TUTORIALS: Guide[] = [
         id: "models-and-settings",
         h2: "Which model and settings should you pick?",
         blocks: [
-          { kind: "p", text: "You don't have to pick one. The agent chooses a model for each step and tells you why. If you want to override it, these are the video models it most often uses for ads:" },
+          { kind: "p", text: "You don't have to pick one. The agent chooses a model for each step and tells you why. If you want to override it, start with Seedance 2.5: it takes up to 30 reference images, so the product photo carries through every shot. These are the video models it most often uses for ads:" },
           {
             kind: "table",
             head: ["Model", "Clip length", "Resolution", "Good for"],
             rows: [
-              ["Kling 4.0", "3 to 30 seconds", "720p, 1080p", "Long single takes with the voice generated alongside the picture"],
               ["Seedance 2.5", "4 to 30 seconds", "480p, 720p, 1080p", "Premium product shots, with up to 30 reference images"],
+              ["Kling 4.0", "3 to 30 seconds", "720p, 1080p", "Long single takes with the voice generated alongside the picture"],
               ["Wan 3.0", "2 to 30 seconds", "480p, 720p, 1080p", "Ads made from a product page link or a document"],
               ["MiniMax H3", "5 to 15 seconds", "768P, 2K, 4K", "The same character across several clips"],
             ],
           },
-          { kind: "p", text: "For social placements, ask for 9:16. Kling 4.0 also outputs 16:9, 1:1 and 21:9, and Seedance 2.5 adds 3:4 and 4:3." },
+          { kind: "p", text: "For social placements, ask for 9:16. Seedance 2.5 also outputs 1:1, 3:4, 4:3, 16:9 and 21:9." },
         ],
       },
       {
@@ -127,7 +135,7 @@ export const TUTORIALS: Guide[] = [
       { q: "Does the Marketing Agent spend credits without asking?", a: "No. It shows its plan first and waits for you to confirm before it generates anything or spends credits." },
       { q: "Can I choose the model myself?", a: "Yes. The plan shows the model and input mode the agent chose and why. Click Change to pick another one, then Regenerate." },
       { q: "What can I upload with my brief?", a: "Images, videos, PDFs and audio, plus a product page link pasted into the brief. A plain-words description on its own is also enough." },
-      { q: "Is the Marketing Agent free?", a: `The agent itself is included on every plan, including Free. Video ads need a Starter, Pro or Ultra plan. The ${SIGNUP_CREDITS} free credits new accounts get work on Seedream 4.5 and Seedream 5.0 lite images and Seed Audio 1.0 voiceovers.` },
+      { q: "Is the Marketing Agent free?", a: `The agent itself is included on every plan, including the free plan. Video ads need a paid plan, and the pricing page shows which plan includes each video model. The ${SIGNUP_CREDITS} free credits new accounts get work on Seedream 4.5 and Seedream 5.0 lite images and Seed Audio 1.0 voiceovers.` },
       { q: "How is the Marketing Agent different from Video Gen?", a: "Video Gen makes one clip from your prompt with the model you pick. The Marketing Agent starts from a goal, works out what to make and picks the models, so one request can return copy, images and videos." },
       { q: "Where do the ads go after they are generated?", a: "Into your BuzzVideo account. Every project and creation stays in your sidebar, where you can filter by type." },
     ],
@@ -154,7 +162,7 @@ export const TUTORIALS: Guide[] = [
     description: "URL to video tutorial: paste a product page link into the URL / Doc slot, pick length and aspect ratio, and Wan 3.0 turns the page into a video ad.",
     h1: "How to turn a product link into a video ad",
     answer:
-      "Open URL to Video in BuzzVideo, paste a public product page link into the URL / Doc slot, pick the length and aspect ratio, and generate. Wan 3.0 reads the page, picks the selling points and returns a 2 to 30 second ad with sound. You need the link and a Starter, Pro or Ultra plan, and there is no script to write.",
+      "Open URL to Video in BuzzVideo, paste a public product page link into the URL / Doc slot, pick the length and aspect ratio, and generate. Wan 3.0 reads the page, picks the selling points and returns a 2 to 30 second ad with sound. You need the link and a paid plan, and there is no script to write.",
     card: "Paste a product page link and get a vertical video ad.",
     media: { from: "video", match: "product page link", caption: "A vertical ad for a wireless charging stand, made from its product page link." },
     sections: [
@@ -168,7 +176,7 @@ export const TUTORIALS: Guide[] = [
               "A public product page or landing page link. Pages behind a login can't be read.",
               "Or a document instead of a link: a PDF, Word or TXT file.",
               "Optional: your own product photos. Next to the link, Wan 3.0 takes up to 10 reference images.",
-              "A Starter, Pro or Ultra plan, because Wan 3.0 is a video model.",
+              "A paid plan, because Wan 3.0 is a video model. The [pricing page](/pricing) shows which plan includes it.",
             ],
           },
         ],
@@ -246,14 +254,14 @@ export const TUTORIALS: Guide[] = [
       title: "How to do it on BuzzVideo",
       steps: ["Open Video, then URL to Video.", "Paste the product page link in the URL / Doc slot.", "Set the duration and aspect ratio in Model Settings.", "Check the credit price and generate."],
       cta: { label: "Try URL to Video", href: "/url-to-video" },
-      note: "URL to Video runs on Wan 3.0, a video model, so it needs a Starter, Pro or Ultra plan.",
+      note: "URL to Video runs on Wan 3.0, a video model, so it needs a paid plan. The [pricing page](/pricing) shows which plan includes it.",
     },
     faq: [
       { q: "What kinds of links work?", a: "Public product pages, landing pages and documents. The page has to open without a login. Documents can be PDF, Word or TXT files." },
       { q: "How long can the video be?", a: "From 2 to 30 seconds in one clip. Wan 3.0 generates at 480p, 720p or 1080p." },
       { q: "Does URL to Video download the video from a page?", a: "No. It does not convert or download an existing video. It reads the page's text and images and makes a new video ad from them." },
       { q: "Can I add my own product photos as well as the link?", a: "Yes. In Omni Reference, Wan 3.0 takes up to 10 reference images, 5 videos and 5 audio clips next to the link." },
-      { q: "Is URL to Video free?", a: "Not for video. URL to Video runs on Wan 3.0, which needs a Starter, Pro or Ultra plan. You see the credit price before you generate." },
+      { q: "Is URL to Video free?", a: "Not for video. URL to Video runs on Wan 3.0, a video model that needs a paid plan, and the pricing page shows which plan includes it. You see the credit price before you generate." },
       { q: "Can ChatGPT or Claude turn a link into a video?", a: "Yes, with BuzzVideo MCP connected. Share the product page link in the chat and ask for an ad. The video is generated on your BuzzVideo plan and saved to your library." },
     ],
     sources: [],
@@ -279,9 +287,9 @@ export const TUTORIALS: Guide[] = [
     description: "AI UGC video tutorial: start from UGC Avatar, upload one product photo, describe the creator and hook, confirm the plan and get a 9:16 creator-style ad.",
     h1: "How to make an AI UGC video ad",
     answer:
-      "Open UGC Avatar in BuzzVideo, upload one clear product photo, describe the creator and the hook, and confirm the plan. BuzzVideo writes the script, generates the person talking to camera with your product and adds the voice, in 9:16 for TikTok and Reels. You need one product photo and a Starter, Pro or Ultra plan.",
+      "Open UGC Avatar in BuzzVideo, upload one clear product photo, describe the creator and the hook, and confirm the plan. BuzzVideo writes the script, generates the person talking to camera with your product and adds the voice, in 9:16 for TikTok and Reels. You need one product photo and a paid plan.",
     card: "One product photo in, a creator-style 9:16 ad out.",
-    media: { from: "video", match: "UGC selfie video of a woman reviewing", caption: "A UGC selfie review of a vitamin C serum, generated with Seedance 2.5." },
+    media: { from: "extra", match: "ugc-grwm", caption: "A get-ready-with-me UGC clip for a berry liquid lipstick, made on BuzzVideo." },
     sections: [
       {
         id: "before-you-start",
@@ -293,7 +301,7 @@ export const TUTORIALS: Guide[] = [
               "One sharp product photo with a readable label. A front view works best.",
               "A short idea of who is talking: age range, style and where they are filming.",
               "A hook, or let the agent write three to test. See [How to write a good hook](/write-a-good-hook).",
-              "A Starter, Pro or Ultra plan. UGC clips use video models.",
+              "A paid plan. UGC clips use video models, and the [pricing page](/pricing) shows which plan includes each one.",
             ],
           },
         ],
@@ -310,10 +318,10 @@ export const TUTORIALS: Guide[] = [
               "Upload your product photo.",
               "Edit the pre-filled prompt: \"A 15s UGC video of a woman in her 20s talking to camera about my product, ending with Shop now.\"",
               "Add the exact lines in quotes if the wording matters, or ask the agent to write the script.",
-              "Read the plan, change the model if you want to, and confirm.",
+              "Read the plan. This tutorial uses Seedance 2.5, so click Change and pick it if the agent chose another model, then confirm.",
             ],
           },
-          { kind: "media", media: { from: "video", match: "creator-style product review", caption: "An 8-second creator-style product review made from one product photo." } },
+          { kind: "media", media: { from: "video", match: "unboxing a parcel on a living room floor", caption: "A creator-style clip of a woman unboxing a parcel and talking to camera, generated with Seedance 2.5." } },
         ],
       },
       {
@@ -324,8 +332,8 @@ export const TUTORIALS: Guide[] = [
             kind: "table",
             head: ["Model", "Clip length", "Resolution", "Why use it for UGC"],
             rows: [
+              ["Seedance 2.5", "4 to 30 seconds", "480p, 720p, 1080p", "The model this tutorial uses. Up to 30 reference images keep the product and the creator the same, and sound is generated with the picture."],
               ["Kling 4.0", "3 to 30 seconds", "720p, 1080p", "Up to 30 seconds in one take, so the face has fewer cuts to change across. Speech is generated with the video."],
-              ["Seedance 2.5", "4 to 30 seconds", "480p, 720p, 1080p", "Premium product shots, with up to 30 reference images"],
               ["MiniMax H3", "5 to 15 seconds", "768P, 2K, 4K", "Native audio and lip sync, and the same character across several clips"],
             ],
           },
@@ -358,7 +366,7 @@ export const TUTORIALS: Guide[] = [
             head: ["Problem", "Fix"],
             rows: [
               ["The label is wrong or blurry", "Use a sharper, front-on product photo and check every frame before you publish"],
-              ["The face changes between shots", "Ask for a single take, or pick Kling 4.0, which holds one take for up to 30 seconds"],
+              ["The face changes between shots", "Ask for a single take of up to 30 seconds on Seedance 2.5, and add reference images of the creator"],
               ["The creator says a claim you didn't write", "Put the exact lines in quotes in the prompt"],
               ["The hook only works with sound on", "Add short on-screen text so the opening reads with the sound off"],
               ["The person looks like a real customer giving a review", "Don't script personal results, and label the ad as AI-generated where the platform requires it"],
@@ -374,10 +382,10 @@ export const TUTORIALS: Guide[] = [
       note: NO_FREE_VIDEO,
     },
     faq: [
-      { q: "How long can an AI UGC video be?", a: "Up to 30 seconds in a single take. Kling 4.0 makes 3 to 30 second clips, Seedance 2.5 makes 4 to 30 seconds and MiniMax H3 runs 5 to 15 seconds." },
-      { q: "Can the AI creator speak my script?", a: "Yes. Paste your script or let the agent write it. Kling 4.0 and MiniMax H3 generate the speech with the video, and Seed Audio 1.0 can voice it in a preset voice or your own cloned voice." },
-      { q: "Can I choose what the AI creator looks like?", a: "Yes. Describe the age range, look and setting in the prompt, or add reference images. Kling 4.0 takes up to 10 and Seedance 2.5 up to 30." },
-      { q: "Can I make an AI UGC video for free?", a: `Not the video. UGC clips use Kling 4.0, Seedance 2.5 and MiniMax H3, which need a Starter, Pro or Ultra plan. You can voice a UGC script with Seed Audio 1.0 on the ${SIGNUP_CREDITS} free credits new accounts get.` },
+      { q: "How long can an AI UGC video be?", a: "Up to 30 seconds in a single take. Seedance 2.5 makes 4 to 30 second clips, Kling 4.0 makes 3 to 30 seconds and MiniMax H3 runs 5 to 15 seconds." },
+      { q: "Can the AI creator speak my script?", a: "Yes. Paste your script or let the agent write it. Seedance 2.5, Kling 4.0 and MiniMax H3 generate the speech with the video, and Seed Audio 1.0 can voice it in a preset voice or your own cloned voice." },
+      { q: "Can I choose what the AI creator looks like?", a: "Yes. Describe the age range, look and setting in the prompt, or add reference images. Seedance 2.5 takes up to 30 and Kling 4.0 up to 10." },
+      { q: "Can I make an AI UGC video for free?", a: `Not the video. UGC clips use video models such as Seedance 2.5, which need a paid plan, and the pricing page shows which plan includes each one. You can voice a UGC script with Seed Audio 1.0 on the ${SIGNUP_CREDITS} free credits new accounts get.` },
       { q: "Do I need to disclose that the creator is AI?", a: "TikTok requires AI-generated ad content to be labeled, so check each platform's ad policy before you run the ad. Don't present an AI person as a real customer giving a real review." },
       { q: "Can I use AI UGC videos commercially?", a: "Yes. Videos generated on BuzzVideo can be used commercially on every plan." },
     ],
@@ -389,7 +397,7 @@ export const TUTORIALS: Guide[] = [
         "Open Avatar in the BuzzVideo sidebar and choose UGC Avatar.",
         "Upload one sharp product photo with a readable label.",
         "Describe the creator, the setting and the hook in the prompt.",
-        "Review the plan and pick the model you want.",
+        "Review the plan and pick Seedance 2.5 as the video model.",
         "Confirm the plan to generate the 9:16 video.",
         "Check every frame, then ask for hook variations in the same chat.",
       ],
@@ -404,9 +412,9 @@ export const TUTORIALS: Guide[] = [
     description: "Product video tutorial: upload one front-on product photo, write the shot in one line and get unboxings, demos and hero shots in 9:16 and 16:9.",
     h1: "How to make a product video from one photo",
     answer:
-      "Upload one front-on product photo to the Marketing Agent, write the shot you want in one line, such as an unboxing or a hero close-up, and confirm the plan. BuzzVideo uses the photo as a reference so the label and shape stay the same, and returns 9:16 for social and 16:9 for your product page. You need the photo and a Starter, Pro or Ultra plan.",
+      "Upload one front-on product photo to the Marketing Agent, write the shot you want in one line, such as an unboxing or a hero close-up, and confirm the plan. BuzzVideo uses the photo as a reference so the label and shape stay the same, and returns 9:16 for social and 16:9 for your product page. You need the photo and a paid plan.",
     card: "Unboxings, demos and hero shots from a single product photo.",
-    media: { from: "video", match: "unboxing video made from one product photo", caption: "A 15-second unboxing video made from one product photo." },
+    media: { from: "video", match: "unboxing a watch and showing it to camera", caption: "A woman unboxing a watch and showing it to camera, generated with Seedance 2.5." },
     sections: [
       {
         id: "before-you-start",
@@ -418,7 +426,7 @@ export const TUTORIALS: Guide[] = [
               "One front-on product photo with a readable label, on a clean background if you have one.",
               "More angles if you want a 3D turnaround.",
               "One line that says the shot: what happens, and where the clip ends.",
-              "A Starter, Pro or Ultra plan for video.",
+              "A paid plan for video. The [pricing page](/pricing) shows which plan includes each video model.",
             ],
           },
           { kind: "media", media: { from: "image", match: "Studio packshot of a BRIVO", caption: "A clean, front-on packshot like this one makes a good input photo: the label is sharp and nothing covers the product." } },
@@ -428,15 +436,15 @@ export const TUTORIALS: Guide[] = [
         id: "write-the-shot",
         h2: "How do you describe the shot you want?",
         blocks: [
-          { kind: "p", text: "Write one shot per request. Say the length, what happens and what the last frame is. The agent picks the video model by shot type, and you can change it on the plan." },
+          { kind: "p", text: "Write one shot per request. Say the length, what happens and what the last frame is. This tutorial uses Seedance 2.5 for every shot. If the agent picks another model, click Change on the plan and choose Seedance 2.5." },
           {
             kind: "table",
             head: ["Shot", "One-line prompt", "Model that suits it"],
             rows: [
-              ["Unboxing", "A 15s unboxing video of my product: hands open the box, slow close-up on the label, end on the product.", "Kling 4.0, for a continuous take with sound"],
+              ["Unboxing", "A 15s unboxing video of my product: hands open the box, slow close-up on the label, end on the product.", "Seedance 2.5, for a continuous take with sound"],
               ["Hero close-up", "A 6s hero shot of my product on wet black stone, slow push-in, soft rim light.", "Seedance 2.5, for premium product shots"],
-              ["In-use demo", "A 20s demo: a hand picks up my product, uses it at a kitchen counter, sets it down label forward.", "Wan 3.0, for long demos on a budget"],
-              ["3D turnaround", "A 3D turnaround of my product on a white background, one full rotation.", "Add more angles of the product as references"],
+              ["In-use demo", "A 20s demo: a hand picks up my product, uses it at a kitchen counter, sets it down label forward.", "Seedance 2.5, or Wan 3.0 for long demos on a budget"],
+              ["3D turnaround", "A 3D turnaround of my product on a white background, one full rotation.", "Seedance 2.5, with more angles of the product as references"],
             ],
           },
           { kind: "media", media: { from: "video", match: "3D product turnaround", caption: "A 3D product turnaround made from product photos." } },
@@ -450,7 +458,7 @@ export const TUTORIALS: Guide[] = [
             kind: "table",
             head: ["Model", "Clip length", "Resolution", "Reference images", "Good for"],
             rows: [
-              ["Seedance 2.5", "4 to 30 seconds", "480p, 720p, 1080p", "Up to 30", "Premium hero shots"],
+              ["Seedance 2.5", "4 to 30 seconds", "480p, 720p, 1080p", "Up to 30", "The model this tutorial uses, for hero shots, unboxings and demos"],
               ["Kling 4.0", "3 to 30 seconds", "720p, 1080p", "Up to 10", "Continuous takes with sound"],
               ["Wan 3.0", "2 to 30 seconds", "480p, 720p, 1080p", "Up to 10", "Long demos on a budget"],
             ],
@@ -488,7 +496,7 @@ export const TUTORIALS: Guide[] = [
       { q: "Will my product look the same as in my photo?", a: "Yes in most cases, because the photo is used as a reference in every shot. Add more angles for turnarounds and check small label text before you publish." },
       { q: "What kinds of product videos can I make?", a: "Unboxings, hero close-ups, in-use demos, 3D turnarounds and a person holding the product. Write the shot in one line." },
       { q: "What sizes and resolution can I get?", a: "Up to 1080p on Seedance 2.5, Kling 4.0 and Wan 3.0. All three output 9:16 for social, 16:9 for product pages and 1:1." },
-      { q: "Is there a free way to make a product video?", a: `Not for video. Seedance 2.5, Kling 4.0 and Wan 3.0 need a Starter, Pro or Ultra plan. The ${SIGNUP_CREDITS} free credits new accounts get can make still product shots on Seedream 4.5 or Seedream 5.0 lite.` },
+      { q: "Is there a free way to make a product video?", a: `Not for video. Seedance 2.5 and the other video models need a paid plan, and the pricing page shows which plan includes each one. The ${SIGNUP_CREDITS} free credits new accounts get can make still product shots on Seedream 4.5 or Seedream 5.0 lite.` },
       { q: "Can I start from a product page link instead of a photo?", a: "Yes. Use URL to Video: paste the link and Wan 3.0 reads the page and makes a short ad from it." },
     ],
     sources: [],
@@ -499,7 +507,7 @@ export const TUTORIALS: Guide[] = [
         "Open the Marketing Agent in BuzzVideo.",
         "Upload one front-on product photo with a readable label.",
         "Write the shot in one line, such as an unboxing or a hero close-up.",
-        "Review the plan and the model it picked for the shot.",
+        "Review the plan and check that the video step uses Seedance 2.5.",
         "Confirm the plan to generate the video.",
         "Ask for 9:16 and 16:9 versions, then check the label in every frame.",
       ],
@@ -514,7 +522,7 @@ export const TUTORIALS: Guide[] = [
     description: "Image to video tutorial: set your photo as the Start frame, describe the motion, choose duration and resolution, and generate with Seedance or Kling.",
     h1: "How to turn an image into a video",
     answer:
-      "Open Image to Video in BuzzVideo, add your photo as the Start frame, describe the camera move and what moves in the scene, then pick the duration and resolution and generate. The image becomes the first frame, so the product, person or scene stays the same. You need one sharp image and a Starter, Pro or Ultra plan.",
+      "Open Image to Video in BuzzVideo, add your photo as the Start frame, describe the camera move and what moves in the scene, then pick the duration and resolution and generate. The image becomes the first frame, so the product, person or scene stays the same. You need one sharp image and a paid plan.",
     card: "Set a photo as the Start frame and describe the motion.",
     media: { from: "video", match: "Flower shop time-lapse", caption: "A flower shop going from day to rainy night, made from a first and last frame with MiniMax H3 Max." },
     sections: [
@@ -528,7 +536,7 @@ export const TUTORIALS: Guide[] = [
               "One sharp image. For products, a clean front view keeps the label readable.",
               "A sentence about the motion: the camera move, what moves in the scene and how long.",
               "Optional: a second image for the last frame, if you want to control where the clip lands.",
-              "A Starter, Pro or Ultra plan. You can make the starting image itself on free credits.",
+              "A paid plan for the video. The [pricing page](/pricing) shows which plan includes each video model. You can make the starting image itself on free credits.",
             ],
           },
         ],
@@ -541,7 +549,7 @@ export const TUTORIALS: Guide[] = [
             kind: "ol",
             items: [
               "In the sidebar, open Video and choose Image to Video. It opens Video Gen with a prompt you can edit.",
-              "Set the input mode to First & Last Frame.",
+              "Pick Seedance 2.5 as the model and set the input mode to First & Last Frame.",
               "Click the Start frame slot and add your image from Local Upload or from your Assets.",
               "Optional: add a second image to the End frame slot.",
               "Describe the motion, for example: \"Animate my product image into a 5s vertical clip with a slow push-in.\"",
@@ -561,7 +569,7 @@ export const TUTORIALS: Guide[] = [
             head: ["Input mode", "What it does", "Use it when"],
             rows: [
               ["First & Last Frame", "Set the first frame, the last frame, or both", "You want the clip to start exactly on your image"],
-              ["Keyframes", "Pin frames along the way between start and end", "You have several stills the clip must pass through. Kling 4.0 takes up to 8 middle frames."],
+              ["Keyframes", "Pin frames along the way between start and end", "You have several stills the clip must pass through. Seedance 2.5 has no Keyframes mode, so switch to Kling 4.0, which takes up to 8 middle frames."],
               ["Omni Reference", "Mix images, videos and audio as references", "The image is a guide for the look, not the exact first frame"],
             ],
           },
@@ -575,7 +583,7 @@ export const TUTORIALS: Guide[] = [
             kind: "table",
             head: ["Model", "Clip length", "Resolution", "Good for"],
             rows: [
-              ["Seedance 2.5", "4 to 30 seconds", "480p, 720p, 1080p", "Product and ad shots. The aspect ratio follows your start frame."],
+              ["Seedance 2.5", "4 to 30 seconds", "480p, 720p, 1080p", "The model this tutorial uses. Product and ad shots; the aspect ratio follows your start frame."],
               ["Kling 4.0", "3 to 30 seconds", "720p, 1080p", "Long takes with sound, plus Keyframes"],
               ["Wan 3.0", "2 to 30 seconds", "480p, 720p, 1080p", "Long clips on a budget"],
               ["MiniMax H3", "5 to 15 seconds", "768P, 2K, 4K", "Sharp output up to 4K"],
@@ -606,7 +614,7 @@ export const TUTORIALS: Guide[] = [
       title: "How to do it on BuzzVideo",
       steps: ["Open Video, then Image to Video.", "Add your image to the Start frame slot.", "Describe the camera move and what moves.", "Set the duration and resolution, then generate."],
       cta: { label: "Animate an image", href: "/image-to-video" },
-      note: `Animating an image needs a Starter, Pro or Ultra plan. The ${SIGNUP_CREDITS} free credits new accounts get can make the starting image on Seedream 4.5 or Seedream 5.0 lite.`,
+      note: `Animating an image needs a paid plan, and the [pricing page](/pricing) shows which plan includes each video model. The ${SIGNUP_CREDITS} free credits new accounts get can make the starting image on Seedream 4.5 or Seedream 5.0 lite.`,
     },
     faq: [
       { q: "Which models can turn an image into a video?", a: "Most video models on BuzzVideo take a starting image, including Seedance 2.5, Kling 4.0, Wan 3.0 and MiniMax H3. Many also take an end image so you control where the clip lands." },
@@ -614,7 +622,7 @@ export const TUTORIALS: Guide[] = [
       { q: "Can I set both the first and the last frame?", a: "Yes. Choose the First & Last Frame input mode, add a Start frame and an End frame, and the model generates the motion between them." },
       { q: "Does the video come with sound?", a: "Yes. The video models generate native audio with the clip. On Seedance 2.5 and Wan 3.0 you can switch it off. Kling 4.0 and MiniMax H3 always include it." },
       { q: "What kind of photo works best?", a: "A sharp photo in the aspect ratio you want the video in. For products, a clean front view keeps the label readable." },
-      { q: "Is image to video free on BuzzVideo?", a: `Not for video. Animating a photo needs a Starter, Pro or Ultra plan. The ${SIGNUP_CREDITS} free credits new accounts get can make the starting image on Seedream 4.5 or Seedream 5.0 lite.` },
+      { q: "Is image to video free on BuzzVideo?", a: `Not for video. Animating a photo needs a paid plan, and the pricing page shows which plan includes each video model. The ${SIGNUP_CREDITS} free credits new accounts get can make the starting image on Seedream 4.5 or Seedream 5.0 lite.` },
     ],
     sources: [],
     related: ["/image-to-video", "/text-to-video", "/ai-video-extender", "/kling-4-0", "/ai-product-video-generator"],
@@ -622,7 +630,7 @@ export const TUTORIALS: Guide[] = [
       name: "How to turn an image into a video",
       steps: [
         "Open Video in the BuzzVideo sidebar and choose Image to Video.",
-        "Set the input mode to First & Last Frame.",
+        "Pick Seedance 2.5 and set the input mode to First & Last Frame.",
         "Add your image to the Start frame slot.",
         "Add an End frame if you want to control where the clip lands.",
         "Describe the camera move and what moves in the scene.",
@@ -640,7 +648,7 @@ export const TUTORIALS: Guide[] = [
     description: "Edit a video with a text prompt: upload the clip in Edit Video mode, say what to change and what to keep, add a reference image and generate the new cut.",
     h1: "How to edit a video with a text prompt",
     answer:
-      "Open Video Edit in BuzzVideo, upload the clip, type what to change and what to keep, and generate. Edit Video mode on Seedance 2.5 rebuilds that part of the scene while the people, motion and timing stay the same. You need a clip of 4 to 30 seconds and a Starter, Pro or Ultra plan, and there is no masking or green screen.",
+      "Open Video Edit in BuzzVideo, upload the clip, type what to change and what to keep, and generate. Edit Video mode on Seedance 2.5 rebuilds that part of the scene while the people, motion and timing stay the same. You need a clip of 4 to 30 seconds and a paid plan, and there is no masking or green screen.",
     card: "Swap a background, outfit or object by describing the change.",
     media: { from: "extra", match: "edit-after", caption: "After: one text prompt changed only the coat, from a red trench to a camel wool coat. Her face, the walk, the street and the camera move stayed the same. Edited with Seedance 2.5 on BuzzVideo." },
     sections: [
@@ -654,7 +662,7 @@ export const TUTORIALS: Guide[] = [
               "The clip you want to change, 4 to 30 seconds long for Seedance 2.5. Split longer footage into parts.",
               "One sentence that says the change, and one that says what must stay the same.",
               "Optional: a reference image of the new background, outfit or product.",
-              "A Starter, Pro or Ultra plan.",
+              "A paid plan. The [pricing page](/pricing) shows which plan includes each video model.",
             ],
           },
         ],
@@ -732,7 +740,7 @@ export const TUTORIALS: Guide[] = [
       title: "How to do it on BuzzVideo",
       steps: ["Open Video, then Video Edit.", "Add your clip to the Edit video slot.", "Type the change and what must stay the same.", "Generate, then compare with the original."],
       cta: { label: "Open the AI Video Generator", href: "/ai-video-generator" },
-      note: "Edit Video mode runs on video models, so it needs a Starter, Pro or Ultra plan.",
+      note: "Edit Video mode runs on video models, so it needs a paid plan. The [pricing page](/pricing) shows which plan includes each one.",
     },
     faq: [
       { q: "How do I edit a video with an AI prompt?", a: "Open Video, choose Video Edit, upload the clip and describe the change. Say what must stay the same, such as the people, motion and timing." },
@@ -740,7 +748,7 @@ export const TUTORIALS: Guide[] = [
       { q: "How long can the video be?", a: "Seedance 2.5 works with clips from 4 to 30 seconds. Split longer footage into parts." },
       { q: "Can I use a reference image for the edit?", a: "Yes. Add it to the Reference slot, for example the new background or location you want in the shot." },
       { q: "Does the edit keep the original audio?", a: "Not always. Check the sound in the result and add your own voiceover or music in Canvas if needed." },
-      { q: "Is editing a video with a prompt free?", a: `No. Edit Video mode runs on video models, which need a Starter, Pro or Ultra plan. The ${SIGNUP_CREDITS} free credits new accounts get cover image edits on Seedream 4.5 and Seedream 5.0 lite, not video.` },
+      { q: "Is editing a video with a prompt free?", a: `No. Edit Video mode runs on video models, which need a paid plan, and the pricing page shows which plan includes each one. The ${SIGNUP_CREDITS} free credits new accounts get cover image edits on Seedream 4.5 and Seedream 5.0 lite, not video.` },
     ],
     sources: [],
     related: ["/remove-object-from-video", "/ai-video-extender", "/ai-video-generator", "/ai-image-editor", "/canvas"],
@@ -765,7 +773,7 @@ export const TUTORIALS: Guide[] = [
     description: "Talking avatar tutorial: upload one photo and a voice track, choose Kling AI Avatar v2 Pro or MiniMax H3 Max, and generate a video up to 15 minutes.",
     h1: "How to make a talking avatar video",
     answer:
-      "Open Talking Avatar in BuzzVideo, upload one photo and one voice track, choose a model and click Generate. The photo speaks your audio with matching lip movement, and the video runs as long as the audio: up to 5 minutes with Kling AI Avatar v2 Pro or 15 minutes with MiniMax H3 Max. You need a photo, an audio file and a Starter, Pro or Ultra plan.",
+      "Open Talking Avatar in BuzzVideo, upload one photo and one voice track, choose a model and click Generate. The photo speaks your audio with matching lip movement, and the video runs as long as the audio: up to 5 minutes with Kling AI Avatar v2 Pro or 15 minutes with MiniMax H3 Max. You need a photo, an audio file and a paid plan.",
     card: "One photo plus one voice track makes a talking video.",
     media: { from: "extra", match: "avatar-video", caption: "A talking avatar video made on BuzzVideo from one portrait photo and one voiceover track." },
     sections: [
@@ -778,7 +786,7 @@ export const TUTORIALS: Guide[] = [
             items: [
               "One clear photo as a JPG, PNG or WEBP, up to 20 MB. Use a photo you have the rights to.",
               "A voice track: the speech as an audio file. The tool takes audio, not a typed script.",
-              "A Starter, Pro or Ultra plan for the video.",
+              "A paid plan for the video. The [pricing page](/pricing) shows which plan includes each avatar model.",
             ],
           },
           { kind: "media", media: { from: "extra", match: "avatar-video-photo", caption: "The portrait photo used as the input for the video above. The face is clear, well lit and looks toward the camera." } },
@@ -847,7 +855,7 @@ export const TUTORIALS: Guide[] = [
       title: "How to do it on BuzzVideo",
       steps: ["Open Avatar, then Talking Avatar.", "Add one photo and one voice track.", "Choose Kling AI Avatar v2 Pro or MiniMax H3 Max.", "Click Generate."],
       cta: { label: "Make a talking avatar", href: "/talking-avatar" },
-      note: `Talking Avatar needs a Starter, Pro or Ultra plan. You can make the voice track with Seed Audio 1.0, which works with the ${SIGNUP_CREDITS} free credits new accounts get.`,
+      note: `Talking Avatar needs a paid plan, and the [pricing page](/pricing) shows which plan includes it. You can make the voice track with Seed Audio 1.0, which works with the ${SIGNUP_CREDITS} free credits new accounts get.`,
     },
     faq: [
       { q: "How long can a talking avatar video be?", a: "Up to 5 minutes with Kling AI Avatar v2 Pro and up to 15 minutes with MiniMax H3 Max. The video is as long as your audio." },
@@ -855,7 +863,7 @@ export const TUTORIALS: Guide[] = [
       { q: "Can the avatar be a cartoon or an animal?", a: "Yes, with Kling AI Avatar v2 Pro. MiniMax H3 Max needs one clear photo of a person." },
       { q: "What resolution is the video?", a: "Up to 2K with MiniMax H3 Max, which offers 480p, 768p, 1080p and 2K." },
       { q: "How is a talking avatar different from lip sync?", a: "A talking avatar starts from a still photo and generates the whole video. AI Lip Sync starts from an existing video and re-syncs the mouth to new speech." },
-      { q: "Can I make a talking avatar for free?", a: `No, the video needs a Starter, Pro or Ultra plan. You can make the voice track with Seed Audio 1.0 on the ${SIGNUP_CREDITS} free credits new accounts get.` },
+      { q: "Can I make a talking avatar for free?", a: `No, the video needs a paid plan, and the pricing page shows which plan includes it. You can make the voice track with Seed Audio 1.0 on the ${SIGNUP_CREDITS} free credits new accounts get.` },
     ],
     sources: [],
     related: ["/talking-avatar", "/make-ai-avatar-video", "/ai-lip-sync", "/ai-voice-over", "/clone-your-voice-with-ai"],
@@ -880,7 +888,7 @@ export const TUTORIALS: Guide[] = [
     description: "Canvas tutorial: generate images, video and audio as connected nodes, use one shot as the next one's reference, and build a whole ad on one board.",
     h1: "How to build a workflow on Canvas",
     answer:
-      "Open Canvas in BuzzVideo, create a project, and generate each shot as a node: an image, a video, a voiceover or music. Use one node as the reference for the next so the shots match, regenerate any node without redoing the rest, then put the clips and audio together. You need a BuzzVideo account, and video nodes need a Starter, Pro or Ultra plan.",
+      "Open Canvas in BuzzVideo, create a project, and generate each shot as a node: an image, a video, a voiceover or music. Use one node as the reference for the next so the shots match, regenerate any node without redoing the rest, then put the clips and audio together. You need a BuzzVideo account, and video nodes need a paid plan.",
     card: "Build an ad shot by shot with connected nodes on one board.",
     media: { from: "video", match: "Fast-cut vertical ad for the BRIVO can", caption: "A fast-cut vertical ad for a drink can, generated with Kling 4.0. On Canvas, each shot of an ad like this is its own node." },
     sections: [
@@ -894,7 +902,7 @@ export const TUTORIALS: Guide[] = [
               "A BuzzVideo account. Canvas is part of BuzzVideo, and what you generate on it is billed in credits.",
               "A shot list: three to five shots is enough for a 15-second ad.",
               "A product photo or a character reference, so every shot starts from the same look.",
-              "A Starter, Pro or Ultra plan for video nodes. Image and audio nodes can run on free credits.",
+              "A paid plan for video nodes. The [pricing page](/pricing) shows which plan includes each video model. Image and audio nodes can run on free credits.",
             ],
           },
         ],
@@ -925,7 +933,7 @@ export const TUTORIALS: Guide[] = [
             items: [
               "Open Canvas from the sidebar and create a new project, or start from a workflow template.",
               "Add an image node and generate the product still that sets the look, for example: \"My product on a rainy night street, close-up, 9:16.\"",
-              "Add a video node and use that still as its reference or first frame. Describe the motion: \"slow push-in\".",
+              "Add a video node, pick Seedance 2.5 and use that still as its reference or first frame. Describe the motion: \"slow push-in\".",
               "Add the next video node and use a frame or the clip from the previous one as its reference, so the shots match.",
               "Add a voiceover node for the script and a music node for the bed.",
               "Regenerate any node you don't like. The other nodes stay as they are.",
@@ -946,8 +954,8 @@ export const TUTORIALS: Guide[] = [
             head: ["Job", "Model", "Limits", "Why"],
             rows: [
               ["Product stills and key frames", "Nano Banana 2.1", "1K, 2K or 4K, up to 14 reference images", "Keeps the product and character consistent across stills"],
-              ["Hero product shots", "Seedance 2.5", "4 to 30 seconds, up to 1080p", "Premium product shots"],
-              ["Long takes with sound", "Kling 4.0", "3 to 30 seconds, 720p or 1080p", "Fewer cuts for a face to change across"],
+              ["Video shots", "Seedance 2.5", "4 to 30 seconds, up to 1080p", "The model this tutorial uses for video nodes. It takes up to 30 reference images, so every shot starts from the same still."],
+              ["Long takes with sound, as an alternative", "Kling 4.0", "3 to 30 seconds, 720p or 1080p", "Fewer cuts for a face to change across"],
               ["Voiceover and music", "Seed Audio 1.0", "21 languages, MP3 or WAV", "Voice, music and sound effects in one model"],
             ],
           },
@@ -983,7 +991,7 @@ export const TUTORIALS: Guide[] = [
       title: "How to do it on BuzzVideo",
       steps: ["Open Canvas and create a project.", "Generate a product still as the first node.", "Add video nodes that use it as their reference.", "Add voiceover and music nodes.", "Regenerate any shot, then put it together."],
       cta: { label: "Open Canvas", href: "/canvas" },
-      note: `Canvas itself is part of BuzzVideo. What you generate is billed in credits: the ${SIGNUP_CREDITS} free credits cover Seedream 4.5 and Seedream 5.0 lite images and Seed Audio 1.0, and video models need a Starter, Pro or Ultra plan.`,
+      note: `Canvas itself is part of BuzzVideo. What you generate is billed in credits: the ${SIGNUP_CREDITS} free credits cover Seedream 4.5 and Seedream 5.0 lite images and Seed Audio 1.0, and video models need a paid plan. The [pricing page](/pricing) shows which plan includes each one.`,
     },
     faq: [
       { q: "What can I make on Canvas?", a: "Images, video clips, voiceovers, music and sound effects, all on one board and from one BuzzVideo account." },
@@ -991,7 +999,7 @@ export const TUTORIALS: Guide[] = [
       { q: "Which tools can I run on a Canvas node?", a: "On a video node: Motion Control, Lip Sync, 3D to Video and Upscale. On an image node: Talking Avatar and Upscale. Each result lands on the board as a new node." },
       { q: "How long can a clip on Canvas be?", a: "Up to 30 seconds per clip with Seedance 2.5 or Kling 4.0. Longer ads are built from several shots on the board." },
       { q: "Can I add a voiceover and captions in Canvas?", a: "Yes. Make the voiceover or music with Seed Audio 1.0 and place it on your clips. Captions and cuts are also done in Canvas." },
-      { q: "Is Canvas free?", a: `Canvas itself is part of BuzzVideo. What you generate is billed in credits: the ${SIGNUP_CREDITS} free credits cover Seedream 4.5 and Seedream 5.0 lite images and Seed Audio 1.0, and video models need a Starter, Pro or Ultra plan.` },
+      { q: "Is Canvas free?", a: `Canvas itself is part of BuzzVideo. What you generate is billed in credits: the ${SIGNUP_CREDITS} free credits cover Seedream 4.5 and Seedream 5.0 lite images and Seed Audio 1.0, and video models need a paid plan. The pricing page shows which plan includes each one.` },
     ],
     sources: [],
     related: ["/canvas", "/marketing-agent", "/node-based-ai-video-canvas", "/consistent-character", "/ai-short-drama"],
@@ -1000,7 +1008,7 @@ export const TUTORIALS: Guide[] = [
       steps: [
         "Open Canvas in BuzzVideo and create a project.",
         "Add an image node and generate the product still that sets the look.",
-        "Add a video node and use the still as its reference or first frame.",
+        "Add a Seedance 2.5 video node and use the still as its reference or first frame.",
         "Add more video nodes, each using the previous shot as its reference.",
         "Add voiceover and music nodes for the sound.",
         "Regenerate any node that isn't right.",
@@ -1028,8 +1036,8 @@ export const TUTORIALS: Guide[] = [
           {
             kind: "ul",
             items: [
-              "A BuzzVideo account on any plan. Connecting is free, including on Free, and generations from the chat use the same plan and credits as the web app.",
-              "A Starter, Pro or Ultra plan for video, the same as in the web app. On Free you can make Seedream 4.5 and Seedream 5.0 lite images and Seed Audio 1.0 voiceovers with your free credits.",
+              "A BuzzVideo account on any plan. Connecting is free, including on the free plan, and generations from the chat use the same plan and credits as the web app.",
+              "A paid plan for video, the same as in the web app. The [pricing page](/pricing) shows which plan includes each video model. On the free plan you can make Seedream 4.5 and Seedream 5.0 lite images and Seed Audio 1.0 voiceovers with your free credits.",
               "Claude (desktop or claude.ai) or ChatGPT. Other MCP-compatible clients work too.",
               `The connector URL: ${MCP_URL}. It is the same URL for every client.`,
             ],
@@ -1078,7 +1086,7 @@ export const TUTORIALS: Guide[] = [
             head: ["Job", "What to type"],
             rows: [
               ["One clip", "Make a 10-second 9:16 video ad of this product photo with Seedance 2.5."],
-              ["A UGC ad", "Use BuzzVideo to make a 15-second 9:16 UGC review video of my product. Ask me for the product photo first."],
+              ["A UGC ad", "Use BuzzVideo to make a 15-second 9:16 UGC review video of my product with Seedance 2.5. Ask me for the product photo first."],
               ["Ads from a product page", "Use the BuzzVideo link-to-ad skill. Turn my product page into ready-to-run ads. Ask me for the product link first."],
               ["A voiceover", "Read this script in a warm, friendly voice with Seed Audio 1.0."],
             ],
@@ -1091,12 +1099,12 @@ export const TUTORIALS: Guide[] = [
         id: "models-and-settings",
         h2: "Which model and settings should you pick?",
         blocks: [
-          { kind: "p", text: "If you don't name a model, BuzzVideo picks one that fits the request and names it in the reply. To choose, say the model, the length and the aspect ratio in your message:" },
+          { kind: "p", text: "If you don't name a model, BuzzVideo picks one that fits the request and names it in the reply. The examples in this tutorial use Seedance 2.5. To choose, say the model, the length and the aspect ratio in your message:" },
           {
             kind: "table",
             head: ["Model", "Clip length", "Resolution", "Good for"],
             rows: [
-              ["Seedance 2.5", "4 to 30 seconds", "480p, 720p, 1080p", "Premium product and ad shots"],
+              ["Seedance 2.5", "4 to 30 seconds", "480p, 720p, 1080p", "The model this tutorial uses, for product and ad shots"],
               ["Seedance 2.0", "4 to 15 seconds", "480p to 4K", "Cinematic hero ads at up to 4K"],
               ["Kling 3.0", "3 to 15 seconds", "720p, 1080p, 4K", "Multi-shot story ads with dialogue"],
               ["MiniMax H3", "5 to 15 seconds", "768P, 2K, 4K", "The same character across clips, with native audio"],
@@ -1132,7 +1140,7 @@ export const TUTORIALS: Guide[] = [
     faq: [
       { q: "What is the BuzzVideo MCP connector URL?", a: `${MCP_URL}. Paste it wherever your client asks for a remote MCP server or custom connector URL, then sign in to your BuzzVideo account.` },
       { q: "Which AI chats does BuzzVideo MCP work with?", a: "Claude (desktop and claude.ai) and ChatGPT today. Other MCP-compatible clients work too: point them at the connector URL and sign in." },
-      { q: "Is BuzzVideo MCP free?", a: `Connecting it is free on every plan, including Free. Video made through it needs a Starter, Pro or Ultra plan, as in the web app; on Free, the ${SIGNUP_CREDITS} free credits new accounts get cover Seedream 4.5 and Seedream 5.0 lite images and Seed Audio 1.0 audio, and Free work carries a watermark.` },
+      { q: "Is BuzzVideo MCP free?", a: `Connecting it is free on every plan, including the free plan. Video made through it needs a paid plan, as in the web app, and the pricing page shows which plan includes each model. On the free plan, the ${SIGNUP_CREDITS} free credits new accounts get cover Seedream 4.5 and Seedream 5.0 lite images and Seed Audio 1.0 audio, and that work carries a watermark.` },
       { q: "Which models can I use from the chat?", a: "The same ones as the BuzzVideo web app, including Seedance 2.5, Seedance 2.0, Kling 3.0 and MiniMax H3 for video, plus image models and Seed Audio 1.0 for voice. Ask for a specific model at any time." },
       { q: "Where do the videos I make in the chat go?", a: "Into your BuzzVideo library, the same one as the web app, on the same plan. The clip also comes back in the conversation." },
       { q: "Can I use my own product photos?", a: "Yes. Attach an image in the chat and ask for a UGC ad, a product shot or an animated version of it. The assistant sends the photo to BuzzVideo as a reference image." },
@@ -1177,7 +1185,7 @@ export const TUTORIALS: Guide[] = [
               "Reference images of the character: real photos you have the rights to, or a character you generate first.",
               "Several angles. A front view plus a few others works better than one photo.",
               "A shot list, so you know which scenes need the character.",
-              "A Starter, Pro or Ultra plan for the video shots. The stills can be made on free credits with Seedream 4.5.",
+              "A paid plan for the video shots. The [pricing page](/pricing) shows which plan includes each video model. The stills can be made on free credits with Seedream 4.5.",
             ],
           },
         ],
@@ -1211,8 +1219,8 @@ export const TUTORIALS: Guide[] = [
               "Check each still against the references before you animate it. Fixing a still costs less than fixing a clip.",
             ],
           },
-          { kind: "p", text: "Then turn each still into a clip. In Video Gen, set the still as the Start frame in First & Last Frame mode, or add your references in Omni Reference mode. On Kling 4.0, Omni Reference also has an Element slot for a character: pick a front view first, then up to 3 more angles." },
-          { kind: "media", media: { from: "video", match: "holding a serum bottle and talking to camera in her bathroom", caption: "A talking-to-camera clip generated with MiniMax H3, with native audio and lip sync." } },
+          { kind: "p", text: "Then turn each still into a clip with Seedance 2.5. In Video Gen, pick Seedance 2.5 and set the still as the Start frame in First & Last Frame mode, or add up to 30 references in Omni Reference mode. If you want an Element slot for the character, switch to Kling 4.0: its Omni Reference mode has one, and you pick a front view first, then up to 3 more angles." },
+          { kind: "media", media: { from: "video", match: "unboxing a parcel on a living room floor", caption: "A woman unboxing a parcel and talking to camera, generated with Seedance 2.5 with sound." } },
         ],
       },
       {
@@ -1226,9 +1234,9 @@ export const TUTORIALS: Guide[] = [
               ["Nano Banana 2.1", "Image", "Up to 14", "1K, 2K or 4K", "The character stills and extra angles"],
               ["GPT Image 2.5 Sunburst", "Image", "Up to 16", "Quality from Low to Max", "Stills that need the most references"],
               ["Seedream 4.5", "Image", "Up to 14", "2K or 4K", "Stills on free credits"],
+              ["Seedance 2.5", "Video", "Up to 30", "4 to 30 seconds, up to 1080p", "The model this tutorial uses. Every reference image of the character fits in one prompt."],
               ["MiniMax H3", "Video", "Up to 9", "5 to 15 seconds, up to 4K", "The same character across clips, with native audio and lip sync"],
-              ["Kling 4.0", "Video", "Up to 10", "3 to 30 seconds, up to 1080p", "Long single takes, so the face has fewer cuts to change across"],
-              ["Seedance 2.5", "Video", "Up to 30", "4 to 30 seconds, up to 1080p", "Shots that need many references at once"],
+              ["Kling 4.0", "Video", "Up to 10", "3 to 30 seconds, up to 1080p", "Long single takes, plus an Element slot for a character"],
             ],
           },
         ],
@@ -1253,17 +1261,17 @@ export const TUTORIALS: Guide[] = [
     ],
     buzz: {
       title: "How to do it on BuzzVideo",
-      steps: ["Generate or upload four or five reference images of the character.", "Attach the same references to every image prompt.", "Say what must stay the same: face, hair and outfit.", "Animate each still with MiniMax H3 or Kling 4.0."],
+      steps: ["Generate or upload four or five reference images of the character.", "Attach the same references to every image prompt.", "Say what must stay the same: face, hair and outfit.", "Animate each still with Seedance 2.5."],
       cta: { label: "Make a consistent character", href: "/consistent-character" },
-      note: `For images, Seedream 4.5 takes up to 14 reference images and works with the ${SIGNUP_CREDITS} free credits new accounts get. Animating the character needs a Starter, Pro or Ultra plan.`,
+      note: `For images, Seedream 4.5 takes up to 14 reference images and works with the ${SIGNUP_CREDITS} free credits new accounts get. Animating the character needs a paid plan, and the [pricing page](/pricing) shows which plan includes each video model.`,
     },
     faq: [
       { q: "How do I keep the same character in AI images?", a: "Use the same reference images in every prompt and say what must stay the same: face, hair and outfit. Several angles of the character work better than one photo." },
       { q: "Do I need to train a LoRA?", a: "No. Nothing is trained and there is no adapter to set up. Every shot is generated from the same reference photos you attach to the prompt." },
       { q: "How many reference images can I use?", a: "Up to 14 on Nano Banana 2.1 and Seedream 4.5, and up to 16 on GPT Image 2.5 Sunburst. In video, MiniMax H3 takes up to 9, Kling 4.0 up to 10 and Seedance 2.5 up to 30." },
-      { q: "Which model keeps a character consistent in video?", a: "MiniMax H3 is built for consistent characters and makes 5 to 15 second clips with native audio and lip sync. Kling 4.0 holds one take for up to 30 seconds, so there are fewer cuts for the face to change across." },
+      { q: "Which model keeps a character consistent in video?", a: "Seedance 2.5 takes up to 30 reference images, so the whole set of character references goes into every clip of 4 to 30 seconds. MiniMax H3 is built for consistent characters with native audio and lip sync, and Kling 4.0 holds one take for up to 30 seconds." },
       { q: "Can I use a real person as the character?", a: "Yes, if you have the rights to the photos. You can also generate a character first and use those images as the references." },
-      { q: "Can I make a consistent character for free?", a: `For images, yes. Seedream 4.5 takes up to 14 reference images and works with the ${SIGNUP_CREDITS} free credits new accounts get. Animating the character needs a Starter, Pro or Ultra plan.` },
+      { q: "Can I make a consistent character for free?", a: `For images, yes. Seedream 4.5 takes up to 14 reference images and works with the ${SIGNUP_CREDITS} free credits new accounts get. Animating the character needs a paid plan, and the pricing page shows which plan includes each video model.` },
     ],
     sources: [],
     related: ["/consistent-character", "/ai-influencer-generator", "/minimax-h3", "/ai-short-drama", "/image-to-video"],
@@ -1275,11 +1283,18 @@ export const TUTORIALS: Guide[] = [
         "Attach the same references to every image prompt.",
         "Describe each new scene and repeat what must stay the same.",
         "Check each still against the references.",
-        "Animate each still as the Start frame, or add the references in Omni Reference mode.",
+        "Animate each still with Seedance 2.5 as the Start frame, or add the references in Omni Reference mode.",
       ],
     },
   },
+  startMakingAiVideos,
+  seedanceTutorial,
+  klingVsSeedance,
+  nanoBananaTutorial,
+  facelessChannel,
+  aiCartoonShow,
 ];
 
 /** 教程发布到 YouTube 后的链接(slug → 网址)。现在都还没发布，留空;有了链接页面会多一个「Watch on YouTube」按钮 */
-export const YOUTUBE: Record<string, string> = {};
+/* YouTube 链接从 videos.ts(官网和 YouTube 共用的视频清单)派生，发布后只改那一个文件 */
+export const YOUTUBE: Record<string, string> = Object.fromEntries(VIDEOS.filter((v) => v.slug && v.youtubeId).map((v) => [v.slug!, watchUrl(v)!]));

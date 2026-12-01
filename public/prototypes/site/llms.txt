@@ -1,6 +1,6 @@
 # BuzzVideo
 
-> BuzzVideo is an AI ad generator for marketers and creators. Its Marketing Agent turns a product photo, link or idea into campaign-ready video and image ads, using leading models such as Seedance, Kling, Nano Banana and GPT Image in one place.
+> BuzzVideo is an AI ad production studio by PressLogic. Its Marketing Agent turns a product photo, link or idea into campaign-ready video and image ads, using leading models such as Seedance, Kling, Nano Banana and GPT Image in one place.
 
 New accounts get 500 free credits, usable on Seedream 4.5, Seedream 5.0 lite, Seed Audio 1.0 and the image upscaler; video generation needs a Starter, Pro or Ultra plan. Work made on the Free plan carries a watermark; paid plans remove it. Everything you generate can be used commercially. BuzzVideo MCP (https://mcp.buzzvideo.ai/mcp) lets ChatGPT, Claude and other MCP clients generate videos, images and audio on a BuzzVideo account.
 
@@ -238,7 +238,7 @@ New accounts get 500 free credits, usable on Seedream 4.5, Seedream 5.0 lite, Se
 
 ## Tutorials
 
-- [BuzzVideo Tutorials](https://buzzvideo.ai/tutorials): Step-by-step BuzzVideo tutorials for ads, product videos, avatars and workflows.
+- [AI Video Tutorials](https://buzzvideo.ai/tutorials): Free step-by-step AI video tutorials from BuzzVideo, each a YouTube video with a written guide: AI ads, UGC ads, product videos, avatars and videos made with Claude.
 - [How to Make Ads with the Marketing Agent](https://buzzvideo.ai/tutorials/marketing-agent): BuzzVideo Marketing Agent tutorial: write the brief, add a product photo or link, review the plan it shows, then get video and image ads in one chat.
 - [How to Turn a Product Link into a Video Ad](https://buzzvideo.ai/tutorials/url-to-video): URL to video tutorial: paste a product page link into the URL / Doc slot, pick length and aspect ratio, and Wan 3.0 turns the page into a video ad.
 - [How to Make an AI UGC Video Ad, Step by Step](https://buzzvideo.ai/tutorials/ai-ugc-video): AI UGC video tutorial: start from UGC Avatar, upload one product photo, describe the creator and hook, confirm the plan and get a 9:16 creator-style ad.
@@ -249,6 +249,12 @@ New accounts get 500 free credits, usable on Seedream 4.5, Seedream 5.0 lite, Se
 - [How to Build a Workflow on Canvas](https://buzzvideo.ai/tutorials/canvas): Canvas tutorial: generate images, video and audio as connected nodes, use one shot as the next one's reference, and build a whole ad on one board.
 - [How to Make Videos in Claude & ChatGPT with MCP](https://buzzvideo.ai/tutorials/buzzvideo-mcp): BuzzVideo MCP tutorial: add the connector URL in Claude or add BuzzVideo in ChatGPT, sign in once, then ask for videos, images and voiceovers in the chat.
 - [How to Keep a Character Consistent Across Shots](https://buzzvideo.ai/tutorials/consistent-character): Consistent character tutorial: build a set of reference images, attach the same ones to every prompt, then animate each still as the start frame of its shot.
+- [How to Make AI Videos: Beginner Guide](https://buzzvideo.ai/tutorials/start-making-ai-videos): How to make AI videos as a beginner: choose text to video or image to video, write a clear prompt, set ratio, duration and resolution, then generate.
+- [Seedance 2.5 Tutorial: Full Beginner Guide](https://buzzvideo.ai/tutorials/seedance-2-5-tutorial): Seedance 2.5 tutorial: how to use text to video, Omni Reference, first and last frame, Edit Video and Extend Video on BuzzVideo, with settings and prompts.
+- [Kling 4.0 vs Seedance 2.5: Same 5 Prompts](https://buzzvideo.ai/tutorials/kling-4-vs-seedance-2-5): Kling 4.0 vs Seedance 2.5 side by side: clip length, resolution, references and audio from the specs, plus five prompts to run on both and what to check.
+- [Nano Banana 2.1 Tutorial: How to Use It](https://buzzvideo.ai/tutorials/nano-banana-2-1-tutorial): Nano Banana 2.1 tutorial: how to use Nano Banana on BuzzVideo to generate images, edit with a prompt and keep a product the same with up to 14 references.
+- [How to Start a Faceless YouTube Channel With AI](https://buzzvideo.ai/tutorials/faceless-youtube-channel): Faceless YouTube channel AI guide: pick a format, write the script, generate visuals, voiceover and music, then export 16:9 videos and 9:16 Shorts.
+- [AI Animation Tutorial: Make an AI Cartoon Show](https://buzzvideo.ai/tutorials/ai-cartoon-show): AI animation tutorial: outline an episode, design the characters as reference images, generate each scene as a still, animate it, then add voices and sound.
 
 ## Solutions by industry and platform
 

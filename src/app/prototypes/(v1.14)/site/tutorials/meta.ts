@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { TUTORIALS } from "./content";
 
 const SITE = "https://buzzvideo.ai";
+/* 2026-11-30 SEO / GEO:核心词放最前(ai video tutorial / how to make ai videos),带上 YouTube */
 export const HUB = {
-  title: "BuzzVideo Tutorials: Step-by-Step AI Video Guides | BuzzVideo",
-  description: "Step-by-step BuzzVideo tutorials: make ads with the Marketing Agent, turn a link or photo into a video, build UGC ads, avatars, Canvas workflows and more.",
+  title: "AI Video Tutorials: Step-by-Step Guides on YouTube | BuzzVideo",
+  description: "AI video tutorials from BuzzVideo: free step-by-step videos and written guides for making AI ads, UGC ads, product videos, avatars and videos with Claude.",
 };
 export function tutorialMeta(slug?: string): Metadata {
   const g = slug ? TUTORIALS.find((t) => t.slug === slug) : undefined;

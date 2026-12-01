@@ -1,6 +1,36 @@
 {
- "generated": "2026-11-11 10:12",
+ "generated": "2026-11-30 18:54",
  "films": [
+  {
+   "id": "yt-tutorial-01",
+   "category": "教程",
+   "title": "YouTube 01 · Image to Video AI: Beginner Tutorial",
+   "desc": "图生视频入门：在 Marketing Agent 页传图、选 Seedance 2.5、写 prompt、设置、生成，讲清为什么长片子会跑偏",
+   "order": -10,
+   "versions": [
+    {
+     "label": "最新版",
+     "date": "2026-11-30",
+     "note": "",
+     "files": [
+      {
+       "label": "1080p 成片",
+       "name": "01_Image-to-Video-Beginner-Tutorial.mp4",
+       "size": 70992346,
+       "mtime": "2026-11-30",
+       "w": 1920,
+       "h": 1080,
+       "dur": 205.3,
+       "key": "87f6f915ab46/01_Image-to-Video-Beginner-Tutorial.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo教程工程/02-视频/01_image-to-video/成片/01_Image-to-Video-Beginner-Tutorial.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/yt-tutorial-01.jpg",
+   "updated": "2026-11-30"
+  },
   {
    "id": "talk-01",
    "category": "宣讲片",
@@ -22,7 +52,7 @@
        "h": 2160,
        "dur": 26.6,
        "key": "c77519418507/01_开场Demo_4K.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/c77519418507/01_%E5%BC%80%E5%9C%BADemo_4K.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/宣讲片/成片/01_开场Demo/4K/01_开场Demo_4K.mp4"
       },
       {
@@ -46,7 +76,7 @@
        "h": 1080,
        "dur": 26.6,
        "key": "ec0a62dad541/01_开场Demo_share.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/ec0a62dad541/01_%E5%BC%80%E5%9C%BADemo_share.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/宣讲片/成片/01_开场Demo/压缩版/01_开场Demo_share.mp4"
       }
      ]
@@ -76,7 +106,7 @@
        "h": 2160,
        "dur": 24.7,
        "key": "9bbd1be7d617/02_Enterprise_4K.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/9bbd1be7d617/02_Enterprise_4K.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/宣讲片/成片/02_Enterprise/4K/02_Enterprise_4K.mp4"
       },
       {
@@ -100,7 +130,7 @@
        "h": 1080,
        "dur": 24.7,
        "key": "11342d00d654/02_Enterprise_share.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/11342d00d654/02_Enterprise_share.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/宣讲片/成片/02_Enterprise/压缩版/02_Enterprise_share.mp4"
       }
      ]
@@ -130,7 +160,7 @@
        "h": 2160,
        "dur": 33.6,
        "key": "b948dc8ece00/03_MCP_4K.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/b948dc8ece00/03_MCP_4K.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/宣讲片/成片/03_MCP/4K/03_MCP_4K.mp4"
       },
       {
@@ -154,7 +184,7 @@
        "h": 1080,
        "dur": 33.6,
        "key": "afa7a7ce2a99/03_MCP_share.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/afa7a7ce2a99/03_MCP_share.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/宣讲片/成片/03_MCP/压缩版/03_MCP_share.mp4"
       }
      ]
@@ -184,7 +214,7 @@
        "h": 2160,
        "dur": 45.4,
        "key": "52cf0dc3cae1/04_3DStudio_4K.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/52cf0dc3cae1/04_3DStudio_4K.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/宣讲片/成片/04_3DStudio/4K/04_3DStudio_4K.mp4"
       },
       {
@@ -196,7 +226,7 @@
        "h": 2160,
        "dur": 45.4,
        "key": "5255ec51b2d7/04_3DStudio_4K_压缩.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/5255ec51b2d7/04_3DStudio_4K_%E5%8E%8B%E7%BC%A9.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/宣讲片/成片/04_3DStudio/压缩版/04_3DStudio_4K_压缩.mp4"
       },
       {
@@ -208,7 +238,7 @@
        "h": 1080,
        "dur": 45.4,
        "key": "89b1c71c610e/04_3DStudio_share.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/89b1c71c610e/04_3DStudio_share.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/宣讲片/成片/04_3DStudio/压缩版/04_3DStudio_share.mp4"
       },
       {
@@ -256,7 +286,7 @@
        "h": 2160,
        "dur": 27.5,
        "key": "17a9c44114bc/05_HybridReels_4K.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/17a9c44114bc/05_HybridReels_4K.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/宣讲片/成片/05_HybridReels/4K/05_HybridReels_4K.mp4"
       },
       {
@@ -280,7 +310,7 @@
        "h": 1080,
        "dur": 27.5,
        "key": "ebce3ca0ff65/05_HybridReels_share.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/ebce3ca0ff65/05_HybridReels_share.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/宣讲片/成片/05_HybridReels/压缩版/05_HybridReels_share.mp4"
       }
      ]
@@ -310,7 +340,7 @@
        "h": 2160,
        "dur": 39.6,
        "key": "3f4b43fa38f1/06_CanvasAgent_4K.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/3f4b43fa38f1/06_CanvasAgent_4K.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/宣讲片/成片/06_CanvasAgent/4K/06_CanvasAgent_4K.mp4"
       },
       {
@@ -322,7 +352,7 @@
        "h": 2160,
        "dur": 39.6,
        "key": "f7ecdf4d455b/06_CanvasAgent_4K_压缩.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/f7ecdf4d455b/06_CanvasAgent_4K_%E5%8E%8B%E7%BC%A9.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/宣讲片/成片/06_CanvasAgent/压缩版/06_CanvasAgent_4K_压缩.mp4"
       },
       {
@@ -334,7 +364,7 @@
        "h": 1080,
        "dur": 39.6,
        "key": "cd08e50d747a/06_CanvasAgent_share.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/cd08e50d747a/06_CanvasAgent_share.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/宣讲片/成片/06_CanvasAgent/压缩版/06_CanvasAgent_share.mp4"
       },
       {
@@ -376,7 +406,7 @@
        "h": 2160,
        "dur": 48.3,
        "key": "bf70794ac7d3/08_MCPSkill_ProductAd_4K.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/bf70794ac7d3/08_MCPSkill_ProductAd_4K.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/宣讲片/成片/08_MCPSkill_ProductAd/4K/08_MCPSkill_ProductAd_4K.mp4"
       },
       {
@@ -400,7 +430,7 @@
        "h": 1080,
        "dur": 48.3,
        "key": "d77c50daa0e5/08_MCPSkill_ProductAd_share.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/d77c50daa0e5/08_MCPSkill_ProductAd_share.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/宣讲片/成片/08_MCPSkill_ProductAd/压缩版/08_MCPSkill_ProductAd_share.mp4"
       },
       {
@@ -442,7 +472,7 @@
        "h": 2160,
        "dur": 17.0,
        "key": "1616f81cb489/Kling4.0_4K.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/1616f81cb489/Kling4.0_4K.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/模型宣传片/Kling4.0/4K/Kling4.0_4K.mp4"
       },
       {
@@ -466,7 +496,7 @@
        "h": 1080,
        "dur": 17.0,
        "key": "34131164c97b/Kling4.0_share.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/34131164c97b/Kling4.0_share.mp4",
        "local": "~/Desktop/BuzzVideo_Demo工程/模型宣传片/Kling4.0/压缩版/Kling4.0_share.mp4"
       }
      ]
@@ -508,7 +538,7 @@
        "h": 1080,
        "dur": 30.3,
        "key": "53155d556e9a/BuzzVideo_Demo_30s_v3_share.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/53155d556e9a/BuzzVideo_Demo_30s_v3_share.mp4",
        "local": "~/Desktop/BuzzVideo_Demo_30s_最终版/BuzzVideo_Demo_30s_v3_share.mp4"
       }
      ]
@@ -598,7 +628,7 @@
        "h": 2160,
        "dur": 27.5,
        "key": "f43cf78ff2ab/HybridReel上新弹窗-4K.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/f43cf78ff2ab/HybridReel%E4%B8%8A%E6%96%B0%E5%BC%B9%E7%AA%97-4K.mp4",
        "local": "~/Desktop/HybridReel弹窗视频工程/HybridReel上新弹窗-4K.mp4"
       },
       {
@@ -610,7 +640,7 @@
        "h": 1080,
        "dur": 27.5,
        "key": "d064b0f1f359/HybridReel上新弹窗.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/d064b0f1f359/HybridReel%E4%B8%8A%E6%96%B0%E5%BC%B9%E7%AA%97.mp4",
        "local": "~/Desktop/HybridReel弹窗视频工程/HybridReel上新弹窗.mp4"
       }
      ]
@@ -640,7 +670,7 @@
        "h": 1920,
        "dur": 6.0,
        "key": "f6bc8eacec8d/onboarding-ad.mp4",
-       "url": null,
+       "url": "https://65sniqami91e7zcl.public.blob.vercel-storage.com/video-library/f6bc8eacec8d/onboarding-ad.mp4",
        "local": "~/Desktop/BuzzVideo引导页工程/out/onboarding-ad.mp4"
       }
      ]
@@ -1878,6 +1908,714 @@
    ],
    "poster": "/video-library/posters/blog-ai-b-roll-generator-for-ads.jpg",
    "updated": "2026-11-10"
+  },
+  {
+   "id": "blog-faceless-ugc-ads",
+   "category": "博客视频",
+   "title": "faceless-ugc-ads",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-11",
+     "date": "2026-11-11",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "faceless_restock.mp4",
+       "size": 2592207,
+       "mtime": "2026-11-11",
+       "w": 720,
+       "h": 1280,
+       "dur": 12.7,
+       "key": "4953881cacd2/faceless_restock.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-11/faceless-ugc-ads/faceless_restock.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-faceless-ugc-ads.jpg",
+   "updated": "2026-11-11"
+  },
+  {
+   "id": "blog-amazon-video-ads",
+   "category": "博客视频",
+   "title": "amazon-video-ads",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-12",
+     "date": "2026-11-12",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "amazon_example.mp4",
+       "size": 7133698,
+       "mtime": "2026-11-12",
+       "w": 1280,
+       "h": 720,
+       "dur": 13.0,
+       "key": "e1eb477b96fa/amazon_example.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-12/amazon-video-ads/amazon_example.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-amazon-video-ads.jpg",
+   "updated": "2026-11-12"
+  },
+  {
+   "id": "blog-shared",
+   "category": "博客视频",
+   "title": "shared",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-12",
+     "date": "2026-11-12",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "kling4.mp4",
+       "size": 6145096,
+       "mtime": "2026-11-12",
+       "w": 1280,
+       "h": 720,
+       "dur": 10.0,
+       "key": "ffd26be6a7bb/kling4.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-12/shared/kling4.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "seedance25.mp4",
+       "size": 7112105,
+       "mtime": "2026-11-12",
+       "w": 1280,
+       "h": 720,
+       "dur": 10.1,
+       "key": "76438a94abf8/seedance25.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-12/shared/seedance25.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-shared.jpg",
+   "updated": "2026-11-12"
+  },
+  {
+   "id": "blog-shared",
+   "category": "博客视频",
+   "title": "shared",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-13",
+     "date": "2026-11-13",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "374422478971265024.mp4",
+       "size": 1845955,
+       "mtime": "2026-11-13",
+       "w": 720,
+       "h": 1280,
+       "dur": 13.7,
+       "key": "10512ca2ec82/374422478971265024.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-13/shared/374422478971265024.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "374422514002092032.mp4",
+       "size": 1753150,
+       "mtime": "2026-11-13",
+       "w": 720,
+       "h": 1280,
+       "dur": 15.3,
+       "key": "0324d83ab807/374422514002092032.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-13/shared/374422514002092032.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "374422541567057920.mp4",
+       "size": 2977910,
+       "mtime": "2026-11-13",
+       "w": 720,
+       "h": 1280,
+       "dur": 15.5,
+       "key": "bbcf02a808b8/374422541567057920.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-13/shared/374422541567057920.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "375532526418059264.mp4",
+       "size": 1016197,
+       "mtime": "2026-11-13",
+       "w": 1142,
+       "h": 690,
+       "dur": 10.0,
+       "key": "ab75221c96fd/375532526418059264.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-13/shared/375532526418059264.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "375595024160710656.mp4",
+       "size": 2481177,
+       "mtime": "2026-11-13",
+       "w": 1920,
+       "h": 1080,
+       "dur": 10.1,
+       "key": "d31db8ea72fc/375595024160710656.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-13/shared/375595024160710656.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "376951193718546432.mp4",
+       "size": 5876911,
+       "mtime": "2026-11-13",
+       "w": 720,
+       "h": 1280,
+       "dur": 15.1,
+       "key": "538a3920eb46/376951193718546432.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-13/shared/376951193718546432.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "usecase-product-explainer.mp4",
+       "size": 987388,
+       "mtime": "2026-11-13",
+       "w": 480,
+       "h": 854,
+       "dur": 15.1,
+       "key": "d1c5a0860103/usecase-product-explainer.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-13/shared/usecase-product-explainer.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-shared.jpg",
+   "updated": "2026-11-13"
+  },
+  {
+   "id": "blog-meta-ads-creative-studio",
+   "category": "博客视频",
+   "title": "meta-ads-creative-studio",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-16",
+     "date": "2026-11-16",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "lumea_static_to_video.mp4",
+       "size": 526832,
+       "mtime": "2026-11-16",
+       "w": 834,
+       "h": 1112,
+       "dur": 4.2,
+       "key": "609a1a8a63c1/lumea_static_to_video.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-16/meta-ads-creative-studio/lumea_static_to_video.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-meta-ads-creative-studio.jpg",
+   "updated": "2026-11-16"
+  },
+  {
+   "id": "blog-ai-ad-script-generator",
+   "category": "博客视频",
+   "title": "ai-ad-script-generator",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-17",
+     "date": "2026-11-17",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "lumea_vanity_script.mp4",
+       "size": 1573384,
+       "mtime": "2026-11-17",
+       "w": 834,
+       "h": 1112,
+       "dur": 10.1,
+       "key": "b1a59e2e7183/lumea_vanity_script.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-17/ai-ad-script-generator/lumea_vanity_script.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-ai-ad-script-generator.jpg",
+   "updated": "2026-11-17"
+  },
+  {
+   "id": "blog-creative-fatigue-meta-ads",
+   "category": "博客视频",
+   "title": "creative-fatigue-meta-ads",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-17",
+     "date": "2026-11-17",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "lumea_cobalt_concept.mp4",
+       "size": 909982,
+       "mtime": "2026-11-17",
+       "w": 834,
+       "h": 1112,
+       "dur": 6.0,
+       "key": "52b78c3477d6/lumea_cobalt_concept.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-17/creative-fatigue-meta-ads/lumea_cobalt_concept.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-creative-fatigue-meta-ads.jpg",
+   "updated": "2026-11-17"
+  },
+  {
+   "id": "blog-advantage-plus-placements",
+   "category": "博客视频",
+   "title": "advantage-plus-placements",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-18",
+     "date": "2026-11-18",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "duvet_11.mp4",
+       "size": 1446906,
+       "mtime": "2026-11-18",
+       "w": 720,
+       "h": 720,
+       "dur": 10.1,
+       "key": "54a4317bc462/duvet_11.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-18/advantage-plus-placements/duvet_11.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "duvet_45.mp4",
+       "size": 1889365,
+       "mtime": "2026-11-18",
+       "w": 720,
+       "h": 900,
+       "dur": 10.1,
+       "key": "b3684792bc46/duvet_45.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-18/advantage-plus-placements/duvet_45.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "duvet_916.mp4",
+       "size": 2467641,
+       "mtime": "2026-11-18",
+       "w": 720,
+       "h": 1280,
+       "dur": 10.1,
+       "key": "44612f8df653/duvet_916.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-18/advantage-plus-placements/duvet_916.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-advantage-plus-placements.jpg",
+   "updated": "2026-11-18"
+  },
+  {
+   "id": "blog-tiktok-ad-specs",
+   "category": "博客视频",
+   "title": "tiktok-ad-specs",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-18",
+     "date": "2026-11-18",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "ice_916.mp4",
+       "size": 2021750,
+       "mtime": "2026-11-18",
+       "w": 720,
+       "h": 1280,
+       "dur": 9.3,
+       "key": "468b0358c101/ice_916.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-18/tiktok-ad-specs/ice_916.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-tiktok-ad-specs.jpg",
+   "updated": "2026-11-18"
+  },
+  {
+   "id": "blog-heygen-avatar-6",
+   "category": "博客视频",
+   "title": "heygen-avatar-6",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-19",
+     "date": "2026-11-19",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "serum_916.mp4",
+       "size": 1707095,
+       "mtime": "2026-11-19",
+       "w": 720,
+       "h": 1280,
+       "dur": 10.1,
+       "key": "f255ce9d8231/serum_916.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-19/heygen-avatar-6/serum_916.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-heygen-avatar-6.jpg",
+   "updated": "2026-11-19"
+  },
+  {
+   "id": "blog-youtube-shorts-ad-specs",
+   "category": "博客视频",
+   "title": "youtube-shorts-ad-specs",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-19",
+     "date": "2026-11-19",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "snow_916.mp4",
+       "size": 1163492,
+       "mtime": "2026-11-19",
+       "w": 720,
+       "h": 1280,
+       "dur": 9.3,
+       "key": "9452e5ac87a5/snow_916.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-19/youtube-shorts-ad-specs/snow_916.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-youtube-shorts-ad-specs.jpg",
+   "updated": "2026-11-19"
+  },
+  {
+   "id": "blog-ai-ugc-ad-prompts",
+   "category": "博客视频",
+   "title": "ai-ugc-ad-prompts",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-23",
+     "date": "2026-11-23",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "grwm_916.mp4",
+       "size": 2169416,
+       "mtime": "2026-11-23",
+       "w": 720,
+       "h": 1280,
+       "dur": 10.1,
+       "key": "76b45c4c23e5/grwm_916.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-23/ai-ugc-ad-prompts/grwm_916.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-ai-ugc-ad-prompts.jpg",
+   "updated": "2026-11-23"
+  },
+  {
+   "id": "blog-pinterest-video-ad-specs",
+   "category": "博客视频",
+   "title": "pinterest-video-ad-specs",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-23",
+     "date": "2026-11-23",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "ornament_916.mp4",
+       "size": 1595822,
+       "mtime": "2026-11-23",
+       "w": 720,
+       "h": 1280,
+       "dur": 10.1,
+       "key": "1c66d91700b0/ornament_916.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-23/pinterest-video-ad-specs/ornament_916.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-pinterest-video-ad-specs.jpg",
+   "updated": "2026-11-23"
+  },
+  {
+   "id": "blog-instagram-reels-ad-specs",
+   "category": "博客视频",
+   "title": "instagram-reels-ad-specs",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-24",
+     "date": "2026-11-24",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "dress_916.mp4",
+       "size": 3863296,
+       "mtime": "2026-11-24",
+       "w": 720,
+       "h": 1280,
+       "dur": 9.4,
+       "key": "9701161ad5ae/dress_916.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-24/instagram-reels-ad-specs/dress_916.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-instagram-reels-ad-specs.jpg",
+   "updated": "2026-11-24"
+  },
+  {
+   "id": "blog-linkedin-video-ad-specs",
+   "category": "博客视频",
+   "title": "linkedin-video-ad-specs",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-25",
+     "date": "2026-11-25",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "mist_45.mp4",
+       "size": 1468090,
+       "mtime": "2026-11-25",
+       "w": 720,
+       "h": 900,
+       "dur": 9.7,
+       "key": "ea7abebeefb5/mist_45.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-25/linkedin-video-ad-specs/mist_45.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-linkedin-video-ad-specs.jpg",
+   "updated": "2026-11-25"
+  },
+  {
+   "id": "blog-new-year-ad-ideas",
+   "category": "博客视频",
+   "title": "new-year-ad-ideas",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-26",
+     "date": "2026-11-26",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "midnight-match-cut.mp4",
+       "size": 5846704,
+       "mtime": "2026-11-26",
+       "w": 1080,
+       "h": 1920,
+       "dur": 9.7,
+       "key": "00583cc2ecde/midnight-match-cut.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-26/new-year-ad-ideas/midnight-match-cut.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-new-year-ad-ideas.jpg",
+   "updated": "2026-11-26"
+  },
+  {
+   "id": "blog-snapchat-ad-specs",
+   "category": "博客视频",
+   "title": "snapchat-ad-specs",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-26",
+     "date": "2026-11-26",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "lens-cover-6s.mp4",
+       "size": 3005549,
+       "mtime": "2026-11-26",
+       "w": 1080,
+       "h": 1920,
+       "dur": 6.1,
+       "key": "ddb028a3809c/lens-cover-6s.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-26/snapchat-ad-specs/lens-cover-6s.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-snapchat-ad-specs.jpg",
+   "updated": "2026-11-26"
+  },
+  {
+   "id": "blog-ai-ugc-video-generator",
+   "category": "博客视频",
+   "title": "ai-ugc-video-generator",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-27",
+     "date": "2026-11-27",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "fridge-pov-ugc.mp4",
+       "size": 2743801,
+       "mtime": "2026-11-27",
+       "w": 1080,
+       "h": 1920,
+       "dur": 8.0,
+       "key": "c5bc06c460db/fridge-pov-ugc.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-27/ai-ugc-video-generator/fridge-pov-ugc.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-ai-ugc-video-generator.jpg",
+   "updated": "2026-11-27"
+  },
+  {
+   "id": "blog-dropshipping-video-ads",
+   "category": "博客视频",
+   "title": "dropshipping-video-ads",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-30",
+     "date": "2026-11-30",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "one-tap-golden-hour.mp4",
+       "size": 2565268,
+       "mtime": "2026-11-30",
+       "w": 1080,
+       "h": 1920,
+       "dur": 8.1,
+       "key": "bbbe70d41166/one-tap-golden-hour.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-30/dropshipping-video-ads/one-tap-golden-hour.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-dropshipping-video-ads.jpg",
+   "updated": "2026-11-30"
+  },
+  {
+   "id": "blog-tiktok-ads-mcp",
+   "category": "博客视频",
+   "title": "tiktok-ads-mcp",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-11-30",
+     "date": "2026-11-30",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "sneaker-sushi-bar.mp4",
+       "size": 1616120,
+       "mtime": "2026-11-30",
+       "w": 1080,
+       "h": 1920,
+       "dur": 6.1,
+       "key": "4af8019f1fe7/sneaker-sushi-bar.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-11-30/tiktok-ads-mcp/sneaker-sushi-bar.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-tiktok-ads-mcp.jpg",
+   "updated": "2026-11-30"
   }
  ]
 }

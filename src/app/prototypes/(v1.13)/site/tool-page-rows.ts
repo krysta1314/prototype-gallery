@@ -147,13 +147,11 @@ export const TOOL_ROWS: Record<string, RowMedia[]> = {
   {
    "kind": "video",
    "src": "/prototypes/site/pages/ai-ugc-video-generator/what.mp4",
-   "aspect": "4:3",
-   "alt": "A Latina woman in her 20s at her bedroom vanity holds up an AVEN serum bottle and talks to her phone camera",
-   "prompt": "A UGC video of a woman in her 20s at her vanity talking about my AVEN serum, upbeat and casual.",
-   "source": "AIGC dev 接口 2026-11-25",
-   "poster": "/prototypes/site/pages/ai-ugc-video-generator/what-poster.webp",
-   "model": "MiniMax H3 Max Avatar",
-   "modelSlug": "minimax-h3-max-avatar"
+   "aspect": "9:16",
+   "alt": "A get-ready-with-me UGC clip: a woman in a robe applies a berry liquid lipstick, then shows the finished look in a sequin top",
+   "prompt": "",
+   "source": "2026-11-30 换片：原来那条 AVEN 精华口播的人声像小孩(基频约 348 Hz),Monica 指定换成之前生成的这条口红 GRWM(站内复用 ai-ugc-ad-prompts/grwm_916.mp4,同 ai-ugc-ads/r3)",
+   "poster": "/prototypes/site/pages/ai-ugc-video-generator/what-poster.webp"
   },
   {
    "kind": "image",
@@ -199,7 +197,7 @@ export const TOOL_ROWS: Record<string, RowMedia[]> = {
    "aspect": "4:3",
    "alt": "A Black woman with box braids in a bright white kitchen holds the AVEN serum and talks to camera in Spanish",
    "prompt": "The same AVEN serum UGC ad in Spanish, with a creator in a bright kitchen.",
-   "source": "AIGC dev 接口 2026-11-25",
+   "source": "AIGC dev 接口 2026-11-25;2026-11-30 原配音像小孩(Sweet_Girl_2,基频约 317 Hz),Monica 要求用 Seed Audio 1.0 重新配成年女声西语、直接换音轨(画面没重做，口型不是按新配音生成的)",
    "poster": "/prototypes/site/pages/ai-ugc-video-generator/use3-poster.webp",
    "model": "MiniMax H3 Max Avatar",
    "modelSlug": "minimax-h3-max-avatar"
