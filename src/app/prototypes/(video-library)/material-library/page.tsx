@@ -1,12 +1,15 @@
 "use client";
 
-// 素材库：所有用 BuzzVideo 生成、带 assets.presslogic.com 链接的图片 / 视频 / 音频。
+// 素材库：三大类——图片、视频(BuzzVideo 生成的单条素材，带 assets.presslogic.com 链接)、成片(Claude 剪辑过的宣传片/成片，原视频库)。
+// 顺序：视频 / 图片 / 成片 / 音频(默认开视频)。地址带 ?tab=image|video|films|audio。
 // 做页面、教程、视频前先来这里找能复用的素材，没有再生成(省 token 和积分)。页面直接用 BuzzVideo 链接渲染，不走 Vercel Blob。
 // 清单由 scripts/material-library/build.py 扫桌面各工程 + 原型仓库生成，并按任务 ID 反查 prompt / 模型 / 参数。
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AudioLines, Check, ChevronLeft, ChevronRight, Copy, ExternalLink, Film, ImageIcon, Play, Search, X } from "lucide-react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { AudioLines, Check, Clapperboard, ChevronLeft, ChevronRight, Copy, Download, ExternalLink, Film, ImageIcon, Play, Search, X } from "lucide-react";
 import { DropdownSelect } from "@/components/ui/dropdown-select";
 import data from "./assets.json";
+import FilmLibrary, { FILM_COUNT } from "../video-library/Library";
 
 type Asset = {
   id: string; url: string; type: "image" | "video" | "audio"; ext: string; date: string;
@@ -17,16 +20,22 @@ const ALL = (data as unknown as { generated: string; assets: Asset[] }).assets;
 const GENERATED = (data as unknown as { generated: string }).generated;
 
 const FONT = '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif';
-const TYPES = [
-  { v: "all", label: "全部" },
-  { v: "image", label: "图片" },
-  { v: "video", label: "视频" },
-  { v: "audio", label: "音频" },
-] as const;
-type TypeV = (typeof TYPES)[number]["v"];
+type AssetType = Asset["type"];
+type Tab = AssetType | "films";
+const COUNT = { image: 0, video: 0, audio: 0 } as Record<AssetType, number>;
+ALL.forEach((a) => { COUNT[a.type] += 1; });
+/* 2026-12-02 Monica：素材库分三大类——图片 / 视频 / 宣传片·成片(Claude 剪辑过的) */
+const TABS: { v: Tab; label: string; hint: string; icon: typeof Film; n: number; unit: string }[] = [
+  { v: "video", label: "视频", hint: "BuzzVideo 生成的单条视频", icon: Film, n: COUNT.video, unit: "条" },
+  { v: "image", label: "图片", hint: "BuzzVideo 生成的图片", icon: ImageIcon, n: COUNT.image, unit: "张" },
+  { v: "films", label: "宣传片 / 成片", hint: "剪辑好的成片和历史版本", icon: Clapperboard, n: FILM_COUNT, unit: "支" },
+  { v: "audio", label: "音频", hint: "配音、音效和音乐", icon: AudioLines, n: COUNT.audio, unit: "段" },
+];
+const isTab = (v: string | null): v is Tab => v === "image" || v === "video" || v === "films" || v === "audio";
+const UNIT: Record<AssetType, string> = { image: "张图片", video: "条视频", audio: "段音频" };
 
 /** 图片缩略图走 CDN 缩放(原图常有 5MB+)。 */
-const thumb = (u: string, w = 420) => u.replace("https://assets.presslogic.com/", `https://assets.presslogic.com/cdn-cgi/image/width=${w},quality=78,format=auto,fit=scale-down/`);
+const thumb = (u: string, w = 640) => u.replace("https://assets.presslogic.com/", `https://assets.presslogic.com/cdn-cgi/image/width=${w},quality=78,format=auto,fit=scale-down/`);
 const haystack = (a: Asset) => [a.prompt, a.labels.join(" "), a.model, a.projects.join(" "), a.used.join(" "), a.sources.join(" "), a.date, a.ext].join(" ").toLowerCase();
 const INDEX = ALL.map(haystack);
 /** 标题：优先用读得懂的标签；标签只是 t_v06 这类键名时改用 prompt 开头。 */
@@ -84,14 +93,14 @@ const ratioOf = (a: Asset) => (a.w && a.h ? a.w / a.h : parseRatio(a.ratio));
 
 /* 2026-12-01 Monica:「不要瀑布流，按照尺寸来分组」——每组内卡片同一比例、整齐网格。宽高由 scripts/material-library/dims.py 量好写进清单 */
 const GROUPS = [
-  { key: "9x16", name: "竖版 9:16", ratio: 9 / 16, min: 170, test: (r: number) => r > 0 && r < 0.62 },
-  { key: "3x4", name: "竖版 3:4 · 4:5", ratio: 4 / 5, min: 190, test: (r: number) => r >= 0.62 && r < 0.9 },
-  { key: "1x1", name: "方形 1:1", ratio: 1, min: 200, test: (r: number) => r >= 0.9 && r < 1.12 },
-  { key: "4x3", name: "横版 4:3 · 3:2", ratio: 4 / 3, min: 240, test: (r: number) => r >= 1.12 && r < 1.6 },
-  { key: "16x9", name: "横版 16:9", ratio: 16 / 9, min: 280, test: (r: number) => r >= 1.6 && r < 2 },
-  { key: "wide", name: "超宽横幅", ratio: 21 / 9, min: 340, test: (r: number) => r >= 2 },
+  { key: "9x16", name: "竖版 9:16", ratio: 9 / 16, min: 182, test: (r: number) => r > 0 && r < 0.62 },
+  { key: "3x4", name: "竖版 3:4 · 4:5", ratio: 4 / 5, min: 225, test: (r: number) => r >= 0.62 && r < 0.9 },
+  { key: "1x1", name: "方形 1:1", ratio: 1, min: 245, test: (r: number) => r >= 0.9 && r < 1.12 },
+  { key: "4x3", name: "横版 4:3 · 3:2", ratio: 4 / 3, min: 300, test: (r: number) => r >= 1.12 && r < 1.6 },
+  { key: "16x9", name: "横版 16:9", ratio: 16 / 9, min: 370, test: (r: number) => r >= 1.6 && r < 2 },
+  { key: "wide", name: "超宽横幅", ratio: 21 / 9, min: 470, test: (r: number) => r >= 2 },
   { key: "audio", name: "音频", ratio: 2, min: 220, test: () => false },
-  { key: "other", name: "尺寸未知", ratio: 1, min: 200, test: () => false },
+  { key: "other", name: "尺寸未知", ratio: 1, min: 245, test: () => false },
 ] as const;
 const groupOf = (a: Asset) => {
   if (a.type === "audio") return "audio";
@@ -127,7 +136,7 @@ function Tile({ a, onOpen, ratio }: { a: Asset; onOpen: () => void; ratio: numbe
         </span>
       </div>
       <div className="px-2.5 pb-2.5 pt-2">
-        <div className="truncate text-[12px] font-semibold text-[#250B03]">{title(a)}</div>
+        <div className="truncate text-[13px] font-semibold text-[#250B03]">{title(a)}</div>
         <div className="mt-0.5 truncate text-[11px] text-[#6F6C6C]">
           {[a.model, a.projects[0], a.date.slice(5)].filter(Boolean).join(" · ")}
         </div>
@@ -156,37 +165,93 @@ function Detail({ a, onClose, onStep, pos }: { a: Asset; onClose: () => void; on
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
   }, [onClose, onStep]);
+  // 全屏时锁住底下页面的滚动
+  useEffect(() => {
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = prev; };
+  }, []);
+  // 左右滑动切换：手机 / 平板用手指滑，电脑用触控板双指横滑。视频进度条那一条(底部)不算，免得拖进度时翻页
+  const stage = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    let acc = 0, last = 0, sx = 0, sy = 0, ok = false;
+    const wheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      const now = Date.now();
+      if (now - last < 500) return;
+      acc += e.deltaX;
+      if (Math.abs(acc) > 70) { onStep(acc > 0 ? 1 : -1); acc = 0; last = now; }
+    };
+    const start = (e: TouchEvent) => {
+      const t = e.touches[0], r = el.getBoundingClientRect();
+      sx = t.clientX; sy = t.clientY; ok = t.clientY < r.bottom - 90;
+    };
+    const end = (e: TouchEvent) => {
+      const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+      if (ok && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) onStep(dx < 0 ? 1 : -1);
+    };
+    el.addEventListener("wheel", wheel, { passive: false });
+    el.addEventListener("touchstart", start, { passive: true });
+    el.addEventListener("touchend", end, { passive: true });
+    return () => { el.removeEventListener("wheel", wheel); el.removeEventListener("touchstart", start); el.removeEventListener("touchend", end); };
+  }, [onStep]);
+  // 下载：素材域名允许跨域，取回来存成文件；取不到就退回新标签打开
+  const [dl, setDl] = useState<"" | "ing" | "done">("");
+  const download = async () => {
+    if (dl === "ing") return;
+    setDl("ing");
+    try {
+      const blob = await (await fetch(a.url)).blob();
+      const href = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = href;
+      link.download = a.url.split("/").pop() || `${a.id}.${a.ext}`;
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(href), 4000);
+      setDl("done");
+      window.setTimeout(() => setDl(""), 1600);
+    } catch {
+      setDl("");
+      window.open(a.url, "_blank", "noreferrer");
+    }
+  };
   const btn = "inline-flex h-9 items-center gap-1.5 rounded-md border border-[#E8E8E8] bg-white px-3 text-[14px] font-medium text-[#250B03] transition-colors duration-150 hover:bg-[#F5F5F5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5E1A]";
   return (
     <div className="fixed inset-0 z-40 flex" role="dialog" aria-modal="true" aria-label="素材详情">
-      <button aria-label="关闭" onClick={onClose} className="hidden flex-1 cursor-default bg-[#250B03]/45 md:block" />
-      <aside className="flex h-full w-full flex-col bg-white shadow-[0_4px_12px_rgb(37_11_3/0.08)] md:w-[min(92vw,1040px)] md:flex-row md:border-l md:border-[#E8E8E8]">
-        <div className="relative flex min-h-[38vh] flex-1 items-center justify-center bg-[#1A1210] p-4 md:min-h-0">
+      <aside className="flex h-full w-full flex-col md:flex-row">
+        {/* 2026-12-02 Monica：素材两边是半透明背景(透出底下的列表)，不要实心黑；点空白处关闭 */}
+        <div ref={stage} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} className="relative flex min-h-[45vh] min-w-0 flex-1 items-center justify-center bg-[#250B03]/55 p-4 backdrop-blur-[2px] md:min-h-0 md:p-8">
           {a.type === "image" ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={a.id} src={thumb(a.url, 1400)} alt={title(a)} className="max-h-full max-w-full rounded-lg object-contain" />
+            <img key={a.id} src={thumb(a.url, 2400)} alt={title(a)} className="max-h-full max-w-full rounded-lg object-contain shadow-[0_12px_40px_rgb(0_0_0/0.35)]" />
           ) : a.type === "video" ? (
-            <video key={a.id} src={a.url} controls autoPlay playsInline className="max-h-full max-w-full rounded-lg" />
+            <video key={a.id} src={a.url} controls autoPlay playsInline className="max-h-full max-w-full rounded-lg shadow-[0_12px_40px_rgb(0_0_0/0.35)]" />
           ) : (
             <div className="flex w-full max-w-md flex-col items-center gap-5 text-white">
               <AudioLines className="size-12 text-[#FF734D]" />
               <audio key={a.id} src={a.url} controls autoPlay className="w-full" />
             </div>
           )}
-          <button aria-label="上一个" onClick={() => onStep(-1)} className="absolute left-3 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/30"><ChevronLeft className="size-4" /></button>
-          <button aria-label="下一个" onClick={() => onStep(1)} className="absolute right-3 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/30"><ChevronRight className="size-4" /></button>
+          <button aria-label="上一个" onClick={() => onStep(-1)} className="absolute left-4 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#250B03]/60 text-white transition-colors hover:bg-[#250B03]/80"><ChevronLeft className="size-5" /></button>
+          <button aria-label="下一个" onClick={() => onStep(1)} className="absolute right-4 top-1/2 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#250B03]/60 text-white transition-colors hover:bg-[#250B03]/80"><ChevronRight className="size-5" /></button>
         </div>
-        <div className="flex w-full shrink-0 flex-col overflow-y-auto md:w-[380px]">
+        <div className="flex w-full shrink-0 flex-col overflow-y-auto bg-white md:w-[380px]">
           <div className="flex items-start justify-between gap-3 border-b border-[#E8E8E8] px-5 py-4">
             <div className="min-w-0">
               <h2 className="truncate text-[16px] font-semibold text-[#250B03]">{title(a)}</h2>
-              <p className="mt-0.5 text-[12px] text-[#6F6C6C]">{pos}　←/→ 切换，Esc 关闭</p>
+              <p className="mt-0.5 text-[12px] text-[#6F6C6C]">{pos}　左右滑动或 ←/→ 切换，Esc 关闭</p>
             </div>
             <button aria-label="关闭" onClick={onClose} className="flex size-8 shrink-0 items-center justify-center rounded-full text-[#6F6C6C] transition-colors hover:bg-[#F5F5F5]"><X className="size-4" /></button>
           </div>
           <div className="flex flex-wrap gap-2 px-5 pt-4">
-            <button className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#250B03] px-3 text-[14px] font-medium text-white transition-colors duration-150 hover:bg-[#3a1a10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5E1A] focus-visible:ring-offset-2" onClick={() => copy("url", a.url)}>
-              {done === "url" ? <Check className="size-4" /> : <Copy className="size-4" />}{done === "url" ? "已复制" : "复制链接"}
+            <button className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#250B03] px-3 text-[14px] font-medium text-white transition-colors duration-150 hover:bg-[#3a1a10] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5E1A] focus-visible:ring-offset-2 disabled:opacity-60" onClick={download} disabled={dl === "ing"}>
+              {dl === "done" ? <Check className="size-4" /> : <Download className="size-4" />}{dl === "ing" ? "下载中…" : dl === "done" ? "已下载" : "下载"}
+            </button>
+            <button className={btn} onClick={() => copy("url", a.url)}>
+              {done === "url" ? <Check className="size-4 text-[#10A239]" /> : <Copy className="size-4" />}{done === "url" ? "已复制" : "复制链接"}
             </button>
             {a.prompt && (
               <button className={btn} onClick={() => copy("prompt", a.prompt)}>
@@ -227,45 +292,109 @@ function Detail({ a, onClose, onStep, pos }: { a: Asset; onClose: () => void; on
   );
 }
 
-export default function AssetLibrary() {
+export default function MaterialLibraryPage() {
+  return <Suspense><MaterialLibrary /></Suspense>;
+}
+
+function MaterialLibrary() {
+  const param = useSearchParams().get("tab");
+  const tab: Tab = isTab(param) ? param : "video";
+  const setTab = (t: Tab) => { window.history.replaceState(null, "", `?tab=${t}`); window.scrollTo({ top: 0 }); };
+  return (
+    <div className="min-h-screen bg-white text-[#250B03]" style={{ fontFamily: FONT }}>
+      <header className="px-4 pb-5 pt-10">
+        <h1 className="text-[28px] font-bold tracking-tight">素材库</h1>
+        <p className="mt-2 max-w-3xl text-[14px] leading-relaxed text-[#6F6C6C]">
+          图片和视频是用 BuzzVideo 生成的单个素材，带 BuzzVideo 链接，可以直接放进页面或视频里用；宣传片 / 成片是剪辑好的完整片子，带历史版本和各种格式。
+          <span className="text-[#250B03]">做页面、教程、视频前先在这里搜，找不到再生成。</span>
+        </p>
+        <div className="mt-6 flex flex-wrap items-stretch gap-3" role="tablist" aria-label="素材大类">
+          {TABS.map((t) => {
+            const on = tab === t.v;
+            return (
+              <button key={t.v} role="tab" aria-selected={on} onClick={() => setTab(t.v)}
+                className={`flex min-w-[220px] flex-1 items-center gap-3 rounded-xl border px-4 py-3 text-left outline-none transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-[#FF5E1A] focus-visible:ring-offset-2 sm:flex-none ${on ? "border-[#250B03] bg-[#250B03] text-white" : "border-[#E8E8E8] bg-white text-[#250B03] hover:bg-[#F7F7F7]"}`}>
+                <span className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${on ? "bg-white/12 text-[#FFB48A]" : "bg-[#FFF6F0] text-[#FF5E1A]"}`}><t.icon className="size-5" /></span>
+                <span className="min-w-0">
+                  <span className="flex items-baseline gap-2">
+                    <span className="text-[16px] font-bold">{t.label}</span>
+                    <span className={`text-[12px] tabular-nums ${on ? "text-white/70" : "text-[#6F6C6C]"}`}>{t.n.toLocaleString()} {t.unit}</span>
+                  </span>
+                  <span className={`mt-0.5 block text-[12px] ${on ? "text-white/70" : "text-[#6F6C6C]"}`}>{t.hint}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </header>
+      {tab === "films" ? <FilmLibrary embedded /> : <AssetBrowser key={tab} type={tab} />}
+    </div>
+  );
+}
+
+function AssetBrowser({ type }: { type: AssetType }) {
   const [q, setQ] = useState("");
-  const [type, setType] = useState<TypeV>("all");
   const [project, setProject] = useState("all");
   const [model, setModel] = useState("all");
   const [sort, setSort] = useState<"new" | "old">("new");
   const [size, setSize] = useState<string>("all");
-  const [moreState, setMoreState] = useState<{ key: string; n: Record<string, number> }>({ key: "", n: {} });
+  const [moreState, setMoreState] = useState<{ key: string; n: number }>({ key: "", n: GROUP_PAGE * 2 });
+  const sentinel = useRef<HTMLDivElement>(null);
   const [openId, setOpenId] = useState<string | null>(null);
 
   const projects = useMemo(() => {
     const c = new Map<string, number>();
-    ALL.forEach((a) => a.projects.forEach((p) => c.set(p, (c.get(p) ?? 0) + 1)));
+    ALL.forEach((a) => a.type === type && a.projects.forEach((p) => c.set(p, (c.get(p) ?? 0) + 1)));
     return [...c.entries()].sort((a, b) => b[1] - a[1]);
-  }, []);
+  }, [type]);
   const models = useMemo(() => {
     const c = new Map<string, number>();
-    ALL.forEach((a) => a.model && c.set(a.model, (c.get(a.model) ?? 0) + 1));
+    ALL.forEach((a) => a.type === type && a.model && c.set(a.model, (c.get(a.model) ?? 0) + 1));
     return [...c.entries()].sort((a, b) => b[1] - a[1]);
-  }, []);
+  }, [type]);
 
   const shown = useMemo(() => {
     const kws = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const r = ALL.filter((a, i) =>
-      (type === "all" || a.type === type) &&
+      a.type === type &&
       (project === "all" || a.projects.includes(project)) &&
       (model === "all" || a.model === model) &&
       kws.every((k) => INDEX[i].includes(k)));
     return sort === "new" ? r : [...r].reverse();
   }, [q, type, project, model, sort]);
 
-  // 每组已展开的数量；筛选条件一变就回到默认(用 key 对比，不在 effect 里 setState)
+  // 2026-12-02 Monica：不要「再显示 N 个」按钮，往下滚自动加载。limit = 已渲染的总数(按尺寸组的顺序往下排)；
+  // 筛选条件一变就回到默认(用 key 对比，不在 effect 里 setState)
   const filterKey = [q, type, project, model, sort, size].join("|");
-  const more = moreState.key === filterKey ? moreState.n : {};
+  const limit = moreState.key === filterKey ? moreState.n : GROUP_PAGE * 2;
   const grouped = useMemo(() => {
     const m = new Map<string, Asset[]>();
     shown.forEach((a) => { const k = groupOf(a); (m.get(k) ?? m.set(k, []).get(k)!).push(a); });
     return GROUPS.map((g) => ({ ...g, items: m.get(g.key) ?? [] })).filter((g) => g.items.length);
   }, [shown]);
+
+  // 按组顺序分配 limit：前一组显示完才轮到下一组
+  const { visible, total } = useMemo(() => {
+    const gs = grouped.filter((g) => size === "all" || g.key === size);
+    let left = limit;
+    const out = [] as ((typeof gs)[number] & { show: number })[];
+    for (const g of gs) {
+      if (left <= 0) break;
+      const show = Math.min(left, g.items.length);
+      out.push({ ...g, show });
+      left -= show;
+    }
+    return { visible: out, total: gs.reduce((n, g) => n + g.items.length, 0) };
+  }, [grouped, size, limit]);
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el) return;
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) setMoreState({ key: filterKey, n: limit + GROUP_PAGE * 2 });
+    }, { rootMargin: "900px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [filterKey, limit, total]);
 
   const openIdx = openId ? shown.findIndex((a) => a.id === openId) : -1;
   const step = useCallback((d: number) => {
@@ -276,20 +405,10 @@ export default function AssetLibrary() {
     });
   }, [shown]);
   const close = useCallback(() => setOpenId(null), []);
-  const counts = useMemo(() => ({ image: ALL.filter((a) => a.type === "image").length, video: ALL.filter((a) => a.type === "video").length, audio: ALL.filter((a) => a.type === "audio").length }), []);
-  const filtered = q || type !== "all" || project !== "all" || model !== "all";
+  const filtered = q || project !== "all" || model !== "all";
 
   return (
-    <div className="min-h-screen bg-white text-[#250B03]" style={{ fontFamily: FONT }}>
-      <header className="px-4 pb-5 pt-10">
-        <h1 className="text-[28px] font-bold tracking-tight">素材库</h1>
-        <p className="mt-2 max-w-3xl text-[14px] leading-relaxed text-[#6F6C6C]">
-          用 BuzzVideo 生成过的 {counts.image.toLocaleString()} 张图片、{counts.video.toLocaleString()} 条视频、{counts.audio.toLocaleString()} 段音频都在这里，全部带 BuzzVideo 链接，可以直接放进页面或视频里用。
-          <span className="text-[#250B03]">做页面、教程、视频前先在这里搜，找不到再生成。</span>
-          清单更新于 {GENERATED}。
-        </p>
-      </header>
-
+    <>
       <div className="sticky top-0 z-20 border-y border-[#E8E8E8] bg-white/95 backdrop-blur">
         <div className="flex flex-wrap items-center gap-2 px-4 py-2.5">
           <label className="relative flex min-w-[260px] flex-1 items-center">
@@ -302,19 +421,6 @@ export default function AssetLibrary() {
             />
             {q && <button aria-label="清空搜索" onClick={() => setQ("")} className="absolute right-2 rounded-full p-0.5 text-[#6F6C6C] hover:bg-[#F5F5F5]"><X className="size-3.5" /></button>}
           </label>
-          <div className="flex h-8 rounded-md bg-[#F5F5F5] p-0.5" role="tablist" aria-label="素材类型">
-            {TYPES.map((t) => (
-              <button
-                key={t.v}
-                role="tab"
-                aria-selected={type === t.v}
-                onClick={() => setType(t.v)}
-                className={`rounded-[6px] px-3 text-[12px] transition-colors duration-150 ${type === t.v ? "bg-white font-semibold text-[#250B03] shadow-[0_1px_2px_rgb(0_0_0/0.05)]" : "text-[#6F6C6C] hover:text-[#250B03]"}`}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
           <div className="w-[160px]"><DropdownSelect size="sm" label="工程" value={project} onChange={setProject}
             options={[{ value: "all", label: "全部工程" }, ...projects.map(([p, n]) => ({ value: p, label: `${p}（${n}）` }))]} /></div>
           <div className="w-[200px]"><DropdownSelect size="sm" label="模型" value={model} onChange={setModel}
@@ -326,9 +432,9 @@ export default function AssetLibrary() {
 
       <main className="px-4 pb-20 pt-4">
         <div className="mb-3 flex items-center gap-3 text-[12px] text-[#6F6C6C]">
-          <span>{filtered ? `找到 ${shown.length.toLocaleString()} 个` : `共 ${ALL.length.toLocaleString()} 个`}</span>
+          <span>{filtered ? `找到 ${shown.length.toLocaleString()} ${UNIT[type]}` : `共 ${COUNT[type].toLocaleString()} ${UNIT[type]}`}，清单更新于 {GENERATED}</span>
           {filtered && (
-            <button onClick={() => { setQ(""); setType("all"); setProject("all"); setModel("all"); }} className="font-medium text-[#FF5E1A] hover:underline">清除筛选</button>
+            <button onClick={() => { setQ(""); setProject("all"); setModel("all"); }} className="font-medium text-[#FF5E1A] hover:underline">清除筛选</button>
           )}
         </div>
         {shown.length === 0 ? (
@@ -343,39 +449,36 @@ export default function AssetLibrary() {
           </div>
         ) : (
           <>
-            <div className="mb-5 flex flex-wrap gap-1.5">
+            {type !== "audio" && <div className="mb-5 flex flex-wrap gap-1.5">
               {[{ key: "all", name: "全部尺寸", n: shown.length }, ...grouped.map((g) => ({ key: g.key as string, name: g.name as string, n: g.items.length }))].map((c) => (
                 <button key={c.key} onClick={() => setSize(c.key)}
                   className={`inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12px] transition-colors duration-150 ${size === c.key ? "border-[#250B03] bg-[#250B03] font-semibold text-white" : "border-[#E8E8E8] bg-white text-[#250B03] hover:bg-[#F7F7F7]"}`}>
                   {c.name}<span className={size === c.key ? "text-white/70" : "text-[#9E9E9E]"}>{c.n.toLocaleString()}</span>
                 </button>
               ))}
-            </div>
-            {grouped.filter((g) => size === "all" || g.key === size).map((g) => {
-              const n = more[g.key] ?? (size === "all" ? GROUP_PAGE / 3 : GROUP_PAGE * 2);
-              return (
-                <section key={g.key} className="mb-10">
-                  <div className="mb-3 flex items-baseline gap-2">
-                    <h2 className="text-[16px] font-bold">{g.name}</h2>
-                    <span className="text-[12px] text-[#6F6C6C]">{g.items.length.toLocaleString()} 个</span>
-                  </div>
-                  <div className="grid gap-3" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${g.min}px, 1fr))` }}>
-                    {g.items.slice(0, n).map((a) => <Tile key={a.id} a={a} ratio={g.ratio} onOpen={() => setOpenId(a.id)} />)}
-                  </div>
-                  {n < g.items.length && (
-                    <button onClick={() => setMoreState({ key: filterKey, n: { ...more, [g.key]: n + GROUP_PAGE * 2 } })}
-                      className="mt-4 inline-flex h-9 items-center rounded-md border border-[#E8E8E8] bg-white px-4 text-[13px] font-medium text-[#250B03] transition-colors duration-150 hover:bg-[#F7F7F7]">
-                      再显示 {Math.min(GROUP_PAGE * 2, g.items.length - n)} 个（还有 {(g.items.length - n).toLocaleString()} 个）
-                    </button>
-                  )}
-                </section>
-              );
-            })}
+            </div>}
+            {visible.map((g) => (
+              <section key={g.key} className="mb-10">
+                <div className={`mb-3 items-baseline gap-2 ${type === "audio" ? "hidden" : "flex"}`}>
+                  <h2 className="text-[16px] font-bold">{g.name}</h2>
+                  <span className="text-[12px] text-[#6F6C6C]">{g.items.length.toLocaleString()} 个</span>
+                </div>
+                {/* 2026-12-02 Monica：所有类型、所有尺寸组都是一行 10 个(窗口窄时才减少) */}
+                <div className="grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-8 xl:grid-cols-10">
+                  {g.items.slice(0, g.show).map((a) => <Tile key={a.id} a={a} ratio={g.ratio} onOpen={() => setOpenId(a.id)} />)}
+                </div>
+              </section>
+            ))}
+            {limit < total ? (
+              <div ref={sentinel} className="py-6 text-center text-[12px] text-[#6F6C6C]">正在加载更多…（已显示 {limit.toLocaleString()} / {total.toLocaleString()}）</div>
+            ) : (
+              <div className="py-6 text-center text-[12px] text-[#9E9E9E]">已经到底了，共 {total.toLocaleString()} 个</div>
+            )}
           </>
         )}
       </main>
 
       {openIdx >= 0 && <Detail a={shown[openIdx]} onClose={close} onStep={step} pos={`第 ${openIdx + 1} / ${shown.length} 个`} />}
-    </div>
+    </>
   );
 }

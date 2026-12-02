@@ -62,14 +62,14 @@ Monica(PressLogic PM)的个人原型管理系统。一个 demo 画廊:首页列�
 
 ## 视频库（所有宣传片成片与历史版本）
 
-- 页面 `/prototypes/video-library`（路由组 `(video-library)`，画廊顶部「视频库」切换）。
+- 2026-12-02 起并进素材库，是它的第三大类「宣传片 / 成片」：`/prototypes/material-library?tab=films`（旧地址 `/prototypes/video-library` 会跳过去）。组件在 `(video-library)/video-library/Library.tsx`。
 - 清单 `library.json` 由 `scripts/video-library/build.py` 扫桌面各工程文件夹生成（来源列表写在 build.py 里），封面存 `public/video-library/posters/`。
 - 视频文件在 Vercel Blob（store `video-library`），`node scripts/video-library/upload.mjs` 上传新文件并回写链接（token 在 `.env.local` 的 `BLOB_READ_WRITE_TOKEN`，已上传的跳过）。
 - **新成片交付后**：在 build.py 加来源（或放进已扫描的文件夹）→ `python3 scripts/video-library/build.py` → `node scripts/video-library/upload.mjs` → 提交 library.json、posters 和 urls.json。
 
 ## 素材库（BuzzVideo 生成的图片 / 视频 / 音频）
 
-- 页面 `/prototypes/material-library`（路由组 `(video-library)`，画廊顶部「视频库」切换下）。和 v1.4 的产品原型 `asset-library` 不是一回事。
+- 页面 `/prototypes/material-library`（路由组 `(video-library)`，画廊顶部「素材库」切换）。顶部四个分类按这个顺序，地址带 `?tab=`：`video` 视频（默认）、`image` 图片（都是 BuzzVideo 生成的单条素材）、`films` 宣传片 / 成片（Claude 剪辑过的片子，原视频库）、`audio` 音频。和 v1.4 的产品原型 `asset-library` 不是一回事。
 - **做页面、教程、视频前先来这里搜能复用的素材，没有再生成**（省 token 和积分）。
 - 素材全部用 BuzzVideo 链接（`assets.presslogic.com`）直接渲染，不走 Vercel Blob；图片缩略图走 CDN 缩放。
 - 清单 `assets.json` 由 `python3 scripts/material-library/build.py` 生成：扫桌面各工程文件夹和本仓库里出现过的链接（来源列表在脚本的 `ROOTS`）。AIGC 接口生成的素材，链接文件名就是任务 ID，带上 `AIGC_TOKEN=<dev token>` 环境变量跑会反查 prompt / 模型 / 比例 / 时长并缓存到 `tasks-cache.json`（token 不落盘）。

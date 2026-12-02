@@ -16,7 +16,7 @@ const PLATFORMS: { id: Platform; label: string; icon: typeof Monitor }[] = [
   { id: "app", label: "APP", icon: Smartphone },
   { id: "docs", label: "文档类", icon: FileText },
   { id: "skills", label: "MCP Skill 库", icon: Blocks },
-  { id: "videos", label: "视频库", icon: Film },
+  { id: "videos", label: "素材库", icon: Film },
 ];
 
 export default function GalleryPage() {
@@ -57,9 +57,10 @@ export default function GalleryPage() {
         </div>
       </header>
 
-      {/* 顶部切换:网页版原型 / 手机 APP 原型 / 文档类 / MCP Skill 库 / 视频库 */}
+      {/* 顶部切换:网页版原型 / 手机 APP 原型 / 文档类 / MCP Skill 库 / 素材库 */}
       {/* 做成一个 switch:一条底槽里五段等宽,选中的那段是渐变滑块,切换时滑过去 */}
-      <div role="radiogroup" aria-label="平台" className="relative mb-4 inline-grid grid-cols-5 rounded-full border border-border bg-card p-1">
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div role="radiogroup" aria-label="平台" className="relative inline-grid grid-cols-5 rounded-full border border-border bg-card p-1">
         <span
           aria-hidden
           className="absolute inset-y-1 left-1 w-[calc(20%-1.6px)] rounded-full bg-gradient-to-r from-[#FFA73C] to-[#FF5255] shadow-[0_6px_16px_rgba(255,82,85,0.26)] transition-transform duration-200 ease-out"
@@ -87,11 +88,22 @@ export default function GalleryPage() {
         })}
       </div>
 
+      {/* 搜索框和顶部切换同一行、靠右(2026-12-02 Monica:从版本按钮那行挪上来) */}
+      <div className="relative w-full shrink-0 sm:w-52">
+        <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="搜索原型…"
+          className="h-[42px] w-full rounded-full border border-border bg-card pl-9 pr-4 text-sm outline-none transition focus-visible:border-[#ff5e1a] focus-visible:ring-2 focus-visible:ring-[#ff5e1a]/20"
+        />
+      </div>
+      </div>
+
       <div className="mb-8 space-y-3">
-        {/* 一级:在做的版本 + 专题 + 归档 + 已上线(APP 平台只有自己的版本线);搜索框和它们同一行、靠右,
-            版本按钮多到放不下时只在自己那块里换行,搜索框不会被挤到下一行 */}
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-start">
-          <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+        {/* 一级:在做的版本 + 专题 + 归档 + 已上线(APP 平台只有自己的版本线);搜索框在上面切换条那一行 */}
+        <div>
+          <div className="flex min-w-0 flex-wrap items-center gap-2">
           {versionChips(platform).map((v) => {
             // 选中二级里的某个版本时,一级的「已上线」保持高亮,不然会看不出自己在哪一层
             const active = v === "shipped" ? isShipped(version) : version === v;
@@ -112,17 +124,6 @@ export default function GalleryPage() {
               </button>
             );
           })}
-          </div>
-
-          {/* 搜索框靠右,和版本按钮同高(38px) */}
-          <div className="relative w-full shrink-0 sm:w-52">
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-            <input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="搜索原型…"
-              className="h-[38px] w-full rounded-full border border-border bg-card pl-9 pr-4 text-sm outline-none transition focus-visible:border-[#ff5e1a] focus-visible:ring-2 focus-visible:ring-[#ff5e1a]/20"
-            />
           </div>
         </div>
 

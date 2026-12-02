@@ -18,7 +18,7 @@ export type Version =
   | "邮件"
   | "文档类"
   | "MCP Skill 库"
-  | "视频库"
+  | "素材库"
   | "APP MVP"
   | "归档";
 export const VERSIONS: Version[] = [
@@ -40,7 +40,7 @@ export const VERSIONS: Version[] = [
   "邮件",
   "文档类",
   "MCP Skill 库",
-  "视频库",
+  "素材库",
   "APP MVP",
   "归档",
 ];
@@ -56,14 +56,14 @@ export const SHIPPED_VERSIONS: Version[] = ["v1.2", "v1.3", "v1.4", "v1.5", "v1.
 /** APP 平台自己的版本线(不跟网页版 v1.x 走):MVP → P1 → P2 */
 export const APP_VERSIONS: Version[] = ["APP MVP"];
 
-/** 画廊顶部的切换:网页版原型 / 手机 APP 原型 / 文档类 / MCP Skill 库 / 视频库 */
+/** 画廊顶部的切换:网页版原型 / 手机 APP 原型 / 文档类 / MCP Skill 库 / 素材库 */
 export type Platform = "web" | "app" | "docs" | "skills" | "videos";
 
 /** 这两个分类不进版本筛选栏,而是在顶部切换里单独占一格 */
 export const TAB_OF_VERSION: Partial<Record<Version, Platform>> = {
   文档类: "docs",
   "MCP Skill 库": "skills",
-  视频库: "videos",
+  素材库: "videos",
 };
 
 /** 一级筛选栏显示的分类:已上线的那几版收起来,由「已上线」这一颗代表;APP 版本只在 APP 平台下出现 */
@@ -99,19 +99,11 @@ export type Prototype = {
 export const PROTOTYPES: Prototype[] = [
   {
     slug: "material-library",
-    title: "素材库 · BuzzVideo 生成的图片 / 视频 / 音频",
-    desc: "所有用 BuzzVideo 生成过、带 assets.presslogic.com 链接的素材集中在这里(约 2,700 个:图片、视频、音频)。做页面、教程、视频前先来搜，能复用就不再生成，省 token 和积分。页面直接用 BuzzVideo 链接渲染(图片走 CDN 缩略图)，不依赖 Vercel Blob。可按类型 / 工程 / 模型筛选、搜 prompt;点开看大图或播放，复制链接、复制 prompt，并能看到这个素材已经用在哪个页面、来自哪个工程文件。清单由 `scripts/material-library/build.py` 扫桌面各工程和原型仓库生成，AIGC 接口生成的素材会按任务 ID 反查 prompt、模型、比例、时长。新素材只要链接写进过工程文件，重跑 build.py 就会收进来。",
-    date: "2026-11-30",
+    title: "素材库 · 视频 / 图片 / 宣传片·成片 / 音频",
+    desc: "所有素材集中在一个页面，分三大类:图片和视频是用 BuzzVideo 生成的单个素材(带 assets.presslogic.com 链接，可按工程 / 模型筛选、搜 prompt，复制链接和 prompt);宣传片 / 成片是 Claude 剪辑过的完整片子(宣讲片、模型宣传片、产品 Demo、YouTube 教程、博客视频等，带版本列表和各种格式，可播放、下载)。做页面、教程、视频前先来搜，能复用就不再生成。另有音频分类。清单由 `scripts/material-library/build.py` 和 `scripts/video-library/build.py` 生成。",
+    date: "2026-12-02",
     href: "/prototypes/material-library",
-    version: "视频库",
-  },
-  {
-    slug: "video-library",
-    title: "视频库 · 所有宣传片与历史版本",
-    desc: "我们做过的所有视频集中在这里:宣讲片 01–06、模型宣传片、30 秒产品 Demo、MCP 教程、产品内弹窗 / 引导视频、Enterprise 画布案例、MCP Skill 测试成片(含 round1–4 各轮)、博客视频。每支片子有封面、版本列表(最新版标出)和各种格式(4K 原版 / 4K 压缩 / 1080p 分享版 / 50MB 以内版),页面里直接播放、下载、复制链接或本机路径;可按分类筛选和搜索片名 / 文件名。视频文件放 Vercel Blob,清单由 `scripts/video-library/build.py` 扫桌面工程文件夹生成，新成片加进 build.py 的来源后重跑 build + upload 即可。宣讲片旧版本按「只留最新版」规则已进废纸篓，恢复后可补。",
-    date: "2026-11-06",
-    href: "/prototypes/video-library",
-    version: "视频库",
+    version: "素材库",
   },
   {
     slug: "site-landing",
