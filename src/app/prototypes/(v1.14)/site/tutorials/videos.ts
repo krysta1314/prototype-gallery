@@ -126,7 +126,7 @@ export const VIDEOS: TutorialVideo[] = [
     category: "start",
     startHere: 2,
     phase: 1,
-    videoUrl: "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-01/385974355290546176.mp4",
+    videoUrl: "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-02/386340513604755456.mp4",
     poster: "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-01/385985581462642688.jpg",
     duration: 205,
     // 章节按成片时间线(film/tl.js 每句旁白的起点);发布时 YouTube 描述里的时间戳照抄这份
@@ -184,9 +184,9 @@ export const VIDEOS: TutorialVideo[] = [
     category: "ads",
     startHere: 3,
     phase: 1,
-    videoUrl: "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-01/386120460670132224.mp4",
+    videoUrl: "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-02/386340520651186176.mp4",
     poster: "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-01/386120466059812864.jpg",
-    duration: 322,
+    duration: 323,
     // 章节按成片时间线(02_ai-ugc-ads/film/tl.js 各章节卡的起点);发布时 YouTube 描述里的时间戳照抄这份
     chapters: [
       [0, "What you'll make"],

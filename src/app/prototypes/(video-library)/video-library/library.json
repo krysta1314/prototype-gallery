@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01 19:45",
+ "generated": "2026-12-02 10:21",
  "films": [
   {
    "id": "yt-tutorial-01",
@@ -10,26 +10,26 @@
    "versions": [
     {
      "label": "最新版",
-     "date": "2026-11-30",
+     "date": "2026-12-02",
      "note": "",
      "files": [
       {
        "label": "1080p 成片",
        "name": "01_Image-to-Video-Beginner-Tutorial.mp4",
-       "size": 70992346,
-       "mtime": "2026-11-30",
+       "size": 77452416,
+       "mtime": "2026-12-02",
        "w": 1920,
        "h": 1080,
-       "dur": 205.3,
+       "dur": 205.5,
        "key": "87f6f915ab46/01_Image-to-Video-Beginner-Tutorial.mp4",
-       "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-01/385974355290546176.mp4",
+       "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-02/386340513604755456.mp4",
        "local": "~/Desktop/BuzzVideo教程工程/02-视频/01_image-to-video/成片/01_Image-to-Video-Beginner-Tutorial.mp4"
       }
      ]
     }
    ],
    "poster": "/video-library/posters/yt-tutorial-01.jpg",
-   "updated": "2026-11-30"
+   "updated": "2026-12-02"
   },
   {
    "id": "yt-tutorial-02",
@@ -40,26 +40,26 @@
    "versions": [
     {
      "label": "最新版",
-     "date": "2026-12-01",
+     "date": "2026-12-02",
      "note": "",
      "files": [
       {
        "label": "1080p 成片",
        "name": "02_AI-UGC-Ads-That-Look-Real.mp4",
-       "size": 159951611,
-       "mtime": "2026-12-01",
+       "size": 160035216,
+       "mtime": "2026-12-02",
        "w": 1920,
        "h": 1080,
-       "dur": 322.3,
+       "dur": 322.5,
        "key": "b8deb9a0046a/02_AI-UGC-Ads-That-Look-Real.mp4",
-       "url": null,
+       "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-02/386340520651186176.mp4",
        "local": "~/Desktop/BuzzVideo教程工程/02-视频/02_ai-ugc-ads/成片/02_AI-UGC-Ads-That-Look-Real.mp4"
       }
      ]
     }
    ],
    "poster": "/video-library/posters/yt-tutorial-02.jpg",
-   "updated": "2026-12-01"
+   "updated": "2026-12-02"
   },
   {
    "id": "talk-01",
