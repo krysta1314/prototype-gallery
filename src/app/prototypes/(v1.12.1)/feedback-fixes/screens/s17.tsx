@@ -32,12 +32,12 @@ export const spec: ScreenSpec = {
     {
       name: "Notion MCP",
       how: "连接 Notion MCP 时浏览器打开「Connect with Notion MCP」授权页，页面上有「Select workspace」下拉，先选工作区再 Continue，之后 AI 只能读写所选工作区。我们授权页同样把选空间放在 Allow 之前。",
-      url: "https://developers.notion.com/docs/get-started-with-mcp", shot: "17-notion-mcp.png",
+      url: "https://developers.notion.com/docs/get-started-with-mcp",
     },
     {
       name: "Slack",
       how: "第三方应用 OAuth 安装页右上角是工作区切换，页面主体写明应用会获得哪些权限、装到哪个工作区。我们把空间、类型、积分写在每一行，减少选错。",
-      url: "https://api.slack.com/authentication/oauth-v2", shot: "17-slack.png",
+      url: "https://api.slack.com/authentication/oauth-v2",
     },
   ],
 };
