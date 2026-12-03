@@ -1,3 +1,5 @@
+// 已废弃(2026-12-03):Vercel Blob store 超免费额度被封，视频改放 BuzzVideo assets，流程见 CLAUDE.md「视频库」。
+// 别再运行这个脚本。
 // Upload every file listed in library.json to Vercel Blob, then rerun build.py to write the URLs in.
 // Usage: node scripts/video-library/upload.mjs   (needs BLOB_READ_WRITE_TOKEN in .env.local)
 // Already-uploaded files (in urls.json) are skipped, so it is safe to rerun after adding new films.

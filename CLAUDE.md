@@ -64,8 +64,11 @@ Monica(PressLogic PM)的个人原型管理系统。一个 demo 画廊:首页列�
 
 - 2026-12-02 起并进素材库，是它的第三大类「宣传片 / 成片」：`/prototypes/material-library?tab=films`（旧地址 `/prototypes/video-library` 会跳过去）。组件在 `(video-library)/video-library/Library.tsx`。
 - 清单 `library.json` 由 `scripts/video-library/build.py` 扫桌面各工程文件夹生成（来源列表写在 build.py 里），封面存 `public/video-library/posters/`。
-- 视频文件在 Vercel Blob（store `video-library`），`node scripts/video-library/upload.mjs` 上传新文件并回写链接（token 在 `.env.local` 的 `BLOB_READ_WRITE_TOKEN`，已上传的跳过）。
-- **新成片交付后**：在 build.py 加来源（或放进已扫描的文件夹）→ `python3 scripts/video-library/build.py` → `node scripts/video-library/upload.mjs` → 提交 library.json、posters 和 urls.json。
+- 视频文件放在 **BuzzVideo assets（`assets.presslogic.com`）**，链接记在 `urls.json`（key → url），build.py 据此写进 library.json。
+  > 2026-12-03 起不再用 Vercel Blob：免费套餐超额（1.27GB > 1GB）后整个 store 被封，下载和播放全挂（返回 403 `Your store is blocked`）。`upload.mjs` 已废弃，别再跑。
+- **上传新成片**：用 BuzzVideo MCP（dev）`create_file_upload` 拿上传地址 → `curl -X PUT` 传文件 → `confirm_file_upload` 拿 `assets.presslogic.com` 链接 → 写进 `urls.json`。注意：上传地址 15 分钟内要确认，否则作废；同时未确认的上传超过 8 个左右会被限流，每批不超过 6 个，传完立即确认；单个文件上限约 100MB，超过的只能先压缩。
+- 下载按钮用 GCS 的 `response-content-disposition` 参数强制下载并保留原文件名（`Library.tsx` 的 `dlUrl`）。
+- **新成片交付后**：在 build.py 加来源（或放进已扫描的文件夹）→ `python3 scripts/video-library/build.py` → 按上面传文件、填 urls.json → 再跑一次 build.py → 提交 library.json、posters 和 urls.json。
 
 ## 素材库（BuzzVideo 生成的图片 / 视频 / 音频）
 

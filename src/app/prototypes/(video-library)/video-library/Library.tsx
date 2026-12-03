@@ -37,8 +37,10 @@ const resLabel = (f: VFile) => {
 };
 const ratioOf = (f: VFile) => (f.w && f.h ? f.w / f.h : 16 / 9);
 const fileCount = (f: FilmT) => f.versions.reduce((n, v) => n + v.files.length, 0);
-// Vercel Blob 加 ?download=1 会返回 attachment，跨域也能直接下载
-const dlUrl = (u: string) => `${u}${u.includes("?") ? "&" : "?"}download=1`;
+// 视频都在 BuzzVideo assets(assets.presslogic.com，背后是 GCS):加 response-content-disposition
+// 让它回 attachment，跨域也能直接下载，并且用原文件名保存
+const dlUrl = (u: string, name: string) =>
+  `${u}${u.includes("?") ? "&" : "?"}response-content-disposition=${encodeURIComponent(`attachment; filename*=UTF-8''${encodeURIComponent(name)}`)}`;
 
 /** embedded：嵌进素材库的「成片」分类时用——不要自己的大标题，铺满宽度 */
 export default function VideoLibrary({ embedded = false }: { embedded?: boolean }) {
@@ -327,7 +329,7 @@ function FilmDrawer({ f, onClose }: { f: FilmT; onClose: () => void }) {
                       <div className="mt-2.5 flex gap-2">
                         {x.url ? (
                           <a
-                            href={dlUrl(x.url)}
+                            href={dlUrl(x.url, x.name)}
                             className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#FFA73C] to-[#FF5255] px-3 py-1.5 text-[12px] font-bold text-white shadow-[0_6px_14px_rgba(255,82,85,0.25)] transition hover:brightness-105"
                           >
                             <Download className="size-3.5" /> 下载
