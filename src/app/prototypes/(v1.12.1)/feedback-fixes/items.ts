@@ -66,7 +66,6 @@ export const ITEMS: Item[] = [
   { id: "39", title: "配音不漏最后一句", module: "audio" },
   { id: "40", title: "免版权配乐库", module: "audio" },
 
-  { id: "16", title: "加载提速与进度", module: "workspace" },
   { id: "17", title: "MCP 选择工作区", module: "workspace" },
   { id: "27", title: "Assets 多选", module: "workspace" },
   { id: "41", title: "Project 项目工作区", module: "workspace" },
