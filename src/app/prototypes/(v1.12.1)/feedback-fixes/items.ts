@@ -19,7 +19,6 @@ export const MODULES: { key: ModuleKey; label: string; color: string }[] = [
 export type Item = { id: string; title: string; module: ModuleKey };
 
 export const ITEMS: Item[] = [
-  { id: "01", title: "追加截图不再顶掉参考图", module: "agent" },
   { id: "02", title: "失败原因说清楚", module: "agent" },
   { id: "03", title: "Agent 分步生成", module: "agent" },
   { id: "21", title: "Regenerate 入口统一", module: "agent" },
@@ -39,7 +38,6 @@ export const ITEMS: Item[] = [
   { id: "06", title: "节点内 AI 优化 prompt", module: "node" },
   { id: "07", title: "模板 Try 流程", module: "node" },
   { id: "08", title: "Image Generator 可替换图片", module: "node" },
-  { id: "09", title: "参数默认值", module: "node" },
   { id: "23", title: "Agent 转 Canvas / 存成 Skill", module: "node" },
   { id: "34", title: "运镜 / 表情预设", module: "node" },
 
