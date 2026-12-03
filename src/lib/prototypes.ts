@@ -11,6 +11,7 @@ export type Version =
   | "v1.10"
   | "v1.11"
   | "v1.12"
+  | "v1.12.1"
   | "v1.13"
   | "v1.14"
   | "v1.15"
@@ -33,6 +34,7 @@ export const VERSIONS: Version[] = [
   "v1.10",
   "v1.11",
   "v1.12",
+  "v1.12.1",
   "v1.13",
   "v1.14",
   "v1.15",
@@ -97,6 +99,16 @@ export type Prototype = {
 };
 
 export const PROTOTYPES: Prototype[] = [
+  {
+    slug: "feedback-fixes",
+    title: "v1.12.1 反馈修复 · 52 条需求的改后方案",
+    desc: "Notion「Web端需求列表」v1.12.1 的 52 条反馈(Ryan、销售、Academy 培训、设计评审)逐条做成改后的产品界面，按模块分组:Marketing Agent、Canvas 基础操作、Canvas 节点与模板、生成质量与模型、声音与配音、工作区 · MCP · 其他。每条有演示状态和 PM 式功能说明 / 异常情况，网址 ?j=编号 直接打开某一条，&bare=1 只看界面。",
+    date: "2026-12-03",
+    href: "/prototypes/feedback-fixes",
+    version: "v1.12.1",
+    review: true,
+    accent: "violet",
+  },
   {
     slug: "material-library",
     title: "素材库 · 视频 / 图片 / 宣传片·成片 / 音频",

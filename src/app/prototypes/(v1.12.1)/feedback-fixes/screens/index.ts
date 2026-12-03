@@ -1,0 +1,109 @@
+/* 52 条需求界面的注册表(自动生成，加新屏时照着加一行) */
+import type { ScreenModule } from "../types";
+import * as s01 from "./s01";
+import * as s02 from "./s02";
+import * as s03 from "./s03";
+import * as s04 from "./s04";
+import * as s05 from "./s05";
+import * as s06 from "./s06";
+import * as s07 from "./s07";
+import * as s08 from "./s08";
+import * as s09 from "./s09";
+import * as s10 from "./s10";
+import * as s11 from "./s11";
+import * as s12 from "./s12";
+import * as s13 from "./s13";
+import * as s14 from "./s14";
+import * as s15 from "./s15";
+import * as s16 from "./s16";
+import * as s17 from "./s17";
+import * as s18 from "./s18";
+import * as s19 from "./s19";
+import * as s20 from "./s20";
+import * as s21 from "./s21";
+import * as s22 from "./s22";
+import * as s23 from "./s23";
+import * as s24 from "./s24";
+import * as s25 from "./s25";
+import * as s26 from "./s26";
+import * as s27 from "./s27";
+import * as s28 from "./s28";
+import * as s29 from "./s29";
+import * as s30 from "./s30";
+import * as s31 from "./s31";
+import * as s32 from "./s32";
+import * as s33 from "./s33";
+import * as s34 from "./s34";
+import * as s35 from "./s35";
+import * as s36 from "./s36";
+import * as s37 from "./s37";
+import * as s38 from "./s38";
+import * as s39 from "./s39";
+import * as s40 from "./s40";
+import * as s41 from "./s41";
+import * as s42 from "./s42";
+import * as s43 from "./s43";
+import * as s44 from "./s44";
+import * as s45 from "./s45";
+import * as s46 from "./s46";
+import * as s47 from "./s47";
+import * as s48 from "./s48";
+import * as s49 from "./s49";
+import * as s50 from "./s50";
+import * as s51 from "./s51";
+import * as s52 from "./s52";
+
+export const SCREENS: Record<string, ScreenModule> = {
+  "01": s01 as unknown as ScreenModule,
+  "02": s02 as unknown as ScreenModule,
+  "03": s03 as unknown as ScreenModule,
+  "04": s04 as unknown as ScreenModule,
+  "05": s05 as unknown as ScreenModule,
+  "06": s06 as unknown as ScreenModule,
+  "07": s07 as unknown as ScreenModule,
+  "08": s08 as unknown as ScreenModule,
+  "09": s09 as unknown as ScreenModule,
+  "10": s10 as unknown as ScreenModule,
+  "11": s11 as unknown as ScreenModule,
+  "12": s12 as unknown as ScreenModule,
+  "13": s13 as unknown as ScreenModule,
+  "14": s14 as unknown as ScreenModule,
+  "15": s15 as unknown as ScreenModule,
+  "16": s16 as unknown as ScreenModule,
+  "17": s17 as unknown as ScreenModule,
+  "18": s18 as unknown as ScreenModule,
+  "19": s19 as unknown as ScreenModule,
+  "20": s20 as unknown as ScreenModule,
+  "21": s21 as unknown as ScreenModule,
+  "22": s22 as unknown as ScreenModule,
+  "23": s23 as unknown as ScreenModule,
+  "24": s24 as unknown as ScreenModule,
+  "25": s25 as unknown as ScreenModule,
+  "26": s26 as unknown as ScreenModule,
+  "27": s27 as unknown as ScreenModule,
+  "28": s28 as unknown as ScreenModule,
+  "29": s29 as unknown as ScreenModule,
+  "30": s30 as unknown as ScreenModule,
+  "31": s31 as unknown as ScreenModule,
+  "32": s32 as unknown as ScreenModule,
+  "33": s33 as unknown as ScreenModule,
+  "34": s34 as unknown as ScreenModule,
+  "35": s35 as unknown as ScreenModule,
+  "36": s36 as unknown as ScreenModule,
+  "37": s37 as unknown as ScreenModule,
+  "38": s38 as unknown as ScreenModule,
+  "39": s39 as unknown as ScreenModule,
+  "40": s40 as unknown as ScreenModule,
+  "41": s41 as unknown as ScreenModule,
+  "42": s42 as unknown as ScreenModule,
+  "43": s43 as unknown as ScreenModule,
+  "44": s44 as unknown as ScreenModule,
+  "45": s45 as unknown as ScreenModule,
+  "46": s46 as unknown as ScreenModule,
+  "47": s47 as unknown as ScreenModule,
+  "48": s48 as unknown as ScreenModule,
+  "49": s49 as unknown as ScreenModule,
+  "50": s50 as unknown as ScreenModule,
+  "51": s51 as unknown as ScreenModule,
+  "52": s52 as unknown as ScreenModule,
+};
