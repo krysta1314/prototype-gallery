@@ -666,7 +666,7 @@ function ManageTags({ setState }: { setState: (s: string) => void }) {
 
 export default function Screen({ state, setState }: ScreenProps) {
   return (
-    <AgentShell sidebar={<Sidebar state={state} setState={setState} activeTitle={() => {}} />} composer={<AgentComposer />}>
+    <AgentShell sidebar={<Sidebar state={state} setState={setState} activeTitle={() => {}} />} composer={<AgentComposer />} headerBorder={false}>
       {state === "tags" ? <TagsDialog setState={setState} /> : null}
       {state === "manage" ? <ManageTags setState={setState} /> : null}
       <UserMsg attachments={[MEDIA.puffer]}>Same UGC idea as the TikTok one, but make the host hold the bottle closer to camera and keep it 15s.</UserMsg>

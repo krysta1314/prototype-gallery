@@ -44,7 +44,11 @@ export function Board({
   saved = "Saved",
   savedSlot,
   projectCredits,
+  projectCreditsActive,
+  onProjectCredits,
   rail = "collapsed",
+  railItems,
+  railNotes,
   railMenu,
   onRailAdd,
   zoom = "80%",
@@ -62,11 +66,18 @@ export function Board({
   savedSlot?: ReactNode;
   /** 顶栏「This project · N credits」;不传不显示 */
   projectCredits?: number;
+  /** 本项目积分胶囊高亮(明细弹窗打开时) */
+  projectCreditsActive?: boolean;
+  onProjectCredits?: () => void;
   /** collapsed:平时的图标栏(悬停展开);expanded:强制展开文字;none:不显示 */
   rail?: "collapsed" | "expanded" | "none";
+  /** 换一套工具栏按钮(照即梦：没有 + 菜单，每类节点一个按钮，移入展开文字) */
+  railItems?: RailItem[];
+  /** 在工具栏旁显示各按钮的评审备注 */
+  railNotes?: boolean;
   /** 工具栏旁边弹出的菜单(如 Add node 菜单) */
   railMenu?: ReactNode;
-  onRailAdd?: (key: RailKey) => void;
+  onRailAdd?: (key: string) => void;
   zoom?: string;
   zoomExtra?: ReactNode;
   children?: ReactNode;
@@ -107,15 +118,19 @@ export function Board({
         {topExtra}
         <div className="ml-auto flex items-center gap-2">
           {projectCredits != null ? (
-            <span className="flex h-8 items-center gap-1.5 rounded-full border border-[#E8E8E8] bg-white px-3 text-[12px] text-[#6F6C6C]">
+            <button
+              type="button"
+              onClick={onProjectCredits}
+              className={`flex h-8 items-center gap-1.5 rounded-full border bg-white px-3 text-[12px] text-[#6F6C6C] ${projectCreditsActive ? "border-[#FF5E1A] ring-[3px] ring-[#FF5E1A]/12" : "border-[#E8E8E8] hover:bg-[#F5F5F5]"}`}
+            >
               This project
               <Credits n={projectCredits} className="text-[#250B03]" />
-            </span>
+            </button>
           ) : null}
           <TopRight />
         </div>
       </div>
-      {rail === "none" ? null : <Rail forceExpanded={rail === "expanded"} onPick={onRailAdd} />}
+      {rail === "none" ? null : <Rail forceExpanded={rail === "expanded"} onPick={onRailAdd} items={railItems} notes={railNotes} />}
       {railMenu}
       {/* 底部缩放条 */}
       <div className={`absolute bottom-5 left-1/2 z-30 flex h-10 -translate-x-1/2 items-center gap-1 rounded-xl border border-[#E8E8E8] bg-white px-1.5 text-[13px] ${SHADOW_CARD}`}>
@@ -154,10 +169,62 @@ export const RAIL_ITEMS: { k: RailKey; label: string; icon: ReactNode; sepBefore
   { k: "audio", label: "Audio Generator", icon: <AudioLines size={17} /> },
 ];
 
-/** 工具栏:平时只有图标，鼠标移入整列淡入文字(即梦做法);forceExpanded 用于演示状态 */
-export function Rail({ forceExpanded, onPick }: { forceExpanded?: boolean; onPick?: (k: RailKey) => void }) {
+export type RailItem = { k: string; label: string; icon: ReactNode; sepBefore?: boolean; isNew?: boolean; /** 评审备注(中文，像 Figma 便签贴在按钮旁) */ note?: string };
+
+/** 工具栏:平时只有图标，鼠标移入整列淡入文字(即梦做法);forceExpanded 用于演示状态。
+    传 items = 即梦式：没有渐变「+」，每类节点一个按钮，展开时文字浮在白色渐隐底上 */
+export function Rail({ forceExpanded, onPick, items, notes }: { forceExpanded?: boolean; onPick?: (k: string) => void; items?: RailItem[]; notes?: boolean }) {
   const [hover, setHover] = useState(false);
   const open = forceExpanded || hover;
+  if (items) {
+    return (
+      <div
+        onMouseEnter={() => setHover(true)}
+        onMouseLeave={() => setHover(false)}
+        className="absolute top-1/2 left-5 z-30 -translate-y-1/2"
+      >
+        {/* 展开时的底板(照即梦):紧贴图标栏右侧的磨砂半透明白，后面的画面被模糊，右边缘羽化;在 hover 区域内，移到文字上不会收起 */}
+        <div
+          className={`absolute inset-y-0 left-[44px] w-[190px] bg-white/70 backdrop-blur-xl transition-opacity duration-200 ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+          style={{
+            maskImage: "linear-gradient(to right, #000 0%, #000 70%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%)",
+            maskComposite: "intersect",
+            WebkitMaskComposite: "source-in",
+            WebkitMaskImage: "linear-gradient(to right, #000 0%, #000 70%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 6%, #000 94%, transparent 100%)",
+          }}
+        />
+        <div className={`relative flex w-[52px] flex-col gap-0.5 rounded-2xl border border-[#E8E8E8] bg-white p-1.5 ${SHADOW_CARD}`}>
+          {items.map((it) => (
+            <div key={it.k}>
+              {it.sepBefore ? <div className="mx-1.5 my-1 h-px bg-[#E8E8E8]" /> : null}
+              {notes && it.note && !open ? (
+                <div className="pointer-events-none absolute left-[46px] z-10 flex -translate-y-1/2 items-center gap-2" style={{ marginTop: 20 }}>
+                  <span className="h-px w-6 bg-[#E0A800]" />
+                  <div className="w-[300px] rounded-lg border border-[#F2D27A] bg-[#FFF8DC] px-3 py-2 text-[13px] leading-5 text-[#5C4A00] shadow-[0_2px_8px_rgb(0_0_0/0.06)]">
+                    <b className="font-semibold">备注</b> {it.note}
+                  </div>
+                </div>
+              ) : null}
+              <button
+                type="button"
+                title={open ? undefined : it.label}
+                onClick={() => onPick?.(it.k)}
+                className="group/ri relative flex h-10 w-10 items-center justify-center rounded-xl text-[#250B03] hover:bg-[#EDEDED]"
+              >
+                {it.icon}
+                <span
+                  className={`absolute top-1/2 left-[54px] flex w-[130px] py-2.5 -translate-y-1/2 items-center gap-1.5 text-[14px] whitespace-nowrap transition-opacity duration-200 group-hover/ri:font-medium group-hover/ri:text-[#250B03] ${open ? "opacity-100" : "pointer-events-none opacity-0"} text-[#6F6C6C]`}
+                >
+                  {it.label}
+                  {it.isNew ? <span className="rounded bg-[#FFF1EA] px-1 text-[10px] leading-4 font-semibold text-[#FF5E1A]">New</span> : null}
+                </span>
+              </button>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
   return (
     <div
       onMouseEnter={() => setHover(true)}
@@ -221,8 +288,11 @@ export function AddNodeMenu({
   active,
   onPick,
   title,
+  hide = [],
 }: {
   style?: CSSProperties;
+  /** 不显示的项(还没上线的功能) */
+  hide?: AddKey[];
   disabled?: AddKey[];
   active?: AddKey;
   onPick?: (k: AddKey) => void;
@@ -231,7 +301,9 @@ export function AddNodeMenu({
   return (
     <Menu className="w-[232px]" style={style}>
       {title ? <div className="px-2.5 pt-1 pb-1.5 text-[12px] font-semibold text-[#250B03]">{title}</div> : null}
-      {ADD_SECTIONS.map((sec, si) => (
+      {ADD_SECTIONS.map((sec) => ({ ...sec, items: sec.items.filter((it) => !hide.includes(it.k)) }))
+        .filter((sec) => sec.items.length > 0)
+        .map((sec, si) => (
         <div key={sec.label}>
           {si > 0 ? <MenuSep /> : null}
           <div className="px-2.5 pt-1.5 pb-1 text-[11px] font-medium text-[#9E9E9E]">{sec.label}</div>

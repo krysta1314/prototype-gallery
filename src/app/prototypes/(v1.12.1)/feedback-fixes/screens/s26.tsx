@@ -5,7 +5,6 @@ import { useState } from "react";
 import type { ScreenProps, ScreenSpec } from "../types";
 import { Btn, Media, MEDIA } from "../kit";
 import { AddNodeMenu, AudioBody, Board, BottomToast, EmptyBody, Node, NODE_ICON, Wire } from "./_canvas";
-import type { RailKey } from "./_canvas";
 import { LayoutGrid } from "lucide-react";
 
 export const spec: ScreenSpec = {
@@ -66,7 +65,7 @@ export default function Screen({ state, setState }: ScreenProps) {
   const [added, setAdded] = useState<MediaKey[]>(["video"]);
   const [menu, setMenu] = useState(false);
 
-  const addFromRail = (k: RailKey) => {
+  const addFromRail = (k: string) => {
     if (k === "add") return setMenu((m) => !m);
     if (k !== "image" && k !== "video" && k !== "audio") return;
     if (state !== "toolbar") setState("toolbar");

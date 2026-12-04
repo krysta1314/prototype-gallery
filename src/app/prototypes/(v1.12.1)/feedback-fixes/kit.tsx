@@ -453,7 +453,9 @@ export function AgentShell({
   headerRight,
   title,
   sidebar,
+  headerBorder = true,
 }: {
+  headerBorder?: boolean;
   history?: string[];
   activeIndex?: number;
   children?: ReactNode;
@@ -485,7 +487,7 @@ export function AgentShell({
         </aside>
       )}
       <main className="relative flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-[#E8E8E8] px-5">
+        <header className={`flex h-14 shrink-0 items-center gap-2 px-5 ${headerBorder ? "border-b border-[#E8E8E8]" : ""}`}>
           {title ? (
             <>
               <ChevronLeft size={16} className="text-[#9E9E9E]" />

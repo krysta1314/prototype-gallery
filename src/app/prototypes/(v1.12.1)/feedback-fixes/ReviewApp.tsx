@@ -133,11 +133,13 @@ function Shell({ j, state, setState, onReset, go, frame }: { j: string; state: s
 
           {/* 产品画面 */}
           <div ref={boxRef} className="w-full">
+            {spec.states.some((s) => s.problem) ? null : (
             <div className="overflow-hidden rounded-xl bg-white shadow-[0_2px_12px_rgba(26,26,46,0.10)] ring-1 ring-black/[0.06]" style={{ width: FRAME_W * scale, height: FRAME_H * scale }}>
               <div className="relative overflow-hidden" style={{ width: FRAME_W, height: FRAME_H, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
                 {frame}
               </div>
             </div>
+            )}
           </div>
 
           {/* 状态平铺(Figma 式):各身份 / 限制 / 状态的界面变体 */}
@@ -247,28 +249,70 @@ function StateBoard({ j }: { j: string }) {
     return () => ro.disconnect();
   }, []);
   const GAP = 24;
-  const cols = w > 1900 ? 3 : w > 900 ? 2 : 1;
-  const scale = w ? (w - GAP * (cols - 1)) / cols / FRAME_W : 0;
+  const states = mod.spec.states.filter((s) => s.board !== false);
+  const byProblem = states.some((s) => s.problem);
+  // 「问题 → 方案」模式：同一问题的几张方案横排成一组;所有画面同一尺寸(按最多那组的张数算)
+  const perGroup = byProblem
+    ? Math.min(3, Math.max(1, ...Object.values(states.reduce<Record<string, number>>((m, s) => (s.ui === false ? m : { ...m, [s.problem ?? ""]: (m[s.problem ?? ""] ?? 0) + 1 }), {}))))
+    : 0;
+  const cols = byProblem ? perGroup : w > 1900 ? 3 : w > 900 ? 2 : 1;
+  // 问题模式：画面放大到约 1:1(占宽度 3/4),同组横排、整行可横向滚动
+  const scale = w ? (byProblem ? Math.min(1, ((w - 40) * 0.75) / FRAME_W) : (w - GAP * (cols - 1)) / cols / FRAME_W) : 0;
+  const groups = byProblem
+    ? states.reduce<{ problem: string; items: typeof states }[]>((acc, s) => {
+        const p = s.problem ?? "";
+        const last = acc[acc.length - 1];
+        if (last && last.problem === p) last.items.push(s);
+        else acc.push({ problem: p, items: [s] });
+        return acc;
+      }, [])
+    : null;
   return (
-    <div ref={ref} className="mt-6">
+    <div ref={ref} className={mod.spec.states.some((s) => s.problem) ? "" : "mt-6"}>
       {scale ? (
-        <div className="grid" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: GAP }}>
-          {mod.spec.states.map((s, i) => (
-            <BoardFrame key={`${j}-${s.id}`} j={j} id={s.id} label={s.label} n={i + 1} scale={scale} />
-          ))}
-        </div>
+        groups ? (
+          <div className="space-y-6">
+            {groups.map((g) => (
+              <section key={g.problem} className="rounded-2xl bg-[#E9E9EF] p-5 ring-1 ring-black/[0.04]">
+                <div className="mb-4 flex items-baseline gap-2.5 text-[18px] leading-7">
+                  <span className="shrink-0 rounded-md bg-[#FDECEC] px-2 py-0.5 text-[14px] font-semibold text-[#C9372C]">问题</span>
+                  <span className="font-semibold text-[#1a1a2e]">{g.problem}</span>
+                </div>
+                <div className="flex overflow-x-auto pb-2" style={{ columnGap: GAP }}>
+                  {g.items.map((s) => s.ui === false ? (
+                    <div key={`${j}-${s.id}`} className="flex flex-col gap-3">
+                      <div className="flex items-baseline gap-2.5 text-[16px] leading-6 text-[#3d3e4c]">
+                        <span className="shrink-0 rounded-md bg-[#E7F6EC] px-2 py-0.5 text-[14px] font-semibold text-[#1E7B43]">方案</span>
+                        <span>{s.label}</span>
+                      </div>
+                      {mod.Snippet ? <mod.Snippet id={s.id} /> : null}
+                    </div>
+                  ) : (
+                    <BoardFrame key={`${j}-${s.id}`} j={j} id={s.id} label={s.label} tag="方案" scale={scale} />
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <div className="grid" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: GAP }}>
+            {states.map((s, i) => (
+              <BoardFrame key={`${j}-${s.id}`} j={j} id={s.id} label={s.label} tag={String(i + 1)} scale={scale} />
+            ))}
+          </div>
+        )
       ) : null}
     </div>
   );
 }
 
-function BoardFrame({ j, id, label, n, scale }: { j: string; id: string; label: string; n: number; scale: number }) {
+function BoardFrame({ j, id, label, tag, scale }: { j: string; id: string; label: string; tag: string; scale: number }) {
   const Screen = SCREENS[j].default;
   const [state, setState] = useState(id);
   return (
-    <figure>
-      <figcaption className="mb-1.5 flex items-baseline gap-2 text-[12px] text-[#5f6070]">
-        <span className="font-semibold text-[#1a1a2e] tabular-nums">{n}</span>
+    <figure className="shrink-0">
+      <figcaption className={`mb-2 flex items-baseline gap-2.5 ${tag === "方案" ? "text-[16px] leading-6 text-[#3d3e4c]" : "text-[12px] text-[#5f6070]"}`}>
+        <span className={tag === "方案" ? "shrink-0 rounded-md bg-[#E7F6EC] px-2 py-0.5 text-[14px] font-semibold text-[#1E7B43]" : "font-semibold text-[#1a1a2e] tabular-nums"}>{tag}</span>
         <span className="truncate">{label}</span>
         {state !== id ? (
           <button type="button" onClick={() => setState(id)} className="ml-auto shrink-0 text-[#2f6fed] hover:underline">

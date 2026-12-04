@@ -7,7 +7,8 @@ import type { ComponentType } from "react";
  */
 export type ScreenSpec = {
   /** 演示状态(评审外壳下方左侧的切换按钮);第一项为默认。没有多状态就给一项 */
-  states: { id: string; label: string }[];
+  /** problem:画板按「问题 → 方案」分组时写这条状态解决的问题(同一问题的多张方案连在一起);board:false 不进画板 */
+  states: { id: string; label: string; problem?: string; board?: false; /** 方案只有文字、不出界面 */ ui?: false }[];
   /** 功能说明:像 PM 写交互说明——进入时显示什么、点击 xxx → 怎样、什么情况下不一样。中文 */
   feature: string[];
   /** 异常情况(出错、边界、权限、空状态等)。中文 */
@@ -28,4 +29,10 @@ export type ScreenProps = {
 };
 
 /** Board(可选):像 Figma 一样把各种身份 / 限制 / 状态的界面变体平铺画出来，放在产品画面下方 */
-export type ScreenModule = { spec: ScreenSpec; default: ComponentType<ScreenProps>; Board?: ComponentType };
+export type ScreenModule = {
+  spec: ScreenSpec;
+  default: ComponentType<ScreenProps>;
+  Board?: ComponentType;
+  /** 纯文字方案旁的小 UI 组件示意(按状态 id 渲染，返回 null 不显示) */
+  Snippet?: ComponentType<{ id: string }>;
+};
