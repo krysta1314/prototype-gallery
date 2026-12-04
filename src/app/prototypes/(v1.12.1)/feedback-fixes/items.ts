@@ -21,7 +21,7 @@ export type Item = { id: string; title: string; module: ModuleKey };
 export const ITEMS: Item[] = [
   { id: "03", title: "Marketing Agent：分步骤生成，不要把配音、字幕、音效一次塞进一条视频", module: "agent" },
   { id: "21", title: "Regenerate：已有按钮但找不到（悬停无文字图标），重出前要显示积分、可先改 prompt", module: "agent" },
-  { id: "22", title: "Marketing Agent 会话管理：标题重复 / New Session、不能按客户分组、看不出当前工作区、没有按客户的 Brand Kit", module: "agent" },
+  { id: "22", title: "Marketing Agent 会话管理：标题重复 / New Session、不能按客户分组、看不出当前工作区", module: "agent" },
   { id: "48", title: "生成过程显示已用时间和累计积分，整段重出前先提醒", module: "agent" },
 
   { id: "12", title: "Canvas 时间轴：合并片段、叠加配音、转场、字幕、配乐一处完成（现有合并节点不能加配音、时长对不齐）", module: "canvas" },

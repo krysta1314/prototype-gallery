@@ -3,13 +3,13 @@
 /* v1.12.1 反馈修复 · 评审原型外壳(结构照评审原型规范):
    左栏按模块分组的需求菜单(模块色浅底 + 分割线,可收起成窄栏);
    中间是这条需求改后的产品画面(1280×800,按列宽缩放，可直接点);
-   下方白底区：左边「演示状态」,右边「功能说明 / 异常情况」。
+   下方像 Figma 一样把每个演示状态平铺成画面(有专门 Board 的用 Board),不放文字说明。
    网址 ?j=37 打开某一条，&s=<状态> 打开某个状态;&bare=1 只显示产品画面(开发原型 / 截图用)。
    外壳文字是中文(不是产品界面),产品画面里一律英文。 */
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowUpRight, Check, ChevronRight, Link2, PanelLeftClose, PanelLeftOpen, RotateCcw, TriangleAlert } from "lucide-react";
+import { ArrowUpRight, Check, ChevronRight, Link2, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { ITEMS, ITEM_BY_ID, MODULES, MODULE_BY_KEY } from "./items";
 import { FRAME_H, FRAME_W } from "./kit";
 import { SCREENS } from "./screens";
@@ -111,7 +111,7 @@ function Shell({ j, state, setState, onReset, go, frame }: { j: string; state: s
       )}
 
       <div className="min-w-0 flex-1 overflow-y-auto">
-        <div className={`mx-auto ${Board ? "max-w-none" : "max-w-[1320px]"} px-6 pt-4 pb-10`}>
+        <div className="mx-auto max-w-none px-6 pt-4 pb-10">
           {/* 路径行 */}
           <div className="mb-3 flex items-center gap-2 text-[13px]">
             <span className="font-semibold" style={{ color: m.color }}>
@@ -147,76 +147,8 @@ function Shell({ j, state, setState, onReset, go, frame }: { j: string; state: s
             </div>
           ) : null}
 
-          {/* 演示状态 + 说明(有 Board 的需求只看 UI,不放文字说明) */}
-          {Board ? null : (
-          <div className="mt-4 grid grid-cols-[340px_1fr] gap-4">
-            <section className="rounded-xl bg-white p-4 ring-1 ring-black/[0.05]">
-              <div className="mb-3 flex items-center justify-between">
-                <h3 className="text-[14px] font-semibold">演示状态</h3>
-                <button type="button" onClick={onReset} className="inline-flex items-center gap-1 text-[12px] font-medium text-[#5f6070] hover:text-[#ff5e1a]">
-                  <RotateCcw size={12} />
-                  重来这一步
-                </button>
-              </div>
-              <div className="flex flex-col gap-1.5">
-                {spec.states.map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setState(s.id)}
-                    className={`flex items-center gap-2 rounded-lg px-3 py-2 text-left text-[13px] transition ${state === s.id ? "bg-[#1a1a2e] font-semibold text-white" : "bg-[#f4f4f6] text-[#3a3b45] hover:bg-[#ececf1]"}`}
-                  >
-                    <span className={`size-1.5 shrink-0 rounded-full ${state === s.id ? "bg-white" : "bg-[#c4c5cf]"}`} />
-                    {s.label}
-                  </button>
-                ))}
-              </div>
-            </section>
-            <section className="rounded-xl bg-white p-5 ring-1 ring-black/[0.05]">
-              <h3 className="mb-2 text-[14px] font-semibold">功能说明</h3>
-              <ol className="list-decimal space-y-1.5 pl-5 text-[13px] leading-[21px] text-[#3a3b45]">
-                {spec.feature.map((t, i) => (
-                  <li key={i}>{t}</li>
-                ))}
-              </ol>
-              {spec.edge.length ? (
-                <>
-                  <h3 className="mt-5 mb-2 flex items-center gap-1.5 text-[14px] font-semibold">
-                    <TriangleAlert size={14} className="text-[#d9480f]" />
-                    异常情况
-                  </h3>
-                  <ol className="list-decimal space-y-1.5 pl-5 text-[13px] leading-[21px] text-[#3a3b45]">
-                    {spec.edge.map((t, i) => (
-                      <li key={i}>{t}</li>
-                    ))}
-                  </ol>
-                </>
-              ) : null}
-              {spec.refs?.length ? (
-                <>
-                  <h3 className="mt-5 mb-2 text-[14px] font-semibold">竞品依据</h3>
-                  <ul className="space-y-3">
-                    {spec.refs.map((r, i) => (
-                      <li key={i} className="text-[13px] leading-[21px] text-[#3a3b45]">
-                        <span className="font-semibold text-[#1a1a2e]">{r.name}</span>:{r.how}
-                        {r.url ? (
-                          <a href={r.url} target="_blank" className="ml-1 inline-flex items-center gap-0.5 text-[#2f6fed] hover:underline">
-                            来源
-                            <ArrowUpRight size={11} />
-                          </a>
-                        ) : null}
-                        {r.shot ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={`/prototypes/feedback-fixes/refs/${r.shot}`} alt={`${r.name} 截图`} className="mt-2 max-h-[360px] rounded-lg ring-1 ring-black/[0.06]" />
-                        ) : null}
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : null}
-            </section>
-          </div>
-          )}
+          {/* 没有专门 Board 的需求：把每个演示状态平铺成一张张画面(Figma 式),不放文字说明 */}
+          {!Board && spec.states.length > 1 ? <StateBoard j={j} /> : null}
         </div>
       </div>
     </div>
@@ -299,5 +231,56 @@ function Nav({ current, go, onCollapse }: { current: string; go: (id: string) =>
         })}
       </div>
     </nav>
+  );
+}
+
+/** 每个演示状态一张画面，按宽度排两列 / 三列;每张都能点(各自独立，从该状态开始) */
+function StateBoard({ j }: { j: string }) {
+  const mod = SCREENS[j];
+  const ref = useRef<HTMLDivElement>(null);
+  const [w, setW] = useState(0);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setW(el.clientWidth));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const GAP = 24;
+  const cols = w > 1900 ? 3 : w > 900 ? 2 : 1;
+  const scale = w ? (w - GAP * (cols - 1)) / cols / FRAME_W : 0;
+  return (
+    <div ref={ref} className="mt-6">
+      {scale ? (
+        <div className="grid" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, gap: GAP }}>
+          {mod.spec.states.map((s, i) => (
+            <BoardFrame key={`${j}-${s.id}`} j={j} id={s.id} label={s.label} n={i + 1} scale={scale} />
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function BoardFrame({ j, id, label, n, scale }: { j: string; id: string; label: string; n: number; scale: number }) {
+  const Screen = SCREENS[j].default;
+  const [state, setState] = useState(id);
+  return (
+    <figure>
+      <figcaption className="mb-1.5 flex items-baseline gap-2 text-[12px] text-[#5f6070]">
+        <span className="font-semibold text-[#1a1a2e] tabular-nums">{n}</span>
+        <span className="truncate">{label}</span>
+        {state !== id ? (
+          <button type="button" onClick={() => setState(id)} className="ml-auto shrink-0 text-[#2f6fed] hover:underline">
+            复原
+          </button>
+        ) : null}
+      </figcaption>
+      <div className="overflow-hidden rounded-lg bg-white shadow-[0_1px_6px_rgba(26,26,46,0.10)] ring-1 ring-black/[0.06]" style={{ width: FRAME_W * scale, height: FRAME_H * scale }}>
+        <div className="relative overflow-hidden" style={{ width: FRAME_W, height: FRAME_H, transform: `scale(${scale})`, transformOrigin: "0 0" }}>
+          <Screen state={state} setState={setState} />
+        </div>
+      </div>
+    </figure>
   );
 }
