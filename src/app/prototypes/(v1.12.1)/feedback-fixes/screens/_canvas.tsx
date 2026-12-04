@@ -57,6 +57,7 @@ export function Board({
   onBgClick,
   onBgContextMenu,
   topExtra,
+  topRight,
 }: {
   title?: string;
   /** 替换项目名卡片(比如改名输入框) */
@@ -84,6 +85,8 @@ export function Board({
   onBgClick?: () => void;
   onBgContextMenu?: (e: MouseEvent<HTMLDivElement>) => void;
   topExtra?: ReactNode;
+  /** 顶栏右侧、积分左边的额外入口 */
+  topRight?: ReactNode;
 }) {
   return (
     <div className="relative size-full overflow-hidden bg-[#F7F7F7] text-[#250B03] select-none" style={DOT_BG}>
@@ -117,6 +120,7 @@ export function Board({
         </span>
         {topExtra}
         <div className="ml-auto flex items-center gap-2">
+          {topRight}
           {projectCredits != null ? (
             <button
               type="button"
