@@ -19,7 +19,6 @@ export const MODULES: { key: ModuleKey; label: string; color: string }[] = [
 export type Item = { id: string; title: string; module: ModuleKey };
 
 export const ITEMS: Item[] = [
-  { id: "02", title: "失败原因说清楚", module: "agent" },
   { id: "03", title: "Agent 分步生成", module: "agent" },
   { id: "21", title: "Regenerate 入口统一", module: "agent" },
   { id: "22", title: "会话管理", module: "agent" },
@@ -30,7 +29,6 @@ export const ITEMS: Item[] = [
   { id: "25", title: "时长选项不溢出", module: "canvas" },
   { id: "26", title: "新节点不重叠", module: "canvas" },
   { id: "28", title: "撤销 / 版本历史", module: "canvas" },
-  { id: "29", title: "模板空节点", module: "canvas" },
   { id: "49", title: "删除改到右键菜单", module: "canvas" },
   { id: "51", title: "Prompt 面板不遮「+」", module: "canvas" },
   { id: "52", title: "连线加粗、好点选", module: "canvas" },
