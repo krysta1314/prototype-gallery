@@ -61,6 +61,7 @@ function Shell({ j, state, setState, onReset, go, frame }: { j: string; state: s
   const item = ITEM_BY_ID.get(j)!;
   const m = MODULE_BY_KEY.get(item.module)!;
   const spec = SCREENS[j].spec;
+  const Board = SCREENS[j].Board;
   const [collapsed, setCollapsed] = useState(false);
   useEffect(() => {
     try {
@@ -110,7 +111,7 @@ function Shell({ j, state, setState, onReset, go, frame }: { j: string; state: s
       )}
 
       <div className="min-w-0 flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-[1320px] px-6 pt-4 pb-10">
+        <div className={`mx-auto ${Board ? "max-w-none" : "max-w-[1320px]"} px-6 pt-4 pb-10`}>
           {/* 路径行 */}
           <div className="mb-3 flex items-center gap-2 text-[13px]">
             <span className="font-semibold" style={{ color: m.color }}>
@@ -139,7 +140,15 @@ function Shell({ j, state, setState, onReset, go, frame }: { j: string; state: s
             </div>
           </div>
 
-          {/* 演示状态 + 说明 */}
+          {/* 状态平铺(Figma 式):各身份 / 限制 / 状态的界面变体 */}
+          {Board ? (
+            <div className="mt-4">
+              <Board />
+            </div>
+          ) : null}
+
+          {/* 演示状态 + 说明(有 Board 的需求只看 UI,不放文字说明) */}
+          {Board ? null : (
           <div className="mt-4 grid grid-cols-[340px_1fr] gap-4">
             <section className="rounded-xl bg-white p-4 ring-1 ring-black/[0.05]">
               <div className="mb-3 flex items-center justify-between">
@@ -207,6 +216,7 @@ function Shell({ j, state, setState, onReset, go, frame }: { j: string; state: s
               ) : null}
             </section>
           </div>
+          )}
         </div>
       </div>
     </div>
@@ -272,11 +282,12 @@ function Nav({ current, go, onCollapse }: { current: string; go: (id: string) =>
                           ref={on ? rowRef : undefined}
                           type="button"
                           onClick={() => go(it.id)}
-                          className={`flex w-full items-center gap-1.5 rounded-lg py-[6px] pr-2 pl-2 text-left text-[13px] transition-colors ${on ? "bg-white font-semibold text-[#1a1a2e] shadow-[0_1px_2px_rgba(26,26,46,0.08)]" : "text-[#3a3b45] hover:bg-white/60"}`}
+                          title={it.title}
+                          className={`flex w-full items-start gap-1.5 rounded-lg py-[6px] pr-2 pl-2 text-left text-[13px] leading-[18px] transition-colors ${on ? "bg-white font-semibold text-[#1a1a2e] shadow-[0_1px_2px_rgba(26,26,46,0.08)]" : "text-[#3a3b45] hover:bg-white/60"}`}
                         >
-                          <span className="flex w-[13px] shrink-0 justify-center">{on ? <span className="size-1.5 rounded-full" style={{ backgroundColor: m.color }} /> : null}</span>
+                          <span className="flex h-[18px] w-[13px] shrink-0 items-center justify-center">{on ? <span className="size-1.5 rounded-full" style={{ backgroundColor: m.color }} /> : null}</span>
                           <span className="w-6 shrink-0 text-[12px] text-[#8a8b98] tabular-nums">{it.id}</span>
-                          <span className="truncate">{it.title}</span>
+                          <span className="line-clamp-2">{it.title}</span>
                         </button>
                       </li>
                     );

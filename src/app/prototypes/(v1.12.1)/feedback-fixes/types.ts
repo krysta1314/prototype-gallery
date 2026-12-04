@@ -27,4 +27,5 @@ export type ScreenProps = {
   setState: (id: string) => void;
 };
 
-export type ScreenModule = { spec: ScreenSpec; default: ComponentType<ScreenProps> };
+/** Board(可选):像 Figma 一样把各种身份 / 限制 / 状态的界面变体平铺画出来，放在产品画面下方 */
+export type ScreenModule = { spec: ScreenSpec; default: ComponentType<ScreenProps>; Board?: ComponentType };

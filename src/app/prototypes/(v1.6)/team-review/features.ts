@@ -470,7 +470,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
           "从组织共享池里切一块给某个人,所以叫 allocation 而不是 limit。Team / Scale 每席固定额度,天然就是上限,没有可分配的东西,这整块界面在那两档不出现。",
         status: "done",
         cases: [
-          "三档:No allocation / Soft cap / Hard cap,各带解释",
+          "三档:Unlimited / Soft cap / Hard cap,各带解释",
           "统一叫「Allocation」,弹窗内显示重置日期",
           "per-seat 团队的成员页看不到编辑入口,取而代之的是「席位额度 X · 已用 Y · Top up」",
           "未分配额度可开 pour-over 回流池中,开关在 Credits & usage 页",

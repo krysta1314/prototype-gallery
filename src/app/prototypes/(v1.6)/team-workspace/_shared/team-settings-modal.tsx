@@ -745,7 +745,7 @@ function AllocationDialog({ member, onClose }: { member: Member; onClose: () => 
   const TYPES = [
     {
       key: "none" as const,
-      label: "No allocation",
+      label: "Unlimited",
       icon: InfinityIcon,
       help: "The member can generate freely until the shared pool runs out.",
     },
@@ -826,7 +826,7 @@ function AllocationDialog({ member, onClose }: { member: Member; onClose: () => 
         {/* 三种类型的高度固定,切换时弹窗不跳动 */}
         {mode === "none" ? (
           <div className="mt-4 flex min-h-[116px] flex-col justify-center rounded-2xl bg-[#faf9fb] px-4 py-3.5">
-            <p className="text-[13px] font-bold text-[#28222e]">No allocation</p>
+            <p className="text-[13px] font-bold text-[#28222e]">Unlimited</p>
             <p className="mt-1 text-[12px] text-[#6d6675]">{member.name} can use the whole team pool until it runs out</p>
           </div>
         ) : (
@@ -916,7 +916,7 @@ function UsageCell({ member, onEdit, onTopUp }: { member: Member; onEdit: () => 
     <div>
       <div className="flex items-baseline justify-between gap-2">
         <span className={`text-[12px] font-semibold ${allowance ? "text-[#3b3442]" : "text-[#5b6cff]"}`}>
-          {allowance ? `${formatNumber(member.usedThisCycle)} / ${formatNumber(allowance)}` : "No allocation"}
+          {allowance ? `${formatNumber(member.usedThisCycle)} / ${formatNumber(allowance)}` : "Unlimited"}
         </span>
         <span className="flex items-center gap-1.5">
           {isPool && member.allocation ? (

@@ -132,10 +132,14 @@ export function PlanTag({ plan }: { plan: "Ultra" | "Enterprise" | "Free" }) {
   return <Tag>Free</Tag>;
 }
 
+export type WsAccess = "admin" | "cap" | "unlimited" | "own";
+
 export const WORKSPACES = [
-  { id: "presslogic", name: "PressLogic", mark: "P", color: "#250B03", plan: "Enterprise" as const, kind: "Team", members: 71, credits: 17240 },
-  { id: "mmg", name: "Northwind Studio", mark: "N", color: "#7C5CE6", plan: "Enterprise" as const, kind: "Team", members: 3, credits: 2180 },
-  { id: "personal", name: "Alex Chen", mark: "A", color: "#5B6CF0", plan: "Ultra" as const, kind: "Personal", members: 1, credits: 0 },
+  /* access:用户在这个空间能看到什么。Owner / Admin 看团队池;Member 有月度额度(Soft / Hard cap)看自己本月剩余;
+     Member 没有额度(Unlimited)看不到团队池，只显示 Unlimited。Owner / Admin 另看团队剩余(team)。credits = 自己的额度剩余。 */
+  { id: "presslogic", name: "PressLogic", mark: "P", color: "#250B03", plan: "Enterprise" as const, kind: "Team", members: 71, credits: 0, team: 0, access: "unlimited" as WsAccess },
+  { id: "mmg", name: "Northwind Studio", mark: "N", color: "#7C5CE6", plan: "Enterprise" as const, kind: "Team", members: 3, credits: 2180, team: 8420, access: "admin" as WsAccess },
+  { id: "personal", name: "Alex Chen", mark: "A", color: "#5B6CF0", plan: "Ultra" as const, kind: "Personal", members: 1, credits: 0, team: 0, access: "own" as WsAccess },
 ];
 
 /* ---------- 勾选框(带顺序编号)/ 分段 / 骨架 ---------- */
