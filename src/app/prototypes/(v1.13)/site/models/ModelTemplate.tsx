@@ -191,11 +191,73 @@ const HERO_SEQ: Record<string, string[]> = {
     2026-11-26 Monica 在 MiniMax H3 首屏画箭头「换位置」,确认是每张往右挪一格、最右的牛油果绕到最左 */
 /* MiniMax H3 Max(同日):柯基挪到正中，正中的跑步镜头挪到右内，蜡烛顺延到最右 */
 /* FLUX 3 Max Video(同日):汉堡挪到正中，纸杯蛋糕挪到右内，正中的电脑顺延到最右 */
+/** 整页素材按位置写死(文件名不带扩展名)。2026-12-07 HappyWan:21 条素材是照「什么位置拍什么」的方案逐条生成剪辑的，
+    功能行 / 用途行按 key(功能 key 或用途标题)对号入座，不走顺序分配 */
+type Pinned = { hero: string[]; examples: string[]; step: string; rows: Record<string, string> };
+const PINNED: Record<string, Pinned> = {
+  happywan: { /* 2026-12-07 Monica 两轮箭头：恋综到正中(和提示词对应)、KTV 打戏左内;再把示例区的东京街头、狼人、动漫冰龙放到首屏最左、右内、最右;示例区保持原样不换(她说首屏和示例区可以重复) */
+    hero: ["lp-e4-tokyo", "lp-h3-ktv", "lp-h4-recouple", "lp-e1-wolf", "lp-e6-anime"],
+    examples: ["lp-e1-wolf", "lp-e2-podcast", "lp-e3-volta", "lp-e4-tokyo", "lp-e5-janitor", "lp-e6-anime", "lp-h2-asmr", "lp-h1-gummy", "lp-h5-stag"],
+    step: "lp-s3-beach",
+    rows: {
+      duration: "lp-f1-one-take",
+      refs: "lp-f2-doors",
+      edit: "lp-f3-edit",
+      cinematic: "lp-f4-subway",
+      acting: "lp-f5-diner",
+      "Live-action short dramas": "lp-u1-heiress",
+      "Product ads and brand films": "lp-u2-fooh",
+      "Multi-character scenes": "lp-u3-nye",
+      "Fast revisions for client work": "lp-u4-revision",
+    },
+  },
+};
 const HERO_ORDER: Record<string, number[]> = { "minimax-h3": [4, 0, 1, 2, 3], "minimax-h3-max": [0, 1, 4, 2, 3], "flux-3-max-video": [0, 1, 3, 4, 2] }; /* Muse Image(同日 Monica 箭头:肉桂卷海报到正中、绿叶到左内)由 heroPics 的通用规则直接排出来，不用单独指定 */
+
+/* 个别模型的能力段手写文案(参数之外的卖点来自该模型公开资料) */
+/* 个别模型的能力段整段手写(2026-12-07 Monica:HappyWan 的 Key features 照 openart.ai/ai-model/happy-wan 的五条做，一模一样;文案自己写，不照抄) */
+const FEATURE_SUB: Record<string, string> = {
+  happywan: "HappyWan brings Alibaba's HappyHorse and Wan teams together in one video model, with 45-second generation, 70 references and precise video editing.",
+};
+const FEATURE_LIST: Record<string, Feature[]> = {
+  happywan: [
+    {
+      key: "duration",
+      top: "Make native",
+      accent: "45-second videos.",
+      body: "HappyWan makes a video of up to 45 seconds in one generation, long enough to hold a whole scene from the first line of dialogue to the last. You get one continuous clip with no seams from stitched shorts, so the setting, the action and every character stay the same in every frame. It is the long-form video generator for stories that need room to play out.",
+    },
+    {
+      key: "refs",
+      top: "Up to 70 omni-modal",
+      accent: "references.",
+      body: "Add up to 70 references to one HappyWan video: 50 images, 10 videos and 10 audio clips. Give each character, outfit, product and location its own reference, and HappyWan keeps all of them the same from the first second to the last. References can be faces, whole scenes, plain 3D models or a storyboard grid, so it fits any job that has to match a brief. You spend fewer tries fixing a face or an outfit that changed halfway through.",
+    },
+    {
+      key: "edit",
+      top: "Change one moment or area",
+      accent: "without starting over.",
+      body: "Edit part of a HappyWan video instead of generating it again. Pick a moment on the timeline or an area of the frame, type the change, and make several changes in one edit. Everything you did not select stays exactly as it was, even on long clips with fast cuts and many references. Swap a background, relight a shot or replace a face without remaking the whole scene.",
+    },
+    {
+      key: "cinematic",
+      top: "Cinematic lighting,",
+      accent: "smooth camera moves.",
+      body: "HappyWan lights each shot with more polish and renders cleaner detail than earlier HappyHorse and Wan models, and its camera moves glide. A slow push in on an actor's face stays steady from start to finish, in live action or a stylized look. Choose 480p, 720p or 1080p for each video: test the shot at a lower setting, then render the final cut at 1080p.",
+    },
+    {
+      key: "acting",
+      top: "Realistic characters",
+      accent: "who act.",
+      body: "Characters in HappyWan look more lifelike and play emotion better than in earlier HappyHorse and Wan models. A smile or a pause before a line comes through on screen, and characters can speak in dozens of languages and dialects, with music and on-screen text to match. That matters most in live-action short dramas, where viewers watch faces up close: an argument between two people in a kitchen plays like a real scene.",
+    },
+  ],
+};
 
 /* 能力段：标题写成搜索说法，全部从核实过的参数拼，不写参数之外的宣传话 */
 function featuresOf(d: ModelPageData): Feature[] {
   const { m, f } = d;
+  if (FEATURE_LIST[m.slug]) return FEATURE_LIST[m.slug];
   const out: Feature[] = [];
   const res = f?.resolutions ?? [];
   const refs = f?.refs;
@@ -267,7 +329,14 @@ export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink 
   /* 2026-11-26 Monica 在 Nano Banana Pro 首屏圈出 4 张同一瓶香水:「首屏不要放一样的素材，下面也不要重复」——
      首屏 5 张每个主体(同一产品 / 场景的变体算一个)只放一张，本模型主体不够时用同类别的其他成片补(不带提示词，不打进输入框);
      剩下的本模型素材错开主体排：示例轮播 6 → 使用步骤 1 → Key features / Best uses,整页同一文件只用一次 */
+  const pin = PINNED[m.slug];
+  const byName = (n: string) => own.find((x) => x.src.endsWith(`/${n}.mp4`) || x.src.endsWith(`/${n}.webp`));
   const alloc = useMemo(() => {
+    if (pin) {
+      const list = (ns: string[]) => ns.map(byName).filter((x): x is Pic => !!x);
+      const hero = list(pin.hero);
+      return { hero, examples: list(pin.examples), step: byName(pin.step), rest: [] as Pic[], heroSrc: hero.flatMap((x) => (x.poster ? [x.src, x.poster] : [x.src])) };
+    }
     const L = pageLedger();
     const seq = HERO_SEQ[m.slug];
     const rank = (x: Pic) => { const i = seq ? seq.findIndex((n) => x.src.endsWith(`/${n}.mp4`) || x.src.endsWith(`/${n}.webp`)) : -1; return i < 0 ? 99 : i; };
@@ -373,7 +442,10 @@ export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink 
   };
   /* 2026-11-26 Monica:「落地页里面的这些地方全部都是 16:9」—— Key features / Best uses 配图统一 16:9(原 4:3) */
   /* 功能行 / 用途行按顺序取剩下的素材，每条只用一次;不够的放示意图 */
-  const pic = (i: number, topic: string) => (alloc.rest[i] ? <div className="aspect-video"><PicView p={alloc.rest[i]} /></div> : tile(i, topic));
+  const pic = (i: number, topic: string) => {
+    const p = pin ? (pin.rows[topic] ? byName(pin.rows[topic]) : undefined) : alloc.rest[i];
+    return p ? <div className="aspect-video"><PicView p={p} /></div> : tile(i, topic);
+  };
 
   const rows: OARow[] = features.map((ft, i) => ({ key: ft.key, title: `${ft.top} ${ft.accent}`, body: ft.body, media: pic(i, ft.key), cta: { label: isNew ? "Start free" : "Try it now", link: toTool } }));
   const uses: OARow[] = d.goodFor.map((g, i) => ({ key: g.title, title: g.title, body: g.body || m.desc, media: pic(features.length + i, g.title), cta: { label: isNew ? "Start free" : i === 0 ? `Try ${m.name}` : "Create with this model", link: toTool } })) /* 2026-11-26 SEO 审核：模型名重复过多，用途行只有第一行按钮带模型名 */;
@@ -528,7 +600,7 @@ export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink 
       )}
       {/* 2026-11-26 Monica 定的顺序：首屏 → 示例和提示词 → Key features → How to use → Best uses → 提示词写法 → 对比 → 规格价格
          → 更多工具 / 更多模型 → FAQ → 博客 → Explore models → CTA → Footer。只重排，不删段落 */}
-      {rows.length > 0 && <OAFeatureRows id="features" title={`Key ${m.name} features`} sub={`What ${m.name} can do on BuzzVideo, from its model settings. You see the credit price before you create.`} rows={rows} />}
+      {rows.length > 0 && <OAFeatureRows id="features" title={`Key ${m.name} features`} sub={FEATURE_SUB[m.slug] ?? `What ${m.name} can do on BuzzVideo, from its model settings. You see the credit price before you create.`} rows={rows} />}
       <OASteps title={`How to use ${m.name}`} steps={steps} />
       <OAFeatureRows id="good-for" tone="light" title={`Best uses for ${m.name}`} rows={uses} />
 
@@ -722,7 +794,7 @@ export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink 
                 name: s.alt,
                 description: `Made with ${m.name} on BuzzVideo.${s.prompt ? ` Prompt: ${sentenceCut(s.prompt.replace(/\s+/g, " "), 300)}` : ""}`,
                 contentUrl: s.src.startsWith("http") ? s.src : `https://buzzvideo.ai${s.src}`,
-                ...(s.kind === "video" ? { thumbnailUrl: s.poster ? (s.poster.startsWith("http") ? s.poster : `https://buzzvideo.ai${s.poster}`) : undefined, uploadDate: s.src.match(/20\d\d-\d\d-\d\d/)?.[0] ?? "2026-11-19" } : {}),
+                ...(s.kind === "video" ? { thumbnailUrl: s.poster ? (s.poster.startsWith("http") ? s.poster : `https://buzzvideo.ai${s.poster}`) : undefined, uploadDate: s.uploaded ?? s.src.match(/20\d\d-\d\d-\d\d/)?.[0] ?? "2026-11-19", ...(s.duration ? { duration: `PT${s.duration}S` } : {}) } : {}),
                 creator: { "@type": "Organization", name: "BuzzVideo AI" },
               })),
           ]),

@@ -29,6 +29,8 @@ export const MODELS: ModelEntry[] = [
   /* ── 视频 20 ── */
   M("Seedance 2.5", "seedance-2-5", "video", "ByteDance", "live", "Flagship quality for long, premium ads up to 30s", { featured: true, badge: "Hot" }),
   M("Kling 4.0", "kling-4-0", "video", "Kuaishou", "live", "Continuous videos up to 30s with sound", { featured: true }),
+  /* 2026-12-07 Monica:HappyWan 模型落地页(阿里 HappyHorse + Wan 合并团队的新模型;参数按 OpenArt / Topview 落地页,Monica 定「当成已上线、参数直接写」,上线后按 dev 后台再核一次) */
+  M("HappyWan", "happywan", "video", "Alibaba", "live", "Native 45s videos with up to 70 references and local edits", { featured: true, badge: "New" }),
   M("Wan 3.0", "wan-3-0", "video", "Alibaba", "live", "Long 30s single takes with audio for demos", { featured: true }),
   M("MiniMax H3", "minimax-h3", "video", "MiniMax", "live", "Native audio and lip sync, consistent characters", { featured: true }),
   M("Seedance 2.0", "seedance-2-0", "video", "ByteDance", "live", "Cinematic hero ads with multi-reference control", { featured: true }),

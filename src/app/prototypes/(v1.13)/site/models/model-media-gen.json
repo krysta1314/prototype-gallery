@@ -3124,5 +3124,238 @@
    "alt": "Vertical screen print style in three flat inks only, mustard, navy and off-white, with halftone dots and slightly mis…",
    "source": "AIGC dev 接口 2026-11-26 · heygen-video"
   }
+ ],
+ "happywan": [
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-h4-recouple.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-h4-recouple.webp",
+   "aspect": "16:9",
+   "prompt": "Realistic reality dating show scene at night in a luxury villa garden: a fire pit, string lights, a pool glowing turquoise, ten tanned young contestants in glamorous evening outfits standing in a semicircle. A handsome young man in a white shirt steps forward, takes a breath and says in a British accent: \"I've had my head turned... and the girl I want to couple up with is... Mia.\" The camera whips to the shocked faces: one girl gasps with her hand over her mouth, two friends exchange looks, Mia steps forward grinning. Fast reaction cuts, dramatic music sting, natural lip sync.",
+   "alt": "Reality dating show recoupling scene with reaction cuts",
+   "duration": 17,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-h2-asmr.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-h2-asmr.webp",
+   "aspect": "9:16",
+   "prompt": "Vertical macro ASMR video, locked-off camera. On a dark slate cutting board sits a giant strawberry made entirely of translucent ruby-red glass, with frosted glass seeds and a pale green glass leaf crown. The person's left hand in a black nitrile glove steadies the strawberry from the top; the right hand in a black nitrile glove grips the black handle of a chef's knife whose blade is perfectly plain mirror-polished steel with no engraving, no logo, no letters and no markings of any kind, both hands clearly visible the whole time, the knife always coming from the right side. The knife slowly slices straight down through the strawberry: each slice cracks crisply and reveals glossy layers of pink jelly and tiny glittering bubbles inside; the slices fall neatly to the side. Shallow depth of field, soft studio light. Sound: only crisp glass-crunch and gentle squish, very satisfying.",
+   "alt": "Glass strawberry ASMR slicing video",
+   "duration": 9,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-h3-ktv.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-h3-ktv.webp",
+   "aspect": "16:9",
+   "prompt": "One continuous handheld action take, no cuts, in a narrow karaoke-bar corridor glowing with orange-red neon, mirrored doors and private rooms on both sides. A woman in a black leather jacket and ponytail fights four men in dark suits: she blocks a punch, spins and kicks one into a door, ducks under a swinging microphone stand, throws another over her shoulder, and the camera whips around to follow every move; the last man backs away and she straightens her jacket and keeps walking. Muffled karaoke music through the walls, impacts, heavy breathing.",
+   "alt": "One-take fight scene in a neon karaoke corridor",
+   "duration": 20,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-h1-gummy.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-h1-gummy.webp",
+   "aspect": "9:16",
+   "prompt": "Surreal vertical video, realistic, shot on a phone. In a polished marble hotel lobby the elevator doors slide open and a huge wave of bare glossy pink gummy bears pours out and floods across the floor; a young woman in a pastel pink puffer jacket and white sneakers rides out standing on top of the gummy-bear wave, arms out, laughing, while people in the lobby jump aside in surprise. Every single candy is a naked translucent pink gummy bear: zero wrappers, zero bags, zero paper, zero labels. The floor display above the elevator is a plain dark panel with a single glowing up arrow. Sound: elevator ding, a rumbling rush of candies, laughter.",
+   "alt": "Gummy bears flooding out of a hotel elevator",
+   "duration": 10,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-h5-stag.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-h5-stag.webp",
+   "aspect": "9:16",
+   "prompt": "Vertical epic fantasy shot, photorealistic VFX. A rainy battlefield at dusk, smoke and mud. A majestic white stag wearing a bronze breastplate stands still and looks at the camera. Starting at its hooves, its body slowly turns into glowing amber crystal that spreads upward, cracking and shimmering, rain bouncing off the crystal, until the whole stag is a translucent amber statue glowing from within. Slow push-in. Sound: rain, crackling crystal, a deep choir note.",
+   "alt": "White stag turning into amber crystal on a battlefield",
+   "duration": 12,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-e1-wolf.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-e1-wolf.webp",
+   "aspect": "9:16",
+   "prompt": "Vertical short-drama scene, cinematic, moonlit pine forest clearing at night, mist. A tall young man in a black leather jacket, the pack leader, faces a young woman in a white dress with tears on her cheeks; a dozen pack members watch. He says coldly: \"I, Damon, reject you as my mate.\" She trembles, then lifts her head; her eyes glow gold, a gust of wind blows her hair back, and one by one the pack members drop to one knee before her. Damon steps back in shock. Natural lip sync, howling wind, a deep rising drum.",
+   "alt": "Werewolf romance short drama: the rejected mate",
+   "duration": 25,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-e2-podcast.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-e2-podcast.webp",
+   "aspect": "16:9",
+   "prompt": "A cozy three-person video podcast studio with warm lamps, a wooden table, three studio microphones on arms, headphones. Multi-camera cuts between wide shot and close-ups. The guest, a young man in a hoodie, says: \"Okay, I have to confess something. For two years... I was the one eating everyone's lunch from the office fridge.\" The female host's jaw drops: \"No. The tuna sandwich?\" The second host slowly takes off his headphones: \"That was MY sandwich.\" The guest covers his face, everyone bursts out laughing. Natural lip sync, room tone, big laughter.",
+   "alt": "Three-person video podcast with multi-camera cuts",
+   "duration": 24,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-e3-volta.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-e3-volta.webp",
+   "aspect": "9:16",
+   "prompt": "Fast vertical brand rap video, six absurd scenes, one quick cut per line, each person holding the VOLTA can from the reference image with the label facing the lens, rapping one line to the beat: 1) a grandma on a treadmill: \"Up before the sun, yeah, I'm already done.\" 2) a surgeon in scrubs in a hallway: \"Double shift, no sleep, still I'm keeping it neat.\" 3) a kid on a skateboard: \"Ollie off the stairs, man, nobody cares.\" 4) a businessman in a bathtub full of ice: \"Meeting at nine, but I'm feeling just fine.\" 5) a ballerina on a subway: \"Pirouette on the train, never feeling the strain.\" 6) an astronaut in a spacesuit on a rooftop: \"Zero gravity, zero sugar, see.\" Same can in every shot, label always readable. Hard-hitting hip-hop beat, natural lip sync.",
+   "alt": "VOLTA energy drink rap ad with six characters",
+   "duration": 19,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-e4-tokyo.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-e4-tokyo.webp",
+   "aspect": "9:16",
+   "prompt": "Vertical handheld boyfriend-POV vlog of a date day in Tokyo, natural phone look, soft daylight. A young Japanese woman with a short bob and an oversized cardigan walks ahead and looks back smiling, a crepe in her hand; at sunset on a footbridge over the train tracks she turns around, laughs, and covers the lens with her hand. Sound: city ambience, her laugh.",
+   "alt": "Boyfriend-POV date vlog in Tokyo",
+   "duration": 12,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-e5-janitor.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-e5-janitor.webp",
+   "aspect": "9:16",
+   "prompt": "Vertical short-drama scene, cinematic, a glossy office tower lobby at night. A quiet janitor in his forties in plain gray coveralls mops the floor while an executive in a navy suit walks past with a coffee. Suddenly the lights cut out, red emergency lights flicker on, and three masked robbers in black burst through the glass doors shouting \"Nobody move!\" Everyone drops to the floor screaming. The janitor calmly leans his mop against the wall, rolls his neck, and stands up straight, staring at the robbers. Hold on his calm face. Alarm, a heavy bass hit.",
+   "alt": "Hidden-identity short drama: the janitor and the robbers",
+   "duration": 16,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-e6-anime.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-e6-anime.webp",
+   "aspect": "16:9",
+   "prompt": "High-quality cel-shaded Japanese anime style, vivid colors, dynamic camera. Inside a glowing blue ice cave, a young swordswoman with long white hair and a dark blue coat faces a giant beast made of jagged ice crystals. The beast roars and swipes; she dashes across the ice, leaps, and slashes in a bright arc of light, the beast shatters into glittering shards that rain down around her as she lands and sheathes her sword. Anime sound effects, an epic orchestral hit.",
+   "alt": "Anime swordswoman fighting an ice beast",
+   "duration": 15,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-s3-beach.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-s3-beach.webp",
+   "aspect": "9:16",
+   "prompt": "Vertical handheld phone video at a golden sunset beach: three friends in their twenties and a happy golden retriever run together into the waves, splashing, laughing and shouting; the dog leaps through the surf and everyone falls into the water laughing. Warm, joyful, natural. Sound: waves, laughter, the dog barking.",
+   "alt": "Three friends and a golden retriever running into the waves at sunset",
+   "duration": 10,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-f1-one-take.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-f1-one-take.webp",
+   "aspect": "16:9",
+   "prompt": "One continuous handheld Steadicam take, no cuts, cinematic 35mm film look, warm practical lights. She is the only performer in the whole video: exactly one woman in a sequin jacket, never duplicated, no mirrors facing the camera. 0-8s: a backstage green room with a gray sofa, clothing racks and a water cooler, and no mirrors anywhere; a beautiful young Black female R&B singer in her early twenties with long sleek box braids, glowing skin, a cropped silver sequin jacket over a black corset top, black wide-leg trousers, small gold hoops stands up from the sofa, a male assistant in a black t-shirt hands her an in-ear monitor, she puts it in, takes a deep breath and says softly: \"Okay. Let's go.\" 8-24s: the camera follows just behind her shoulder as she walks out the door and down a narrow concrete backstage corridor; crew in black step aside, walkie-talkies crackle, road cases and cables line the walls, the muffled roar of a crowd grows louder. 24-30s: she stops at the edge of a black stage curtain, bright blue and white stage light spills through the gap, a host's voice booms \"...please welcome—\". The camera ends looking past her shoulder toward the light. Sound: footsteps, crew chatter, a swelling crowd. Then extend the same take by 15 seconds from its last frame: a beautiful young Black female R&B singer in her early twenties with long sleek box braids, glowing skin, a cropped silver sequin jacket over a black corset top, black wide-leg trousers, small gold hoops stands at the front of the stage in a white spotlight, back to the camera. The crew members stay exactly where they are at the sides, clapping; nobody new walks in. She slowly raises both arms to the packed arena; thousands roar and wave phone lights. The camera glides in a smooth half circle around her right side until it faces her, revealing her face lit by the spotlight; she smiles, presses one hand to her heart, then bows her head slightly. Her hands are empty the whole time. She is the only performer on stage. Same face, same braids, same silver sequin jacket and black trousers. Sound: deafening crowd roar swelling, a heavy bass hit as she raises her arms.",
+   "alt": "45-second one-take: a singer walks from the green room to the stage",
+   "duration": 45,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-f2-doors.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-f2-doors.webp",
+   "aspect": "16:9",
+   "prompt": "One continuous fashion-film shot, 35mm, warm cinematic grade. The woman from image 1 (same face, same low bun) walks forward with a confident runway stride; the camera tracks half a step behind and beside her the whole time. Every time she pushes open a door she steps straight into a new place, wearing the next outfit: 0-4s a Paris café street in the camel coat from image 2; she pushes a tall green door and 4-8s walks along a Tokyo subway platform in the black leather jacket from image 3; she pushes a steel door and 8-12s crosses a snowy mountain cabin porch in the cream cable-knit sweater from image 4; she pushes a wooden door and 12-16s walks across a sunlit Moroccan rooftop in the sand linen set from image 5; she pushes a carved door and 16-20s steps onto a New York street at night in the black satin evening dress from image 6, turns her head and looks back at the camera. Same face and same walk in every place. Sound: footsteps changing with each floor, city ambience changing with each place, a soft pulsing beat.",
+   "alt": "One model, five outfits and five cities from six references",
+   "duration": 20,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-f3-edit.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-f3-edit.webp",
+   "aspect": "16:9",
+   "prompt": "Change only the background to a sunset balcony. Keep the woman, her performance, the product and the camera exactly the same.",
+   "alt": "Background-only edit: studio wall changed to a sunset balcony",
+   "duration": 14,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-f4-subway.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-f4-subway.webp",
+   "aspect": "16:9",
+   "prompt": "Cinematic 35mm film shot with visible grain and warm golden-hour color. Low late-afternoon sun shines sideways into an old tiled subway station. A woman in her thirties in a long burgundy wool coat, dark bob, stands still at the platform edge. A train rushes past behind her and its windows strobe bands of light and shadow across her face. 0-10s: one slow steady push-in from a full-body shot to a close-up of her face; her hair moves in the wind of the train. 10-15s: rack focus from her face to the red tail lights of the departing train far down the tunnel, she softens out of focus. No dialogue. Sound: rumbling train, squealing rails, then quiet echo.",
+   "alt": "35mm subway platform shot with a push-in and a rack focus",
+   "duration": 15,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-f5-diner.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-f5-diner.webp",
+   "aspect": "16:9",
+   "prompt": "Realistic drama scene, late night inside a quiet 24-hour diner, warm tungsten light, rain on the window, shallow depth of field, gentle handheld. In a red vinyl booth sit a Mexican-American grandmother in her seventies (silver hair in a bun, cardigan) and her grandson Mateo, about twenty (curly dark hair, denim jacket). Mateo slides a printed admission letter across the table and says in English, nervous but proud: \"I got in, Abuela. It's in London.\" She looks at the letter, pauses, lowers her eyes and slowly stirs her coffee. Quietly, in Spanish: \"Londres... está muy lejos, mijo.\" Then she looks up, forces a small brave smile, reaches across and holds his hand: \"Pero estoy orgullosa.\" His eyes fill with tears and he squeezes her hand. Natural lip sync for both, subtle realistic acting, diner hum and rain.",
+   "alt": "Bilingual diner scene between a grandmother and her grandson",
+   "duration": 20,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-u1-heiress.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-u1-heiress.webp",
+   "aspect": "16:9",
+   "prompt": "Live-action short-drama scene in 16:9, glossy and dramatic, a luxury hotel ballroom party with crystal chandeliers and a champagne tower, guests in evening wear. Three main characters: THE WIFE, a blonde woman in a long white satin gown; THE HUSBAND, a dark-haired man in a navy tuxedo holding a champagne flute in his left hand; THE GIRLFRIEND, a brunette in a tight red dress holding a glass of red wine. Shot 1 (0-5s): the husband slaps divorce papers onto a small round table in front of the wife and says coldly: \"Sign it. You're nothing without me.\" Shot 2 (5-9s): the girlfriend steps up beside him, smirks, and splashes her red wine onto the front of the WIFE's white gown; a dark red stain spreads across the wife's dress and stays there for the rest of the video. Guests whisper and laugh. The husband stays clean. Shot 3 (9-14s): close-up of the wife, calm and expressionless, wine-stained gown; she picks up the pen and signs. Shot 4 (14-23s): the ballroom doors swing open; a gray-haired hotel general manager in a dark suit leads a line of uniformed staff straight to the wife; they stop in front of HER and bow deeply in unison: \"Welcome back, Chairwoman.\" The husband and girlfriend freeze. Shot 5 (23-30s): slow motion close-up: the champagne flute slips from the husband's hand and shatters on the marble floor. The wife turns and walks out through the open doors, the staff stepping aside for her. Natural lip sync, tense strings, a heavy bass hit on the bow.",
+   "alt": "Divorce-party short drama with a hidden heiress twist",
+   "duration": 25,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-u2-fooh.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-u2-fooh.webp",
+   "aspect": "16:9",
+   "prompt": "Faux out-of-home (FOOH) CGI ad shot like a passerby's phone video, realistic. A drizzly London street in December with Christmas lights. 0-4s: a red double-decker bus drives toward the camera; strapped on its roof is a giant version of the AURELLE perfume bottle from the reference image, as tall as the bus. 4-14s: as the bus passes, the bottle's cap releases a slow cloud of shimmering golden mist that drifts over the sidewalk; pedestrians turn, close their eyes and breathe it in, one woman smiles. 14-20s: close view of the giant bottle's glass facets reflecting the whole street of Christmas lights. 20-25s: cut to the real-size AURELLE bottle resting in the open palm of a woman in a camel coat on the same street. Same bottle design and plaque at both sizes, \"AURELLE\" always readable. Sound: rain, bus engine, gasps, a soft shimmering chime.",
+   "alt": "FOOH ad: a giant AURELLE perfume bottle on a London bus",
+   "duration": 20,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-u3-nye.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-u3-nye.webp",
+   "aspect": "16:9",
+   "prompt": "Realistic street-interview video on New Year's Eve at a street party on a wide cobblestone city street lined with old brick buildings, strings of warm bulb lights overhead and fireworks bursting in the sky; there are no billboards, no screens, no shop signs, no banners and no lettering of any kind in the background, night, falling confetti, crowds in party hats. Quick cuts between five interviewees; a handheld microphone with a plain black foam cover is held toward each person from the right side of the frame. Interviewer off-camera asks: \"What's one thing you're leaving in 2026?\" 1) A stylish grandmother in a fur hat: \"My ex-husband's last name.\" 2) A big bearded man in a Santa suit scratching his beard: \"This beard. It itches.\" 3) A tired office worker in a suit and lanyard: \"Reply-all emails.\" 4) A little girl on her dad's shoulders: \"Broccoli.\" 5) A young couple holding hands; the woman thinks, then says: \"Him.\" The man freezes, stunned, and the interviewer laughs off-camera. Every person has a distinct face and natural lip sync. Sound: crowd noise, distant countdown cheers.",
+   "alt": "New Year's Eve street interview with five people",
+   "duration": 30,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/happywan/lp-u4-revision.mp4",
+   "poster": "/prototypes/site/models/happywan/lp-u4-revision.webp",
+   "aspect": "16:9",
+   "prompt": "Make a holiday version of this ad: same woman, same framing and timing, but a snowy winter evening, a red knit sweater, a ribbon on the can, and the line \"Holidays in a can.\"",
+   "alt": "Summer soda ad revised into a holiday sale version",
+   "duration": 14,
+   "uploaded": "2026-12-07",
+   "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
+  }
  ]
 }

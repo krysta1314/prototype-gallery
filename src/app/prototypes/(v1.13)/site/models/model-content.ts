@@ -272,6 +272,28 @@ function withGeoFaq(slug: string, faq: { q: string; a: string; low?: number }[])
   return [...gen, ...geo].map(({ q, a }) => ({ q, a }));
 }
 
+/* 个别模型的「Best uses」手写版(2026-12-07 Monica:HappyWan 照 openart.ai/ai-model/happy-wan 的 Built for Full Scenes and Short Dramas 四条去做去写;文案自己写，不照抄) */
+const GOOD_FOR: Record<string, { title: string; body: string }[]> = {
+  happywan: [
+    {
+      title: "Live-action short dramas",
+      body: "Vertical dramas live or die on the hook. Write the whole reversal into one prompt: a husband slaps divorce papers on the table, his new girlfriend throws wine on the wife's white gown, she signs without a word, and the hotel staff walk in and bow to her as their chairwoman. HappyWan plays the scene out in one video, with real faces, lip-synced dialogue and close-up reactions. Plan the series with BuzzVideo's AI short drama generator, then make each episode here.",
+    },
+    {
+      title: "Product ads and brand films",
+      body: "Fake out-of-home ads, where a giant product rolls through a real city, are one of the most shared ad formats on TikTok. Upload your product shots and HappyWan keeps the bottle, label and colors the same whether it sits on a bus roof or in a shopper's hand. A brand team gets a full scroll-stopping ad from one prompt, with no CGI studio.",
+    },
+    {
+      title: "Multi-character scenes",
+      body: "Street interviews, group scenes and ensemble comedy need every face to stay distinct. In a New Year's Eve interview in Times Square, five strangers each answer the same question, and each one keeps their own face, voice and timing. Give important characters their own reference images, up to 70 references in total, and bring the same cast back in every video.",
+    },
+    {
+      title: "Fast revisions for client work",
+      body: "The client loved the summer ad, and now they want a holiday version with a sale. Change the season, the outfit and the line in one edit, and the framing, timing and product stay exactly as approved. Agencies can turn one approved video into seasonal and promo versions the same day.",
+    },
+  ],
+};
+
 export function modelPageData(slug: string): ModelPageData | undefined {
   const m = MODELS.find((x) => x.slug === slug);
   if (!m) return undefined;
@@ -482,13 +504,13 @@ export function modelPageData(slug: string): ModelPageData | undefined {
     fromCredits: from,
     fromSingle: single ? fromLabel : undefined,
     plans,
-    howTo,
+    promptTips: slug === "happywan" ? promptTips.map((t) => t.replace(/up to 50 reference images/, "up to 70 references")) : promptTips,
+    howTo: slug === "happywan" ? howTo.map((h) => ({ ...h, body: h.body.replace("up to 50 reference images", "up to 70 references") })) : howTo,
     faq: withGeoFaq(m.slug, isNew ? faq : [...faq, { q: `Can I use ${m.name} outputs commercially?`, a: `Yes. Everything you generate on BuzzVideo, including with ${m.name}, can be used commercially on every plan.` }]),
     compare,
     related,
     sources,
-    goodFor: goodFor.slice(0, 4),
-    promptTips,
+    goodFor: GOOD_FOR[slug] ?? goodFor.slice(0, 4),
     matchup,
     matchupRows,
   };

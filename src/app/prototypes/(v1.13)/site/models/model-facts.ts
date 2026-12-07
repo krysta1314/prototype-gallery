@@ -38,6 +38,9 @@ export const FACTS: ModelFacts[] = [
   V("seedance-2-0-mini", [4, 15], ["480p", "720p"], ["1:1", "3:4", "4:3", "9:16", "16:9", "21:9"], { images: 9, videos: 3, audios: 3 }, true),
   V("kling-4-0", [3, 30], ["720p", "1080p"], ["Auto", "16:9", "9:16", "1:1", "21:9"], { images: 10, videos: 5 }, false),
   V("kling-3-0", [3, 15], ["720p", "1080p", "4K"], ["16:9", "9:16", "1:1"], { images: 2 }, true),
+  /* HappyWan(2026-12-07):竞品落地页公布的参数 —— 最长 45 s、480p / 720p / 1080p、参考 50 图 + 10 视频 + 10 音频(共 70,参考视频 / 音频各累计 ≤45 s)、首尾帧、按时间段 / 画面区域局部编辑。
+     最短时长、比例、能否关声音竞品都没写:最短沿用 Wan 3.0 的 2 s、声音按 Wan 系列可关;比例不写。上线后按 dev 后台改 */
+  V("happywan", [2, 45], ["480p", "720p", "1080p"], [], { images: 50, videos: 10, audios: 10 }, true, ["Text, image (first and last frame) and reference to video.", "Edits a chosen time range or area of a video, with several changes in one pass.", "Reference videos and reference audio can each run up to 45 seconds in total."], "admin-dev"),
   V("wan-3-0", [2, 30], ["480p", "720p", "1080p"], ["Auto", "9:16", "16:9", "1:1", "3:4", "4:3"], { images: 10, videos: 5, audios: 5 }, true, ["Reads web pages and documents you add as a URL / Doc reference."]),
   V("wan-3-0-prime", [2, 30], ["480p", "720p", "1080p"], ["Adaptive", "16:9", "4:3", "1:1", "3:4", "9:16"], { images: 10, videos: 5, audios: 5 }, true),
   V("minimax-h3", [5, 15], ["768P", "2K", "4K"], ["1:1", "3:4", "4:3", "9:16", "16:9", "21:9"], { images: 9, videos: 3, audios: 3 }, false),

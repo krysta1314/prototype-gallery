@@ -45,6 +45,14 @@ export function diagramFor(keyOrTitle: string, m: ModelEntry, f?: ModelFacts): D
     transparent: "alpha",
     res: quality ? "quality" : "res",
     sound: "sound",
+    /* HappyWan 手写段落(2026-12-07):成片生成前先用最接近的示意图 */
+    edit: "result",
+    cinematic: "res",
+    acting: "soundBuilt",
+    "Live-action short dramas": "longTake",
+    "Product ads and brand films": "consistent",
+    "Multi-character scenes": "ownRefs",
+    "Fast revisions for client work": "result",
     "Long single takes": "longTake",
     "Consistent products and characters": "consistent",
     "Big-screen hero shots": "bigScreen",
@@ -173,9 +181,9 @@ export function FeatureDiagram({ kind, m, f }: { kind: DiagramKind; m: ModelEntr
     /* 参考图：产品 / 人脸 / 风格(+动作视频、音频)→ 模型 → 每条成片同一支瓶子、同一个人 */
     case "refs":
       return (
-        <Frame label={`${refs.images} reference images keep one consistent look`}>
+        <Frame label={m.slug === "happywan" ? "Up to 70 omni-modal references keep characters, outfits, products and places consistent" : `${refs.images} reference images keep one consistent look`}>
           <div className={`absolute left-[5%] top-1/2 w-[35%] -translate-y-1/2 rounded-[2.4cqw] p-[2cqw] ${glass}`}>
-            <div className={cap}>Up to {refs.images} images</div>
+            <div className={cap}>{m.slug === "happywan" ? `Up to ${(refs.images ?? 0) + (refs.videos ?? 0) + (refs.audios ?? 0)} references` : `Up to ${refs.images} images`}</div>
             <div className="mt-[1.4cqw] grid grid-cols-3 gap-[1cqw]">
               {[
                 ["ref-product", "Product"],

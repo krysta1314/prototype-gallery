@@ -26,6 +26,8 @@ export const HERO_LEADS: Record<string, string> = {
     "Kling 3.0 is Kuaishou's AI video generator for multi-shot story ads with dialogue. On BuzzVideo, turn a script and up to 2 reference images into 3 to 15 second scenes at up to 4K, and create narrative ads, short dramas and social videos in 16:9, 9:16 or 1:1 with optional native audio.",
   "minimax-h3-max":
     "MiniMax H3 Max is MiniMax's AI video generator for fast drafts with first- and last-frame control. On BuzzVideo, set the opening and closing shots, add up to 9 reference images, and create 5 to 15 second product videos, transitions and social ads at up to 1080p with native audio.",
+  happywan:
+    "HappyWan is Alibaba's AI video generator from the unified HappyHorse and Wan teams, built to make native 45-second videos in a single generation. On BuzzVideo, combine up to 70 references (50 images, 10 videos and 10 audio clips) to create short dramas, product ads and multi-character scenes at up to 1080p with native audio, then edit one moment or area without starting over.",
   "wan-3-0-prime":
     "Wan 3.0 Prime is Alibaba's AI video generator for clips of up to 30 seconds guided by image, video and audio references. On BuzzVideo, combine up to 10 images, 5 videos and 5 audio clips to create product demos, UGC ads and explainer videos at up to 1080p, with native audio you can keep or switch off.",
   "kling-3-0-omni":

@@ -132,8 +132,13 @@ const Sep = () => <div className="my-1 h-px bg-[#E8E8E8]" />;
 
 /* ---------- 侧栏 ---------- */
 
-function Sidebar({ state, setState, activeTitle }: ScreenProps & { activeTitle: (t: string) => void }) {
-  const [chats, setChats] = useState<Chat[]>(SEED);
+/** 别的需求的 Agent 画面复用这个分组侧栏(#22 改后的样子),activeName 换掉当前会话的标题 */
+export function GroupedHistory({ activeName }: { activeName?: string }) {
+  return <Sidebar state="default" setState={() => {}} activeTitle={() => {}} activeName={activeName} />;
+}
+
+function Sidebar({ state, setState, activeTitle, activeName }: ScreenProps & { activeTitle: (t: string) => void; activeName?: string }) {
+  const [chats, setChats] = useState<Chat[]>(() => (activeName ? SEED.map((c) => (c.id === ACTIVE_ID ? { ...c, title: activeName } : c)) : SEED));
   const [tags, setTags] = useState<string[]>(TAG_NAMES);
   const [pinned, setPinned] = useState<string[]>(["c7"]);
   const [view, setView] = useState<View>(DEFAULT_VIEW);

@@ -1,31 +1,44 @@
 "use client";
 
-/* #48 显示耗时和累计积分：每张结果卡写「耗时 · 积分」;顶栏常驻这个会话的累计耗时和积分，点开看明细;
-   重新生成整条视频这类大额操作，先提示约多少积分，并推荐只改一段的便宜做法。 */
+/* #48 生成过程显示耗时和累计积分。按问题拆：
+   ① 看不到每次生成用了多久、扣了多少 → 结果卡写「耗时 · 积分」
+   ② 普通对话也在扣积分，界面没提示 → 每条回复下方小字写本轮消耗
+   ③ 看不到整个会话累计 → 顶栏常驻累计，点开看明细
+   ④ 整条重出前不提醒 → 先报价，推荐只改一段
+   ⑤ 共享工作区看不出谁花的 → 待讨论 */
 
 import { CircleAlert, Clock, Scissors, RefreshCw, X } from "lucide-react";
 import type { ScreenProps, ScreenSpec } from "../types";
 import { AgentMsg, AgentShell, CreditIcon, MEDIA, Media, SHADOW_CARD, SHADOW_FLOAT, Tag, UserMsg } from "../kit";
-import { AGENT_HISTORY, AgentComposer, ScrollEnd } from "./_agent";
+import { AgentComposer, ScrollEnd } from "./_agent";
+import { GroupedHistory } from "./s22";
+
+const P1 = "① 看不到每次生成用了多久、扣了多少积分";
+const P2 = "② Agent 普通对话也在扣积分，界面没有任何提示";
+const P3 = "③ 看不到整个会话累计用了多久、花了多少（同事用了一小时、2,000 多积分）";
+const P4 = "④ 改一处就整条视频重出（Retry 直接扣 1,041），之前不提醒";
+const P5 = "⑤ 共享工作区的余额看不出是谁、做了什么花的";
 
 export const spec: ScreenSpec = {
   states: [
-    { id: "default", label: "改后：结果卡写耗时 + 积分，顶栏显示会话累计" },
-    { id: "usage", label: "点顶栏累计：按类型看这个会话花在哪" },
-    { id: "warn", label: "要重做整条视频：先提示约多少积分，推荐只改一段" },
+    { id: "default", label: "结果卡标题右侧写这次的耗时和实扣积分「3m 12s · 1,680」", problem: P1 },
+    { id: "chat", label: "每条回复下方用小字写本轮消耗「6s · 3 credits」", problem: P2 },
+    { id: "usage", label: "顶栏常驻「This chat · 1h 04m · 2,148」，点开按类型看明细", problem: P3 },
+    { id: "warn", label: "先报价，推荐只改一段「Edit just shot 4 · ~340」，整条重出放第二", problem: P4 },
+    { id: "team", ui: false, label: "待讨论：会话里只算本人的消耗;按成员 / 项目查看团队用量要在 Settings → Usage 另做，范围较大，先和 Ryan 对齐是否本期做。", problem: P5 },
   ],
   feature: [
-    "每张生成结果卡的标题行右侧写「3m 12s · 1,680 credits」(实际耗时 + 实扣积分);纯文字回复在回复下方用小字写本轮消耗(如「3 credits」),不打扰阅读。",
-    "顶栏常驻这个会话的累计：「This chat · 1h 04m · 2,148 credits」,每次生成完成后实时累加。",
-    "点累计打开明细浮层：按类型(Video / Voiceover / Images / Chat)列次数和积分，失败退回的单列一行写「refunded」,底部写当前余额。",
-    "用户要重做整条视频(或其他单次超过 500 积分的操作)时，Agent 先回一张提示卡：「Regenerating the whole video costs about 1,680 credits」,并列出更便宜的做法「Edit just shot 3 · ~340」(推荐，放前面)和「Regenerate whole video · ~1,680」。",
-    "耗时从点 Generate 开始算到结果出现，排队时间也算进去，和用户的体感一致。",
+    "问题 ①：每张生成结果卡的标题行右侧写「3m 12s · 1,680」（实际耗时 + 实扣积分）。耗时从点 Generate 开始算到结果出现，排队时间也算进去，和用户的体感一致。",
+    "问题 ②：Agent 的纯文字回复也扣积分，在回复下方用灰色小字写本轮消耗「6s · 3 credits」，不打扰阅读。",
+    "问题 ③：顶栏常驻这个会话的累计「This chat · 1h 04m · 2,148」，每次生成或回复完成后实时累加。点开浮层按类型（Video / Voiceover / Images / Chat & planning）列次数、耗时和积分，失败退回的单列一行写「refunded」，底部写当前余额。",
+    "问题 ④：用户要重做整条视频（或其他单次超过 500 积分的操作）时，Agent 先回一张报价卡「Regenerating the whole video costs about 1,680 credits」，列两个做法：「Edit just shot 4 · ~340」（推荐，放前面）和「Regenerate whole video · ~1,680」。用户选了才开始生成。",
+    "问题 ⑤：待讨论，本期会话里只显示本人的消耗。",
   ],
   edge: [
-    "生成失败：结果卡写「Failed after 2m 40s · 46 credits refunded」,累计里不计入这笔积分。",
+    "生成失败：结果卡写「Failed after 2m 40s · 46 credits refunded」，累计里不计入这笔积分。",
     "会话跨天：累计时间只算生成和对话的实际处理时间，不算用户离开的空闲时间。",
-    "团队工作区：明细只显示本人在这个会话里的消耗;团队总用量在 Settings → Usage 查看。",
-    "大额提示的阈值(500 积分)可在设置里改，用户也可以勾「Don't ask again for this chat」。",
+    "大额提示的阈值（500 积分）可在设置里改，用户也可以勾「Don't ask again for this chat」。",
+    "只改一段做不到（比如要换整条的画幅）：报价卡只给整条重出一个选项，照样先报价。",
   ],
   refs: [
     {
@@ -52,6 +65,10 @@ function Cost({ t, c }: { t: string; c: string }) {
       {c}
     </span>
   );
+}
+
+function ReplyCost({ t, c }: { t: string; c: string }) {
+  return <div className="mt-1.5 text-[11px] tabular-nums text-[#9E9E9E]">{t} · {c} credits</div>;
 }
 
 function SessionTotal({ open, onClick }: { open: boolean; onClick: () => void }) {
@@ -189,17 +206,37 @@ export default function Screen({ state, setState }: ScreenProps) {
   const warn = state === "warn";
   return (
     <AgentShell
-      history={AGENT_HISTORY}
-      activeIndex={0}
+      sidebar={<GroupedHistory activeName="LUMEA serum launch Reel" />}
+      headerBorder={false}
       title="LUMEA serum launch Reel"
       headerRight={<SessionTotal open={usage} onClick={() => setState(usage ? "default" : "usage")} />}
       composer={<AgentComposer />}
     >
       {usage ? <UsagePanel onClose={() => setState("default")} /> : null}
+      {state === "chat" ? (
+        <>
+          <UserMsg>Which hook works better for Gen Z — &quot;one drop glow&quot; or &quot;glass skin in 7 days&quot;?</UserMsg>
+          <AgentMsg>
+            &quot;Glass skin in 7 days&quot; — it promises a visible result with a timeframe, which tests better on TikTok than an ingredient claim. I&apos;ll use it as the opening line.
+            <ReplyCost t="6s" c="3" />
+          </AgentMsg>
+          <UserMsg>Write 3 caption options for the Reel, under 100 characters each.</UserMsg>
+          <AgentMsg>
+            1. Glass skin in 7 days? One drop, every morning. ✨
+            <br />
+            2. The serum your camera roll has been waiting for.
+            <br />
+            3. Day 1 vs day 7 — LUMEA did that.
+            <ReplyCost t="9s" c="8" />
+          </AgentMsg>
+          <ScrollEnd dep={state} />
+        </>
+      ) : (
+      <>
       <UserMsg>Which hook works better for Gen Z — &quot;one drop glow&quot; or &quot;glass skin in 7 days&quot;?</UserMsg>
       <AgentMsg>
         &quot;Glass skin in 7 days&quot; — it promises a visible result with a timeframe, which tests better on TikTok than an ingredient claim. I&apos;ll use it as the opening line.
-        <div className="mt-1.5 text-[11px] tabular-nums text-[#9E9E9E]">6s · 3 credits</div>
+        <ReplyCost t="6s" c="3" />
       </AgentMsg>
       <div className="pl-[38px]">
         <VideoResult />
@@ -224,6 +261,8 @@ export default function Screen({ state, setState }: ScreenProps) {
         </AgentMsg>
       )}
       <ScrollEnd dep={state} />
+      </>
+      )}
     </AgentShell>
   );
 }

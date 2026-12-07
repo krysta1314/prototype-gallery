@@ -14,6 +14,9 @@ export type Sample = {
   alt: string;
   /** 出处(Use Case 页 / 博客 / dev 任务),给内部核对用，不上页面 */
   source: string;
+  /** 成片秒数和生成日期(可选),写进 VideoObject 的 duration / uploadDate */
+  duration?: number;
+  uploaded?: string;
 };
 
 const NB21 = "/prototypes/site/models/nano-banana-2-1";

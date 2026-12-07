@@ -1191,7 +1191,7 @@ const FOOTER_CURATED: [string, string[]][] = [
   ["Video Models", ["/models/seedance", "/seedance-2-0", "/minimax-h3",
     /* 2026-11-27 Monica 标注:HeyGen Video 拿掉;Wan 3.0 Prime 挪到 Wan 3.0 后面 */
     "/wan-3-0" /* T2V #1 */, "/wan-3-0-prime" /* 不在榜，跟着 Wan 3.0 */, "/flux-3-max-video" /* #8 */, "/minimax-h3-max" /* #10 */, "/kling-4-0" /* #11 */, "/flux-3-video" /* #12 */,
-    "/gemini-omni-flash" /* #16(1.1) */, "/grok-imagine-video-1-5" /* #20 */, "/kling-3-0" /* #27 */]],
+    "/gemini-omni-flash" /* #16(1.1) */, "/grok-imagine-video-1-5" /* #20 */, "/kling-3-0" /* #27 */, "/happywan" /* 2026-12-07 Monica 在 Footer 截图上标在最后新增 */]],
   ["Image Models", ["/gpt-image-2-6-sunburst" /* T2I #1 */, "/gpt-image-2-5-sunburst" /* #2 */, "/gpt-image-2-6-flare" /* #3 */, "/gpt-image-2-5-flare" /* #5 */, "/gpt-image-2" /* #6 */,
     "/nano-banana-2-1" /* #8 */, "/grok-imagine-2-0" /* #9 */, "/nano-banana-2" /* #13 */, "/seedream-5-5" /* #14 */, "/muse-image" /* #15 */, "/nano-banana-pro" /* #18 */,
     "/mai-image-2-5" /* #19 */ /* 2026-11-27 Monica 标注拿掉 FLUX 3 Image、Qwen Image 3.0、Seedream 4.5、Nano Banana */]],

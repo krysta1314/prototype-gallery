@@ -68,6 +68,25 @@ export const MODEL_GEO: Record<string, ModelGeo> = {
       },
     ],
   },
+  /* HappyWan(2026-12-07):问题照 OpenArt / Topview / Dreamina 三家落地页 FAQ 里共同出现的搜索说法挑 —— 和 HappyHorse / Wan 的关系、vs Wan 3.0、局部编辑(商用问题模板已自动带) */
+  happywan: {
+    metaTitle: "HappyWan AI Video Generator: 45s Videos, 70 References | BuzzVideo",
+    metaDescription: "HappyWan by Alibaba makes native 45-second AI videos at up to 1080p from text and up to 70 references, and edits any moment or area. Use it on BuzzVideo.",
+    faq: [
+      {
+        q: "How is HappyWan related to HappyHorse and Wan?",
+        a: "HappyWan is the first AI video model from Alibaba's unified HappyHorse and Wan teams. It follows Wan 3.0 and HappyHorse 1.1, and on BuzzVideo it sits next to Wan 3.0 and Wan 3.0 Prime on the same credits.",
+      },
+      {
+        q: "HappyWan vs Wan 3.0: what's the difference?",
+        a: "HappyWan makes clips of up to 45 seconds and takes up to 70 references (50 images, 10 videos and 10 audio clips). Wan 3.0 makes clips of up to 30 seconds with up to 10 images, 5 videos and 5 audio clips. HappyWan can also edit a chosen time range or area of a video. Both render at 480p, 720p or 1080p with native audio.",
+      },
+      {
+        q: "Can I edit part of a HappyWan video?",
+        a: "Yes. Pick a time range or an area of the frame and describe the change, such as a new background, different lighting or a swapped prop. You can make several changes in one pass, and the rest of the video stays the same.",
+      },
+    ],
+  },
   "wan-3-0-prime": {
     faq: [
       {
