@@ -1,279 +1,224 @@
 "use client";
-/* #47 3D Studio 简化：编辑器默认 Simple 模式，只留镜头预设 + 时长 + 主体 + 一句话 AI 指令，专业参数收进 Advanced;
-   首次进入有 3 步引导;应用镜头后有明确反馈和 Undo;3D Studio 首页首屏缩小，露出 My Projects 和 Templates。 */
-import { useState } from "react";
-import { ArrowUp, ArrowUpFromLine, Box, Clock3, Download, MoveHorizontal, Pause, Pin, Play, Plus, Rotate3d, Sparkles, ZoomIn, ZoomOut } from "lucide-react";
+/* #47 3D Studio。
+   问题 ①（编辑器太复杂、没有新手引导）：方案待讨论，不出界面。
+   问题 ②（首页项目和模板在首屏以下，没有提示）：以 UAT 3D Studio 首页为底，只加一个下滑提示。 */
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Box, ChevronDown, CircleHelp, FolderOpen, Gift, Home, Search, Sparkles, UserPlus, Workflow } from "lucide-react";
 import type { ScreenProps, ScreenSpec } from "../types";
-import { Btn, Card, GRAD, MEDIA, Tag, Toast } from "../kit";
-import { Segmented, WsPage } from "./_workspace";
+import { CreditIcon } from "../kit";
+
+const P1 = "① 编辑器对普通用户太复杂，缺少新手引导";
+const P2 = "② 首页的项目和模板在首屏以下，没有下滑提示";
 
 export const spec: ScreenSpec = {
   states: [
-    { id: "default", label: "改后：Simple 模式编辑器" },
-    { id: "onboarding", label: "首次进入：3 步引导" },
-    { id: "applied", label: "应用镜头后的反馈" },
-    { id: "home", label: "3D Studio 首页：露出项目和模板" },
+    { id: "q1", ui: false, label: "待讨论：编辑器怎么简化、新手引导怎么做，先和 Ryan / 3D 开发对齐范围再出方案。", problem: P1 },
+    { id: "home", label: "改后：首屏底部加「My projects & templates」下滑提示", problem: P2 },
+    { id: "scrolled", label: "点提示或往下滚：平滑滚到 Projects，提示消失", problem: P2 },
   ],
   feature: [
-    "编辑器右上角 Simple / Advanced 切换，默认 Simple。Simple 只有四样：镜头预设、时长、主体、一句话 AI 指令；焦距、关键帧曲线、灯光等专业参数收进 Advanced，切过去不丢设置。",
-    "镜头预设 6 个，每个带运动示意图标：Push in / Orbit / Pull out / Pan / Crane up / Static；悬停时视口里预览 2 秒运动轨迹，点击即应用到当前片段。",
-    "时长 3s / 5s / 10s 三档；主体用场景里识别出的对象（Bottle / Box / Flowers）点选，镜头围绕主体运动。",
-    "底部 AI 指令：输入「slowly orbit the bottle, end on the label」，AI 自动选预设并调参数，结果同样写进时间轴，可再手动改。",
-    "应用后时间轴对应片段标出镜头名，顶部 toast「Camera changed: Orbit applied to 0:00–0:05」+ Undo，让用户明确知道改了什么。",
-    "首次进入编辑器显示 3 步引导（选镜头 → 选时长和主体 → 预览导出），可跳过，之后在 Help 里重看。",
-    "3D Studio 首页：首屏场景展示缩小到原来一半高度，下方直接露出 My Projects 和 Templates，不用往下滚才找到自己的项目。",
+    "问题 ①（编辑器复杂、没有新手引导）：待讨论，本期不出方案。",
+    "问题 ②：3D Studio 首页保持 UAT 现有布局（标题 + 3D 演示场景 + 底部输入框），只在输入框上方正中加一个下滑提示：白底胶囊「My projects & templates」+ 向下箭头，箭头轻微上下浮动，提示下面还有内容。",
+    "点提示：页面平滑滚到 Projects 区域。用户自己往下滚超过 40px，提示淡出；滚回顶部再出现。",
+    "提示只在首屏看不到 Projects 时出现：屏幕够高、Projects 已经露出来时不显示。",
   ],
   edge: [
-    "场景里没识别出主体：主体一栏显示「Center of scene」，镜头围绕画面中心运动。",
-    "AI 指令理解不了（如「make it cooler」）：回复「Try describing the camera move, e.g. push in on the bottle」并给 3 个可点的示例，不改动时间轴。",
-    "在 Advanced 里手动改过的参数，切回 Simple 时预设卡片显示「Custom」，不覆盖用户设置。",
-    "选中的片段短于所选时长：自动延长片段并提示「Clip extended to 5s」，可 Undo。",
+    "新用户没有任何项目：提示文案改成「Templates」，点了滚到 Templates。",
+    "系统设置了减少动态效果（prefers-reduced-motion）：箭头不浮动，滚动直接跳转。",
   ],
   refs: [
     {
-      name: "即梦（运镜预设）",
-      how: "即梦视频生成的运镜控制是一排带动态示意的预设（推近、环绕、拉远、平移、升降等），选一个就能用，不需要理解参数。我们把 3D Studio 的镜头控制简化成同样的预设卡片。已有截图 competitor/J-camera-presets.png。",
-      url: "https://jimeng.jianying.com/ai-tool/video/generate", shot: "47-jimeng.png",
-    },
-    {
-      name: "Higgsfield Camera Controls",
-      how: "Higgsfield 把几十种电影运镜做成带预览视频的预设库，按名称点选，悬停即预览运动效果。我们预设卡片的悬停预览照这个做。",
-      url: "https://higgsfield.ai/camera-controls",
-      shot: "47-higgsfield.png",
+      name: "通用做法（竞品截图待补）",
+      how: "首屏被大图占满、下面还有内容时，在首屏底部放一个带向下箭头的提示，点了滚到下一块内容。这里只是常见做法，还没找到即梦 / Higgsfield 的对应截图。",
     },
   ],
 };
 
-const PRESETS = [
-  { id: "push", label: "Push in", icon: ZoomIn },
-  { id: "orbit", label: "Orbit", icon: Rotate3d },
-  { id: "pull", label: "Pull out", icon: ZoomOut },
-  { id: "pan", label: "Pan", icon: MoveHorizontal },
-  { id: "crane", label: "Crane up", icon: ArrowUpFromLine },
-  { id: "static", label: "Static", icon: Pin },
+const A = "/prototypes/feedback-fixes/47";
+const PROJECTS = [
+  { t: "Puppy Chef Stir-Frying", d: "Dec 1, 14:27", src: null },
+  { t: "Desert Highway Speed Run", d: "Dec 1, 14:21", src: `${A}/p2.jpg` },
+  { t: "Manhattan Canyon FPV Fli…", d: "Dec 1, 14:19", src: `${A}/p3.jpg` },
+  { t: "Luxury Perfume Vertical Pr…", d: "Nov 23, 11:06", src: `${A}/p4.jpg` },
+];
+const TEMPLATES = [
+  "Manhattan Canyon FPV Fli…",
+  "Living Room Conversation",
+  "Rooftop Vertigo",
+  "Luxury Perfume Vertical Pr…",
+  "Early Morning Street Jog",
+  "Desert Highway Speed Run",
+  "Golden Hour Ollie — 180° L…",
+  "Minimalist Japandi Living …",
 ];
 
-function Viewport({ preset }: { preset: string }) {
+/* UAT 左侧导航 */
+function Sidebar() {
+  const items: [ReactNode, string, boolean?][] = [
+    [<Home key="h" size={16} />, "Home"],
+    [<Sparkles key="a" size={16} />, "Marketing Agent"],
+    [<Workflow key="c" size={16} />, "Canvas"],
+    [<Box key="3" size={16} />, "3D Studio", true],
+    [<FolderOpen key="f" size={16} />, "Assets"],
+  ];
   return (
-    <div className="relative min-h-0 flex-1 overflow-hidden rounded-xl bg-[#1E1A18]">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={MEDIA.serumSquare} alt="" className="absolute inset-0 m-auto h-full object-contain" />
-      {/* 主体选框 */}
-      <div className="absolute top-[22%] left-1/2 h-[62%] w-[22%] -translate-x-1/2 rounded-md border-2 border-[#FF5E1A]">
-        <span className="absolute -top-6 left-0 inline-flex h-5 items-center rounded bg-[#FF5E1A] px-1.5 text-[11px] font-semibold text-white">Bottle</span>
-      </div>
-      {/* 镜头轨迹 */}
-      {preset === "orbit" ? (
-        <svg className="pointer-events-none absolute inset-0 size-full" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <ellipse cx="50" cy="78" rx="30" ry="7" fill="none" stroke="#FF5E1A" strokeWidth="0.5" />
-        </svg>
-      ) : null}
-      <div className="absolute top-3 left-3 flex gap-1.5">
-        <span className="inline-flex h-7 items-center gap-1.5 rounded-md bg-black/55 px-2 text-[12px] font-medium text-white">
-          <Box size={13} /> Camera view
-        </span>
-      </div>
-    </div>
-  );
-}
-
-function Timeline({ applied }: { applied?: boolean }) {
-  return (
-    <div className="mt-3 rounded-xl border border-[#E8E8E8] bg-white px-4 py-3">
-      <div className="flex items-center gap-3">
-        <span className="flex size-8 items-center justify-center rounded-md bg-[#F5F5F5]">
-          {applied ? <Pause size={14} /> : <Play size={14} />}
-        </span>
-        <span className="text-[12px] text-[#6F6C6C] tabular-nums">0:00 / 0:10</span>
-        <div className="relative ml-2 h-9 flex-1">
-          <div className="absolute inset-y-0 left-0 flex w-1/2 items-center rounded-md bg-[#FFF1EA] px-2 text-[12px] font-semibold text-[#FF5E1A] ring-2 ring-[#FF5E1A]">
-            {applied ? "Orbit · 0:00–0:05" : "Clip 1 · 0:00–0:05"}
-          </div>
-          <div className="absolute inset-y-0 right-0 flex w-[calc(50%-4px)] items-center rounded-md bg-[#F5F5F5] px-2 text-[12px] text-[#6F6C6C]">Clip 2 · Push in · 0:05–0:10</div>
-          <div className="absolute -top-1 -bottom-1 left-[2%] w-0.5 rounded bg-[#250B03]" />
+    <aside className="flex w-[228px] shrink-0 flex-col px-3 pt-16 pb-4">
+      {items.map(([icon, label, on]) => (
+        <div key={label} className={`flex h-9 items-center gap-2.5 rounded-lg px-3 text-[13px] font-semibold ${on ? "bg-[#F3F1F0] text-[#FF5E1A]" : "text-[#250B03]"}`}>
+          {icon}
+          {label}
         </div>
-      </div>
-    </div>
-  );
-}
-
-function Panel({ preset, setPreset, onApply }: { preset: string; setPreset: (p: string) => void; onApply: () => void }) {
-  return (
-    <aside className="flex w-[320px] shrink-0 flex-col border-l border-[#E8E8E8] bg-white p-4">
-      <div className="text-[12px] text-[#6F6C6C]">Clip 1 · 0:00–0:05</div>
-      <div className="mt-3 text-[14px] font-semibold">Camera</div>
-      <div className="mt-2 grid grid-cols-3 gap-2">
-        {PRESETS.map((p) => {
-          const on = preset === p.id;
-          const I = p.icon;
-          return (
-            <button
-              key={p.id}
-              onClick={() => setPreset(p.id)}
-              className={`flex h-[72px] flex-col items-center justify-center gap-1.5 rounded-lg border text-[12px] font-medium ${on ? "border-[#FF5E1A] bg-[#FFF1EA] text-[#FF5E1A]" : "border-[#E8E8E8] text-[#250B03] hover:bg-[#F5F5F5]"}`}
-            >
-              <I size={18} />
-              {p.label}
-            </button>
-          );
-        })}
-      </div>
-      <div className="mt-5 text-[14px] font-semibold">Duration</div>
-      <div className="mt-2">
-        <Segmented options={[{ v: "3", label: "3s" }, { v: "5", label: "5s" }, { v: "10", label: "10s" }]} value="5" />
-      </div>
-      <div className="mt-5 text-[14px] font-semibold">Focus on</div>
-      <div className="mt-2 flex flex-wrap gap-2">
-        {["Bottle", "Box", "Flowers"].map((s, i) => (
-          <span key={s} className={`inline-flex h-8 items-center rounded-lg border px-3 text-[13px] font-medium ${i === 0 ? "border-[#FF5E1A] bg-[#FFF1EA] text-[#FF5E1A]" : "border-[#E8E8E8]"}`}>
-            {s}
-          </span>
+      ))}
+      <div className="mt-auto space-y-2">
+        {[
+          ["Share BuzzVideo, Earn Cash", "Up to 50% commission"],
+          ["Invite Friends, Earn Rewards", "1500 credits each"],
+        ].map(([t, s]) => (
+          <div key={t} className="flex items-center gap-2 rounded-xl bg-[linear-gradient(135deg,#FFF1E6,#FDE3D8)] px-3 py-2.5">
+            <div className="min-w-0 flex-1">
+              <div className="text-[12px] leading-4 font-bold text-[#B23A12]">{t}</div>
+              <div className="mt-0.5 text-[11px] text-[#250B03]">{s}</div>
+            </div>
+            <Gift size={26} className="shrink-0 text-[#C2410C]" strokeWidth={1.5} />
+          </div>
         ))}
       </div>
-      <Btn kind="dark" size="lg" className="mt-auto w-full justify-center" onClick={onApply}>
-        Apply to clip
-      </Btn>
     </aside>
   );
 }
 
-function AiBar() {
+function TopBar() {
   return (
-    <div className="mt-3 flex h-12 items-center gap-2 rounded-xl border border-[#E8E8E8] bg-white pr-2 pl-4 shadow-[0_1px_2px_rgb(0_0_0/0.05)]">
-      <Sparkles size={15} className="text-[#6F6C6C]" />
-      <span className="flex-1 text-[14px] text-[#9E9E9E]">Tell AI how the camera should move, e.g. slowly orbit the bottle, end on the label</span>
-      <span className={`flex size-8 items-center justify-center rounded-md ${GRAD} text-white`}>
-        <ArrowUp size={15} />
+    <div className="pointer-events-none absolute top-3 right-4 z-30 flex items-center gap-2.5">
+      <span className="inline-flex h-7 items-center gap-1 rounded-full border border-[#E8E8E8] bg-white px-2.5 text-[12px] font-semibold">
+        <UserPlus size={13} /> Invite
       </span>
+      <span className="inline-flex h-7 items-center gap-1 rounded-full bg-[#FFF1E6] px-2.5 text-[12px] font-semibold text-[#FF5E1A]">
+        <CreditIcon size={13} /> 624,862
+      </span>
+      <CircleHelp size={17} className="text-[#6F6C6C]" />
+      <span className="flex size-7 items-center justify-center rounded-full bg-[#250B03] text-[11px] font-bold text-white">M</span>
     </div>
   );
 }
 
-function Editor({ state, setState }: ScreenProps) {
-  const [preset, setPreset] = useState("orbit");
-  const applied = state === "applied";
-  return (
-    <WsPage
-      active="3d"
-      crumbs={["3D Studio", "Serum hero scene"]}
-      actions={
-        <>
-          <Segmented options={[{ v: "simple", label: "Simple" }, { v: "adv", label: "Advanced" }]} value="simple" size="sm" />
-          <Btn kind="secondary" icon={<Download size={14} />}>
-            Export
-          </Btn>
-        </>
-      }
-    >
-      <div className="flex h-full">
-        <div className="flex min-w-0 flex-1 flex-col bg-[#F7F7F7] p-4">
-          <Viewport preset={preset} />
-          <Timeline applied={applied} />
-          <AiBar />
-        </div>
-        <Panel preset={preset} setPreset={setPreset} onApply={() => setState("applied")} />
-      </div>
-
-      {applied ? (
-        <Toast style={{ top: 16 }} action={<span onClick={() => setState("default")}>Undo</span>}>
-          Camera changed: Orbit applied to 0:00–0:05
-        </Toast>
-      ) : null}
-
-      {state === "onboarding" ? (
-        <>
-          <div className="absolute inset-0 z-30 bg-black/35" />
-          {/* 高亮镜头预设区 */}
-          <div className="absolute top-[44px] right-[8px] z-40 h-[194px] w-[304px] rounded-xl ring-[3px] ring-[#FF5E1A]" />
-          <Card className="absolute top-[70px] right-[332px] z-40 w-[320px] p-4">
-            <div className="text-[12px] font-semibold text-[#FF5E1A]">STEP 2 OF 3</div>
-            <div className="mt-1 text-[16px] font-semibold">Pick a camera move</div>
-            <p className="mt-1 text-[13px] leading-5 text-[#6F6C6C]">Hover a preset to preview it in the scene. Click to use it on the selected clip — no settings needed.</p>
-            <div className="mt-4 flex items-center gap-1.5">
-              {[0, 1, 2].map((i) => (
-                <span key={i} className={`h-1.5 rounded-full ${i === 1 ? "w-5 bg-[#250B03]" : "w-1.5 bg-[#E8E8E8]"}`} />
-              ))}
-              <span className="ml-auto text-[13px] font-medium text-[#6F6C6C]" onClick={() => setState("default")}>
-                Skip
-              </span>
-              <Btn kind="dark" size="sm" onClick={() => setState("default")}>
-                Next
-              </Btn>
-            </div>
-          </Card>
-        </>
-      ) : null}
-    </WsPage>
-  );
-}
-
-function Home({ onOpen }: { onOpen: () => void }) {
-  const projects = [
-    { t: "Serum hero scene", d: "Edited 10 min ago", src: MEDIA.serumSquare },
-    { t: "Gift box unboxing", d: "Edited yesterday", src: MEDIA.serum4 },
-    { t: "Bathroom shelf", d: "Edited Dec 1", src: MEDIA.serum2 },
-    { t: "Window light test", d: "Edited Nov 28", src: MEDIA.serum3 },
-  ];
-  const templates = [
-    { t: "Product turntable", src: MEDIA.serum1 },
-    { t: "Vanity counter", src: MEDIA.serum2 },
-    { t: "Floating hero", src: MEDIA.poster },
-    { t: "Gift box reveal", src: MEDIA.serum4 },
-    { t: "Pink studio", src: MEDIA.serumSquare },
-  ];
-  return (
-    <WsPage active="3d" title="3D Studio" actions={<Btn kind="dark" icon={<Plus size={14} />} onClick={onOpen}>New scene</Btn>}>
-      <div className="h-full overflow-hidden px-6 pt-5">
-        {/* 缩小后的首屏 */}
-        <div className="relative flex h-[150px] items-center overflow-hidden rounded-xl bg-[#1E1A18] px-8">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={MEDIA.serumSquare} alt="" className="absolute top-0 right-0 h-full w-[46%] object-cover" />
-          <div className="relative max-w-[480px]">
-            <div className="text-[22px] leading-7 font-bold text-white">Turn a product photo into a 3D scene</div>
-            <div className="mt-1.5 text-[13px] text-white/70">Upload one image, pick a camera move, export a video.</div>
-            <Btn kind="secondary" className="mt-3" onClick={onOpen}>
-              Upload a product photo
-            </Btn>
-          </div>
-        </div>
-
-        <div className="mt-6 flex items-center">
-          <span className="text-[16px] font-semibold">My Projects</span>
-          <span className="ml-auto text-[13px] font-medium text-[#6F6C6C]">View all</span>
-        </div>
-        <div className="mt-3 grid grid-cols-4 gap-4">
-          {projects.map((p) => (
-            <div key={p.t} className="min-w-0 cursor-pointer" onClick={onOpen}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.src} alt="" className="aspect-video w-full rounded-lg object-cover" />
-              <div className="mt-2 truncate text-[14px] font-semibold">{p.t}</div>
-              <div className="flex items-center gap-1 text-[12px] text-[#6F6C6C]">
-                <Clock3 size={12} /> {p.d}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-6 flex items-center gap-2">
-          <span className="text-[16px] font-semibold">Templates</span>
-          <Tag>Start from a ready scene</Tag>
-          <span className="ml-auto text-[13px] font-medium text-[#6F6C6C]">View all</span>
-        </div>
-        <div className="mt-3 grid grid-cols-5 gap-4">
-          {templates.map((p) => (
-            <div key={p.t} className="min-w-0">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.src} alt="" className="aspect-[4/3] w-full rounded-lg object-cover" />
-              <div className="mt-2 truncate text-[13px] font-medium">{p.t}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </WsPage>
+function Thumb({ src, ratio }: { src: string | null; ratio: string }) {
+  return src ? (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={src} alt="" className="w-full object-cover" style={{ aspectRatio: ratio }} />
+  ) : (
+    <div className="flex w-full flex-col items-center justify-center gap-1.5 bg-[#F1EEEC] text-[11px] text-[#6F6C6C]" style={{ aspectRatio: ratio }}>
+      <Box size={18} />
+      Preview not rendered
+    </div>
   );
 }
 
 export default function Screen({ state, setState }: ScreenProps) {
-  if (state === "home") return <Home onOpen={() => setState("default")} />;
-  return <Editor state={state} setState={setState} />;
+  const ref = useRef<HTMLDivElement>(null);
+  const projectsRef = useRef<HTMLDivElement>(null);
+  const [scrolled, setScrolled] = useState(state === "scrolled");
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.scrollTo({ top: state === "scrolled" ? (projectsRef.current?.offsetTop ?? 0) - 96 : 0 });
+  }, [state]);
+
+  const goProjects = () => {
+    ref.current?.scrollTo({ top: (projectsRef.current?.offsetTop ?? 0) - 96, behavior: "smooth" });
+    setState("scrolled");
+  };
+
+  return (
+    <div className="flex size-full bg-white text-[#250B03]">
+      <style>{`@keyframes s47-nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}`}</style>
+      <Sidebar />
+      <main className="relative my-2 mr-2 min-w-0 flex-1 overflow-hidden rounded-2xl bg-[linear-gradient(180deg,#FEF5F0_0%,#EFE3D8_45%,#F3E4D6_100%)]">
+        <TopBar />
+        <div ref={ref} onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 40)} className="size-full overflow-y-auto">
+          {/* 首屏：标题 + 3D 演示场景（UAT 原样） */}
+          <section className="relative h-[784px] shrink-0">
+            <h1 className="pt-[88px] text-center text-[46px] leading-[54px] font-extrabold tracking-[-0.02em]">
+              <span className="text-[#F3A15F]">3D Studio:</span> Build the scene,
+              <br />
+              generate the exact shot
+            </h1>
+            <p className="mx-auto mt-4 max-w-[440px] text-center text-[14px] leading-5 text-[#6F6C6C]">
+              Place your subject, set the camera angle, lens and move in 3D — AI renders the video exactly as framed.
+            </p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`${A}/scene.jpg`} alt="" className="absolute top-[300px] left-1/2 w-[540px] -translate-x-1/2 [mask-image:radial-gradient(ellipse_closest-side,black_55%,transparent)]" />
+          </section>
+
+          {/* 首屏以下：Projects + Templates */}
+          <section ref={projectsRef} className="px-6 pb-40">
+            <div className="flex items-center gap-2">
+              <span className="text-[16px] font-bold">Projects</span>
+              <span className="text-[12px] text-[#6F6C6C]">4</span>
+              <span className="ml-2 inline-flex rounded-lg bg-[#EFE7E1] p-0.5 text-[12px] font-semibold">
+                <span className="rounded-md bg-white px-2.5 py-1">My Projects</span>
+                <span className="px-2.5 py-1 text-[#9E9E9E]">Team Projects</span>
+              </span>
+              <span className="ml-auto inline-flex h-8 w-[240px] items-center gap-2 rounded-full bg-white px-3 text-[12px] text-[#9E9E9E]">
+                <Search size={13} /> Search my projects
+              </span>
+            </div>
+            <div className="mt-3 grid grid-cols-4 gap-3">
+              {PROJECTS.map((p) => (
+                <div key={p.t} className="overflow-hidden rounded-xl bg-white">
+                  <Thumb src={p.src} ratio="16/10" />
+                  <div className="px-3 py-2.5">
+                    <div className="truncate text-[12px] font-semibold">{p.t}</div>
+                    <div className="mt-0.5 text-[11px] text-[#6F6C6C]">{p.d}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="mt-7 text-[16px] font-bold">Templates</div>
+            <div className="mt-3 grid grid-cols-5 gap-3">
+              {TEMPLATES.map((t, i) => (
+                <div key={t} className="overflow-hidden rounded-xl bg-white">
+                  <Thumb src={`${A}/t${i + 1}.jpg`} ratio="16/10" />
+                  <div className="truncate px-3 py-2.5 text-[12px] font-semibold">{t}</div>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        {/* Live shot preview（UAT 原样） */}
+        <div className="pointer-events-none absolute right-4 bottom-[96px] z-20 w-[170px]">
+          <div className="mb-1 flex items-center gap-1 text-[9px] font-bold tracking-wide text-[#6F6C6C]">
+            <span className="size-1.5 rounded-full bg-[#FF5255]" /> LIVE SHOT PREVIEW
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`${A}/live.jpg`} alt="" className="w-full rounded-lg ring-2 ring-white" />
+        </div>
+
+        {/* 新增：下滑提示 */}
+        <button
+          type="button"
+          onClick={goProjects}
+          className={`absolute bottom-[100px] left-1/2 z-20 inline-flex h-9 -translate-x-1/2 items-center gap-1.5 rounded-full border border-[#E8E8E8] bg-white/90 pr-3 pl-4 text-[13px] font-semibold shadow-[0_4px_16px_rgb(38_11_3/0.08)] backdrop-blur transition-[opacity,transform] duration-300 hover:bg-white ${scrolled ? "pointer-events-none translate-y-2 opacity-0" : "opacity-100"}`}
+        >
+          My projects & templates
+          <ChevronDown size={16} className="text-[#FF5E1A] motion-safe:animate-[s47-nudge_1.6s_ease-in-out_infinite]" />
+        </button>
+
+        {/* 底部输入框（UAT 原样） */}
+        <div className="absolute inset-x-0 bottom-5 z-20 mx-auto w-[660px]">
+          <div className="mb-1 ml-2 text-[11px] text-[#B23A12]">
+            Try: <span className="text-[#250B03]">Bowling strike</span>
+          </div>
+          <div className="flex h-[52px] items-center gap-2 rounded-2xl bg-white pr-2 pl-4 shadow-[0_6px_24px_rgb(38_11_3/0.10)]">
+            <span className="flex-1 truncate text-[13px] text-[#9E9E9E]">Describe the scene, characters, action and camera move. Paste or drop reference images…</span>
+            <span className="inline-flex h-9 items-center gap-1 rounded-xl bg-[#FFB59A] px-4 text-[13px] font-semibold text-white">
+              <Sparkles size={13} /> Create
+            </span>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
 }
