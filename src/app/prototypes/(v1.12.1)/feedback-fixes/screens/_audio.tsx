@@ -270,7 +270,7 @@ export function Seg<T extends string>({ value, options, onChange, size = "sm", c
 
 /* ---------- 画布上的音频节点内容 ---------- */
 
-export function AudioBody({ voice, duration, playing, seed = 3, footer, progress = 0 }: { voice: string; duration: string; playing?: boolean; seed?: number; footer?: ReactNode; progress?: number }) {
+export function AudioBody({ voice, duration, playing, seed = 3, footer, progress = 0, hideMeta }: { voice: string; duration: string; playing?: boolean; seed?: number; footer?: ReactNode; progress?: number; hideMeta?: boolean }) {
   return (
     <div className="p-3">
       <div className="flex items-center gap-2">
@@ -279,10 +279,12 @@ export function AudioBody({ voice, duration, playing, seed = 3, footer, progress
         </span>
         <Wave n={34} h={26} seed={seed} color="#D9D9D9" progress={progress} className="flex-1" />
       </div>
-      <div className="mt-2 flex items-center gap-1.5 text-[11px] text-[#6F6C6C]">
-        <span className="truncate font-medium text-[#250B03]">{voice}</span>
-        <span className="ml-auto tabular-nums">{duration}</span>
-      </div>
+      {hideMeta ? null : (
+        <div className="mt-2 flex items-center gap-1.5 text-[11px] text-[#6F6C6C]">
+          <span className="truncate font-medium text-[#250B03]">{voice}</span>
+          <span className="ml-auto tabular-nums">{duration}</span>
+        </div>
+      )}
       {footer}
     </div>
   );
