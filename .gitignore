@@ -55,3 +55,6 @@ skills-lock.json
 
 # 本地导出的成片 / 图片(1GB+,不进仓库)
 /exports/
+
+# 已搬到 BuzzVideo assets 的大视频,本机备份(见 scripts/media-offload/)
+/.media-offloaded/
