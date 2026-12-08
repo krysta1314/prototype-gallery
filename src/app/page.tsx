@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Blocks, FileText, Film, Monitor, Search, Smartphone } from "lucide-react";
 import { PROTOTYPES, SHIPPED_VERSIONS, type Platform, type Version } from "@/lib/prototypes";
-import { countFor, filterPrototypes, versionChips, type VersionFilter } from "@/lib/gallery";
+import { countFor, filterPrototypes, groupByFeature, modifiedAt, versionChips, type VersionFilter } from "@/lib/gallery";
 
 const isShipped = (v: VersionFilter) => v === "shipped" || SHIPPED_VERSIONS.includes(v as Version);
 
@@ -104,7 +104,10 @@ export default function GalleryPage() {
         {/* 一级:在做的版本 + 专题 + 归档 + 已上线(APP 平台只有自己的版本线);搜索框在上面切换条那一行 */}
         <div>
           <div className="flex min-w-0 flex-wrap items-center gap-2">
-          {versionChips(platform).map((v) => {
+          {versionChips(platform)
+            // 没有原型的版本不显示(如 v1.13 的第一批落地页 2026-12-08 归到 v1.12 后)
+            .filter((v) => v === "all" || v === "shipped" || countFor(PROTOTYPES, platform, v) > 0)
+            .map((v) => {
             // 选中二级里的某个版本时,一级的「已上线」保持高亮,不然会看不出自己在哪一层
             const active = v === "shipped" ? isShipped(version) : version === v;
             return (
@@ -153,8 +156,16 @@ export default function GalleryPage() {
         )}
       </div>
 
+      {/* 按功能分组，组内按最后修改时间从新到旧 */}
+      <div className="space-y-10">
+        {groupByFeature(items).map((g) => (
+          <section key={g.key}>
+            <h3 className="mb-4 flex items-baseline gap-2 text-sm font-bold text-[#1a1a2e]">
+              {g.label}
+              <span className="text-xs font-semibold text-muted-foreground">{g.items.length}</span>
+            </h3>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((p) => (
+        {g.items.map((p) => (
           <Link
             key={p.slug}
             href={p.href}
@@ -210,9 +221,12 @@ export default function GalleryPage() {
               </div>
               {p.inactive && <p className="mb-1.5 text-xs font-medium text-[#d24f14]">{p.inactive}</p>}
               <p className="line-clamp-3 text-sm text-muted-foreground">{p.desc}</p>
-              <time className="mt-4 text-xs text-muted-foreground">{p.date}</time>
+              <time className="mt-4 text-xs text-muted-foreground">最后修改 {modifiedAt(p)}</time>
             </div>
           </Link>
+        ))}
+      </div>
+          </section>
         ))}
       </div>
 

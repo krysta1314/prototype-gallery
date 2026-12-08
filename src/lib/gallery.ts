@@ -7,6 +7,8 @@ import {
   type Prototype,
   type Version,
 } from "./prototypes";
+import MTIMES from "./prototype-mtimes.json";
+import { featureOf } from "./features";
 
 /** "shipped" 是二级分组的「全部」:v1.2–v1.6 一起看 */
 export type VersionFilter = "all" | "shipped" | Version;
@@ -34,8 +36,10 @@ export function filterPrototypes(
   list: Prototype[],
   { platform, version, query }: { platform: Platform; version: VersionFilter; query: string },
 ): Prototype[] {
-  // 按数组里的手动顺序;pinned 在任何筛选下都排最前
-  const ordered = [...list].sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+  // pinned 在任何筛选下都排最前;其余按最后修改时间从新到旧,同一天保持数组里的顺序
+  const ordered = [...list].sort(
+    (a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || modifiedAt(b).localeCompare(modifiedAt(a)),
+  );
   const q = query.trim().toLowerCase();
   return ordered.filter(
     (p) =>
@@ -43,4 +47,24 @@ export function filterPrototypes(
       matchesVersion(p, version) &&
       (!q || [p.title, p.desc, p.slug].some((f) => f.toLowerCase().includes(q))),
   );
+}
+
+/** 最后修改时间:原型文件夹最后一次 git 提交的日期(scripts/gallery/mtimes.mjs 生成);外链等算不出的退回添加日期 */
+export function modifiedAt(p: Prototype): string {
+  return (MTIMES as Record<string, string>)[p.slug] ?? p.date;
+}
+
+/**
+ * 首页按功能分组(分类见 features.ts):置顶的单独一组放最前;
+ * 其余组按组里最近一次修改排先后，组内按最后修改时间从新到旧(items 已排好序)。
+ */
+export function groupByFeature(items: Prototype[]): { key: string; label: string; items: Prototype[] }[] {
+  const map = new Map<string, Prototype[]>();
+  for (const p of items) {
+    const key = p.pinned ? "置顶" : featureOf(p.slug);
+    if (!map.has(key)) map.set(key, []);
+    map.get(key)!.push(p);
+  }
+  // Map 保持首次出现的顺序;items 已按修改时间倒序，所以组的先后就是「最近修改」的先后
+  return [...map.entries()].map(([key, list]) => ({ key, label: key, items: list }));
 }

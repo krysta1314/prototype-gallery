@@ -1,6 +1,6 @@
 "use client";
 
-/* v1.12.1 反馈修复方案 × Ryan 12-02～12-07 新发文档：UI 对照。
+/* v1.12.2 反馈修复方案 × Ryan 12-02～12-07 新发文档：UI 对照。
    左边是我们的方案画面（feedback-fixes 截图），右边是 Ryan 可点原型（BuzzVideo Studio Prototype）的截图。
    纯评审页，不是产品界面，文案用中文。 */
 
@@ -323,7 +323,7 @@ export default function Page() {
     <main className="min-h-screen bg-[#F1F1F5] px-8 py-10 text-[#1a1a2e]">
       <div className="mx-auto max-w-[1440px] space-y-12">
         <header className="space-y-3">
-          <h1 className="text-[30px] font-bold">v1.12.1 方案 × Ryan 新文档：UI 对照</h1>
+          <h1 className="text-[30px] font-bold">v1.12.2 方案 × Ryan 新文档：UI 对照</h1>
           <p className="max-w-[900px] text-[15px] leading-7 text-[#5f6070]">
             左边是我们本期的方案画面，右边是 Ryan 12-02～12-07 发来的可点原型「BuzzVideo Studio Prototype」里的同一处界面。点图片看大图，点编号打开我们的评审页。Ryan 那边只有 PRD 文字、没有界面的，右边写明。
           </p>

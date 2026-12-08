@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02 10:21",
+ "generated": "2026-12-08 14:21",
  "films": [
   {
    "id": "yt-tutorial-01",
@@ -480,6 +480,36 @@
    ],
    "poster": "/video-library/posters/talk-08.jpg",
    "updated": "2026-11-09"
+  },
+  {
+   "id": "model-happywan",
+   "category": "模型宣传片",
+   "title": "HappyWan",
+   "desc": "模型上新宣传片",
+   "order": 0,
+   "versions": [
+    {
+     "label": "最新版",
+     "date": "2026-12-08",
+     "note": "",
+     "files": [
+      {
+       "label": "1080p 分享版",
+       "name": "HappyWan_share.mp4",
+       "size": 35053369,
+       "mtime": "2026-12-08",
+       "w": 1920,
+       "h": 1080,
+       "dur": 20.0,
+       "key": "097eec09fca4/HappyWan_share.mp4",
+       "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-08/388575574752288768.mp4",
+       "local": "~/Desktop/BuzzVideo_Demo工程/模型宣传片/HappyWan/压缩版/HappyWan_share.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/model-happywan.jpg",
+   "updated": "2026-12-08"
   },
   {
    "id": "model-kling4-0",
@@ -2784,6 +2814,786 @@
    ],
    "poster": "/video-library/posters/blog-ugc-video-cost.jpg",
    "updated": "2026-12-01"
+  },
+  {
+   "id": "blog-media",
+   "category": "博客视频",
+   "title": "media",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-02",
+     "date": "2026-12-02",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "app_final.mp4",
+       "size": 1183958,
+       "mtime": "2026-12-02",
+       "w": 1080,
+       "h": 1920,
+       "dur": 7.4,
+       "key": "6bdf914f4e45/app_final.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-02/media/app_final.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "matcha_45.mp4",
+       "size": 2417903,
+       "mtime": "2026-12-02",
+       "w": 1080,
+       "h": 1350,
+       "dur": 8.1,
+       "key": "9ca8a33a9a6f/matcha_45.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-02/media/matcha_45.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-media.jpg",
+   "updated": "2026-12-02"
+  },
+  {
+   "id": "blog-threads-ad-specs",
+   "category": "博客视频",
+   "title": "threads-ad-specs",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-02",
+     "date": "2026-12-02",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "matcha-45.mp4",
+       "size": 2417903,
+       "mtime": "2026-12-02",
+       "w": 1080,
+       "h": 1350,
+       "dur": 8.1,
+       "key": "b682cfb0471b/matcha-45.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-02/threads-ad-specs/matcha-45.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-threads-ad-specs.jpg",
+   "updated": "2026-12-02"
+  },
+  {
+   "id": "blog-ugc-ads-for-apps",
+   "category": "博客视频",
+   "title": "ugc-ads-for-apps",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-02",
+     "date": "2026-12-02",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "app-facecam.mp4",
+       "size": 1183958,
+       "mtime": "2026-12-02",
+       "w": 1080,
+       "h": 1920,
+       "dur": 7.4,
+       "key": "0d0ef8ae28ed/app-facecam.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-02/ugc-ads-for-apps/app-facecam.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-ugc-ads-for-apps.jpg",
+   "updated": "2026-12-02"
+  },
+  {
+   "id": "blog-src",
+   "category": "博客视频",
+   "title": "src",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-03",
+     "date": "2026-12-03",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "0f37397b.mp4",
+       "size": 6638509,
+       "mtime": "2026-12-03",
+       "w": 720,
+       "h": 1280,
+       "dur": 5.0,
+       "key": "119e05b23320/0f37397b.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-03/src/0f37397b.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "5ce6b84e.mp4",
+       "size": 5777053,
+       "mtime": "2026-12-03",
+       "w": 720,
+       "h": 1280,
+       "dur": 5.0,
+       "key": "e0d1c1a888f9/5ce6b84e.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-03/src/5ce6b84e.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "661fcf2f.mp4",
+       "size": 5526766,
+       "mtime": "2026-12-03",
+       "w": 720,
+       "h": 1280,
+       "dur": 5.0,
+       "key": "b07671efa289/661fcf2f.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-03/src/661fcf2f.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "6e0477b2.mp4",
+       "size": 3205009,
+       "mtime": "2026-12-03",
+       "w": 720,
+       "h": 1280,
+       "dur": 5.0,
+       "key": "33fe650705fb/6e0477b2.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-03/src/6e0477b2.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "8f95f711.mp4",
+       "size": 5293843,
+       "mtime": "2026-12-03",
+       "w": 720,
+       "h": 1280,
+       "dur": 5.0,
+       "key": "25ce607d2345/8f95f711.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-03/src/8f95f711.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "9e4a76fe.mp4",
+       "size": 5149186,
+       "mtime": "2026-12-03",
+       "w": 720,
+       "h": 1280,
+       "dur": 5.0,
+       "key": "0dd72e95ad46/9e4a76fe.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-03/src/9e4a76fe.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "b0e4fb3f.mp4",
+       "size": 5476132,
+       "mtime": "2026-12-03",
+       "w": 720,
+       "h": 1280,
+       "dur": 5.0,
+       "key": "e3ce45bad2e6/b0e4fb3f.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-03/src/b0e4fb3f.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "d89b301d.mp4",
+       "size": 6500757,
+       "mtime": "2026-12-03",
+       "w": 720,
+       "h": 1280,
+       "dur": 5.0,
+       "key": "810173c5b3ec/d89b301d.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-03/src/d89b301d.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "da0a520a.mp4",
+       "size": 5408070,
+       "mtime": "2026-12-03",
+       "w": 720,
+       "h": 1280,
+       "dur": 5.0,
+       "key": "d2ae19da431c/da0a520a.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-03/src/da0a520a.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "da6d63cc.mp4",
+       "size": 5287841,
+       "mtime": "2026-12-03",
+       "w": 720,
+       "h": 1280,
+       "dur": 5.0,
+       "key": "24a8d8c49dc5/da6d63cc.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-03/src/da6d63cc.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "e194a2de.mp4",
+       "size": 3946401,
+       "mtime": "2026-12-03",
+       "w": 720,
+       "h": 1280,
+       "dur": 5.0,
+       "key": "77f0171b9e96/e194a2de.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-03/src/e194a2de.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "e1a0acdf.mp4",
+       "size": 5566571,
+       "mtime": "2026-12-03",
+       "w": 720,
+       "h": 1280,
+       "dur": 5.0,
+       "key": "44605f1ae732/e1a0acdf.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-03/src/e1a0acdf.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "e3d1c328.mp4",
+       "size": 7306248,
+       "mtime": "2026-12-03",
+       "w": 720,
+       "h": 1280,
+       "dur": 5.0,
+       "key": "8b36894c06fe/e3d1c328.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-03/src/e3d1c328.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "f6adbd14.mp4",
+       "size": 6570781,
+       "mtime": "2026-12-03",
+       "w": 720,
+       "h": 1280,
+       "dur": 5.0,
+       "key": "720994d29cb4/f6adbd14.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-03/src/f6adbd14.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-src.jpg",
+   "updated": "2026-12-03"
+  },
+  {
+   "id": "blog-tiktok-spark-ads",
+   "category": "博客视频",
+   "title": "tiktok-spark-ads",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-03",
+     "date": "2026-12-03",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "spark_example.mp4",
+       "size": 1124622,
+       "mtime": "2026-12-03",
+       "w": 720,
+       "h": 1280,
+       "dur": 5.0,
+       "key": "c2d34e8247af/spark_example.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-03/tiktok-spark-ads/spark_example.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-tiktok-spark-ads.jpg",
+   "updated": "2026-12-03"
+  },
+  {
+   "id": "blog-year-in-review-video",
+   "category": "博客视频",
+   "title": "year-in-review-video",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-03",
+     "date": "2026-12-03",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "yir_example.mp4",
+       "size": 2851102,
+       "mtime": "2026-12-03",
+       "w": 720,
+       "h": 1280,
+       "dur": 14.8,
+       "key": "70bd2fab6111/yir_example.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-03/year-in-review-video/yir_example.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-year-in-review-video.jpg",
+   "updated": "2026-12-03"
+  },
+  {
+   "id": "blog-ai-jewelry-video",
+   "category": "博客视频",
+   "title": "ai-jewelry-video",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-04",
+     "date": "2026-12-04",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "jw_video.mp4",
+       "size": 915734,
+       "mtime": "2026-12-04",
+       "w": 720,
+       "h": 1280,
+       "dur": 8.0,
+       "key": "336d8487815a/jw_video.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-04/ai-jewelry-video/jw_video.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-ai-jewelry-video.jpg",
+   "updated": "2026-12-04"
+  },
+  {
+   "id": "blog-meta-partnership-ads",
+   "category": "博客视频",
+   "title": "meta-partnership-ads",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-04",
+     "date": "2026-12-04",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "pa_video.mp4",
+       "size": 1564759,
+       "mtime": "2026-12-04",
+       "w": 720,
+       "h": 1280,
+       "dur": 8.0,
+       "key": "84eb96633a8e/pa_video.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-04/meta-partnership-ads/pa_video.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-meta-partnership-ads.jpg",
+   "updated": "2026-12-04"
+  },
+  {
+   "id": "blog-refs",
+   "category": "博客视频",
+   "title": "refs",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-04",
+     "date": "2026-12-04",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "etsy.mp4",
+       "size": 1927573,
+       "mtime": "2026-12-04",
+       "w": 360,
+       "h": 640,
+       "dur": 47.6,
+       "key": "2264db69ef39/etsy.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-04/refs/etsy.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "linjer.mp4",
+       "size": 1982737,
+       "mtime": "2026-12-04",
+       "w": 360,
+       "h": 640,
+       "dur": 39.6,
+       "key": "d9c523bb14ac/linjer.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-04/refs/linjer.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "olivia.mp4",
+       "size": 1111736,
+       "mtime": "2026-12-04",
+       "w": 360,
+       "h": 640,
+       "dur": 24.2,
+       "key": "0c235587431a/olivia.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-04/refs/olivia.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "tulas.mp4",
+       "size": 1062862,
+       "mtime": "2026-12-04",
+       "w": 360,
+       "h": 640,
+       "dur": 18.3,
+       "key": "8ffaff0cd880/tulas.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-04/refs/tulas.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-refs.jpg",
+   "updated": "2026-12-04"
+  },
+  {
+   "id": "blog-src",
+   "category": "博客视频",
+   "title": "src",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-04",
+     "date": "2026-12-04",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "jw_final.mp4",
+       "size": 915734,
+       "mtime": "2026-12-04",
+       "w": 720,
+       "h": 1280,
+       "dur": 8.0,
+       "key": "8aead0dda9ee/jw_final.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-04/src/jw_final.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "jw_v1.mp4",
+       "size": 7914775,
+       "mtime": "2026-12-04",
+       "w": 720,
+       "h": 1280,
+       "dur": 8.0,
+       "key": "41100090bf22/jw_v1.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-04/src/jw_v1.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "pa_final.mp4",
+       "size": 1564759,
+       "mtime": "2026-12-04",
+       "w": 720,
+       "h": 1280,
+       "dur": 8.0,
+       "key": "fd1877e07edb/pa_final.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-04/src/pa_final.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "pa_v1.mp4",
+       "size": 10453409,
+       "mtime": "2026-12-04",
+       "w": 720,
+       "h": 1280,
+       "dur": 8.0,
+       "key": "baa2faf9b1b5/pa_v1.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-04/src/pa_v1.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "ring360.mp4",
+       "size": 5873512,
+       "mtime": "2026-12-04",
+       "w": 1280,
+       "h": 720,
+       "dur": 6.1,
+       "key": "39303b6460ed/ring360.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-04/src/ring360.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-src.jpg",
+   "updated": "2026-12-04"
+  },
+  {
+   "id": "blog-ai-perfume-ad",
+   "category": "博客视频",
+   "title": "ai-perfume-ad",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-07",
+     "date": "2026-12-07",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "pf_video.mp4",
+       "size": 1143471,
+       "mtime": "2026-12-07",
+       "w": 720,
+       "h": 1280,
+       "dur": 8.1,
+       "key": "3d13b2c63c3f/pf_video.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-07/ai-perfume-ad/pf_video.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-ai-perfume-ad.jpg",
+   "updated": "2026-12-07"
+  },
+  {
+   "id": "blog-skincare-video-ads",
+   "category": "博客视频",
+   "title": "skincare-video-ads",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-07",
+     "date": "2026-12-07",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "sk_video.mp4",
+       "size": 1094074,
+       "mtime": "2026-12-07",
+       "w": 720,
+       "h": 1280,
+       "dur": 8.1,
+       "key": "f1c20e5ff35c/sk_video.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-07/skincare-video-ads/sk_video.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-skincare-video-ads.jpg",
+   "updated": "2026-12-07"
+  },
+  {
+   "id": "blog-src",
+   "category": "博客视频",
+   "title": "src",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-07",
+     "date": "2026-12-07",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "pf_final.mp4",
+       "size": 1143471,
+       "mtime": "2026-12-07",
+       "w": 720,
+       "h": 1280,
+       "dur": 8.1,
+       "key": "80fb9a25e9d6/pf_final.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-07/src/pf_final.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "pf_v1.mp4",
+       "size": 9018741,
+       "mtime": "2026-12-07",
+       "w": 716,
+       "h": 1284,
+       "dur": 8.1,
+       "key": "d2dccd17bd8e/pf_v1.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-07/src/pf_v1.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "sk_final.mp4",
+       "size": 1094074,
+       "mtime": "2026-12-07",
+       "w": 720,
+       "h": 1280,
+       "dur": 8.1,
+       "key": "feee73888945/sk_final.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-07/src/sk_final.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "sk_v1.mp4",
+       "size": 8159461,
+       "mtime": "2026-12-07",
+       "w": 716,
+       "h": 1284,
+       "dur": 8.1,
+       "key": "4cc411709ff5/sk_v1.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-07/src/sk_v1.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-src.jpg",
+   "updated": "2026-12-07"
+  },
+  {
+   "id": "blog-gen",
+   "category": "博客视频",
+   "title": "gen",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-08",
+     "date": "2026-12-08",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "supp_final.mp4",
+       "size": 887209,
+       "mtime": "2026-12-08",
+       "w": 716,
+       "h": 1284,
+       "dur": 8.0,
+       "key": "1cbdfa1ef586/supp_final.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-08/gen/supp_final.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "vday_final.mp4",
+       "size": 1203323,
+       "mtime": "2026-12-08",
+       "w": 716,
+       "h": 1284,
+       "dur": 5.9,
+       "key": "f54d96abc508/vday_final.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-08/gen/vday_final.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-gen.jpg",
+   "updated": "2026-12-08"
+  },
+  {
+   "id": "blog-supplement-video-ads",
+   "category": "博客视频",
+   "title": "supplement-video-ads",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-08",
+     "date": "2026-12-08",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "sp_video.mp4",
+       "size": 887209,
+       "mtime": "2026-12-08",
+       "w": 716,
+       "h": 1284,
+       "dur": 8.0,
+       "key": "7bdfef9df899/sp_video.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-08/supplement-video-ads/sp_video.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-supplement-video-ads.jpg",
+   "updated": "2026-12-08"
+  },
+  {
+   "id": "blog-valentines-day-ads",
+   "category": "博客视频",
+   "title": "valentines-day-ads",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-08",
+     "date": "2026-12-08",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "vd_video.mp4",
+       "size": 1203323,
+       "mtime": "2026-12-08",
+       "w": 716,
+       "h": 1284,
+       "dur": 5.9,
+       "key": "6925b83bc97e/vd_video.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-08/valentines-day-ads/vd_video.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-valentines-day-ads.jpg",
+   "updated": "2026-12-08"
   }
  ]
 }

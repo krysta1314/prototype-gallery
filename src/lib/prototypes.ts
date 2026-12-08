@@ -11,7 +11,7 @@ export type Version =
   | "v1.10"
   | "v1.11"
   | "v1.12"
-  | "v1.12.1"
+  | "v1.12.2"
   | "v1.13"
   | "v1.14"
   | "v1.15"
@@ -34,7 +34,7 @@ export const VERSIONS: Version[] = [
   "v1.10",
   "v1.11",
   "v1.12",
-  "v1.12.1",
+  "v1.12.2",
   "v1.13",
   "v1.14",
   "v1.15",
@@ -101,11 +101,11 @@ export type Prototype = {
 export const PROTOTYPES: Prototype[] = [
   {
     slug: "feedback-fixes",
-    title: "v1.12.1 反馈修复 · 52 条需求的改后方案",
-    desc: "Notion「Web端需求列表」v1.12.1 的 52 条反馈(Ryan、销售、Academy 培训、设计评审)逐条做成改后的产品界面，按模块分组:Marketing Agent、Canvas 基础操作、Canvas 节点与模板、生成质量与模型、声音与配音、工作区 · MCP · 其他。每条有演示状态和 PM 式功能说明 / 异常情况，网址 ?j=编号 直接打开某一条，&bare=1 只看界面。",
+    title: "v1.12.2 反馈修复 · 52 条需求的改后方案",
+    desc: "Notion「Web端需求列表」v1.12.2 的 52 条反馈(Ryan、销售、Academy 培训、设计评审)逐条做成改后的产品界面，按模块分组:Marketing Agent、Canvas 基础操作、Canvas 节点与模板、生成质量与模型、声音与配音、工作区 · MCP · 其他。每条有演示状态和 PM 式功能说明 / 异常情况，网址 ?j=编号 直接打开某一条，&bare=1 只看界面。",
     date: "2026-12-03",
     href: "/prototypes/feedback-fixes",
-    version: "v1.12.1",
+    version: "v1.12.2",
     review: true,
     accent: "violet",
   },
@@ -118,12 +118,20 @@ export const PROTOTYPES: Prototype[] = [
     version: "素材库",
   },
   {
+    slug: "homepage-happywan",
+    title: "首页 · HappyWan 大屏区 + 作品集页",
+    desc: "HappyWan / HappyWan Prime 上线:在产品首页入口卡片区和 MCP 区块之间新增一块 **HappyWan 大屏区**(参考 higgsfield.ai 首页 Happy Wan 区)——上面是可切换的横屏主片大屏(4 条轮播，播完自动下一条，可开声音，Try HappyWan 进生成页),下面是一面视频墙(点横屏片在大屏播，点竖屏片进作品集),墙底按钮进 **HappyWan 作品集页** `/prototypes/homepage-happywan/gallery`(对应线上 /gallery/seedance-2-5 的 HappyWan 版，点卡片弹出带声音的播放器，`?v=` 直接打开某一条)。素材先用 12-07 落地页那 18 条 HappyWan 成片，新的首页主片生成后替换。字标艺术字后期再做，目前是文字占位。",
+    date: "2026-12-08",
+    href: "/prototypes/homepage-happywan",
+    version: "v1.12",
+  },
+  {
     slug: "site-landing",
     title: "官网落地页 · 模型 / 工具 / Enterprise 等约 180 页",
     desc: "官网所有落地页(/prototypes/site/<网址>,和 buzzvideo.ai 一一对应),从页面顶部导航和页脚都点得到：57 个 AI 模型页 + 视频 / 图片 / 音频分类页(模型清单和参数以 dev 后台为准)、AI 工具页 + 工具总页、Enterprise 页，以及指南、对比、模板、方案、教程、免费工具、公司页。每页都按 SEO / GEO 做：H2 和 FAQ 用真实搜索说法，答案只用核实过的数据;服务端输出 title / description / canonical / 分享图和 JSON-LD。成片都是 BuzzVideo 真实产出，没有成片的放真实参数卡，不放假图。(原来分三张卡片登记：模型页、工具页、最早的模型页模板 /prototypes/model-page,2026-11-24 合并成这一张，页面都还在。)",
     date: "2026-11-23",
     href: "/prototypes/site/models",
-    version: "v1.13",
+    version: "v1.12",
   },
   {
     slug: "tutorials",
@@ -139,7 +147,7 @@ export const PROTOTYPES: Prototype[] = [
     desc: "v1.13 上线的第一批落地页:模型落地页和工具落地页(2026-11-26 Monica:一次上新太多，分两个版本)。每页列出主关键词、美国月搜索量(估算)、竞品覆盖、对应的 AI 搜索问题、状态和链接。第二批见 v1.14 的清单。纯静态页面，源文件在 `public/landing-pages.html`。",
     date: "2026-11-25",
     href: "/landing-pages.html",
-    version: "v1.13",
+    version: "v1.12",
     external: true,
   },  {
     slug: "landing-pages-list-v114",
@@ -165,7 +173,7 @@ export const PROTOTYPES: Prototype[] = [
     desc: "按 13 个竞品(Jupitrr、VEED、invideo、CapCut、Canva、Opus、Higgsfield、Pippit、Creatify、HeyGen、Krea、fal、Hailuo)的导航做法，把官网顶栏和页脚从 SEO / GEO 角度重做，并补上竞品有、我们缺的页面类型。现状问题:Footer 的 12 个工具链接全部指回首页、模型链接是 /?mode= 查询串，搜不到也收录不了。**Header** 8 个顶级(Marketing Agent / AI Tools / AI Models / Templates / Solutions / MCP / Resources / Pricing),锚文本即搜索词、大菜单内容始终在 HTML 里;AI Tools 按产品侧边栏分 Video / Image / Audio & Avatar / Design & Studios,外加免费小工具(/free-tools/,不登录可用);AI Models 含模型对比;Solutions 按团队 / 广告类型 / 平台 / 行业;Resources 含 Academy、FAQ、术语表、Research 原创数据、竞品替代页、客户案例、集成。登录后 app 顶栏用同一套菜单。**Footer** 23 列约 150 个链接，顶部「BuzzVideo is …」实体定义 + Ask ChatGPT / Claude / Perplexity / Gemini / Grok。竞品页沿用 UAT 已上线的 /compare/topview 格式。演示条有 Header / Footer tab、访客 / 登录后切换，「标出页面状态」给每个链接标线上已有 / UAT 已有 / 待建;下方附设计依据、llms.txt / robots / JSON-LD 上线清单和按网址分组的待建页面清单。",
     date: "2026-11-18",
     href: "/prototypes/site-nav",
-    version: "v1.13",
+    version: "v1.12",
   },
   {
     slug: "design-studio",
@@ -586,11 +594,11 @@ export const PROTOTYPES: Prototype[] = [
   },
   {
     slug: "mcp",
-    title: "BuzzVideo MCP · 落地页(对标 Magnific)",
-    desc: "按 magnific.com/mcp 的信息架构 1:1 复刻的 BuzzVideo MCP 落地页:深色 hero + 客户端 tabs 连接面板(mcp.buzzvideo.ai)→ 浅暖白 body(All inside the chat 能力行、大 demo、feature 分段、MCP vs Agents 对比、Prompts 示例、FAQ)→ 深色多栏 footer。文案 BuzzVideo 原创,素材用真实 BuzzVideo 视频 + 真渲染 in-client 聊天。",
+    title: "BuzzVideo MCP · 落地页(对标 ImagineArt)",
+    desc: "2026-12-08 整页照 imagine.art/mcp 重做，全深色：首屏是客户端切换(Claude / ChatGPT / Grok Bot)+ 标题 + Connect / How to connect 按钮 + 连接地址，背景是代码画的星球地平线光晕，颜色跟着选中的客户端变(暖橙 / 冷青 / 银白);原来的三栏接入步骤收进「How to connect?」弹窗。往下是功能轮播(中间大卡播成片、左右露半张，带 Try in Claude 和 Copy prompt)、Use Cases(读 MCP Skills 的 26 条，分类 + 搜索，点进 Skill 详情页)、模型拼图、深色 FAQ 和页脚。Grok Bot 的插件 ID 待开发提供。",
     date: "2026-07-08",
     href: "/prototypes/mcp",
-    version: "v1.9",
+    version: "v1.12",
   },
   {
     slug: "admin-cost-console",

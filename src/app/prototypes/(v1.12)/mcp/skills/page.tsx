@@ -42,8 +42,8 @@ import {
   X,
 } from "lucide-react";
 import { useToast } from "@/app/prototypes/(v1.7)/blog/toast";
-import { CATEGORIES, CATEGORY_NOTE, CHATGPT_PLUGIN_URL, CLAUDE_CONNECT_URL, MCP_URL, SKILLS, chatgptUrl, claudeUrl, mediaSrc, type Category, type Skill } from "./data";
-import { BuzzLogo, ClaudeGlyph, Footer, grotesk, Nav, OpenAiGlyph, SetupSteps, SkillMedia, openNew, useReducedMotion } from "./ui";
+import { CATEGORIES, CATEGORY_NOTE, CHATGPT_PLUGIN_URL, CLAUDE_CONNECT_URL, GROK_INSTALL_URL, MCP_URL, SKILLS, chatgptUrl, claudeUrl, mediaSrc, type Category, type Skill } from "./data";
+import { BuzzLogo, ClaudeGlyph, Footer, GrokGlyph, grotesk, Nav, OpenAiGlyph, SetupSteps, SkillMedia, openNew, useReducedMotion } from "./ui";
 
 /* 原页 token(--color-*),品牌色换成 Buzz 橙 */
 const C = {
@@ -227,7 +227,7 @@ const FAQ: { q: string; a: React.ReactNode }[] = [
     a: (
       <>
         Claude (web and desktop) as a <FaqLink href={CLAUDE_CONNECT_URL}>custom connector</FaqLink>, and ChatGPT as a{" "}
-        <FaqLink href={CHATGPT_PLUGIN_URL}>plugin</FaqLink>. Any other assistant or client that supports MCP can connect with the{" "}
+        <FaqLink href={CHATGPT_PLUGIN_URL}>plugin</FaqLink>, and <FaqLink href={GROK_INSTALL_URL}>Grok Bot</FaqLink> as a plugin too. Any other assistant or client that supports MCP can connect with the{" "}
         <FaqLink href="#setup">same URL</FaqLink>.
       </>
     ),
@@ -328,7 +328,7 @@ function Hero({ onCopy }: { onCopy: (t: string) => void }) {
             BuzzVideo skills for any AI
           </h1>
           <p className="mt-3 max-w-[40rem] text-[16px] leading-6 text-white/60 [text-wrap:balance]">
-            Connect BuzzVideo once. Then ask Claude or ChatGPT for ads, UGC and product videos, and get the finished file back in the chat.
+            Connect BuzzVideo once. Then ask Claude, ChatGPT or Grok Bot for ads, UGC and product videos, and get the finished file back in the chat.
           </p>
         </header>
 
@@ -789,16 +789,20 @@ function SkillLibrary() {
           <span>Made with BuzzVideo skills in</span>
           <span className="inline-flex items-center gap-2.5" style={{ color: C.claude }}>
             <ClaudeGlyph className="size-8" />
-            Claude
+            Claude<span className="-ml-2.5 text-white">,</span>
           </span>
-          <span>and</span>
           <span className="inline-flex items-center gap-2.5">
             <OpenAiGlyph className="size-7" />
             ChatGPT
           </span>
+          <span>and</span>
+          <span className="inline-flex items-center gap-2.5">
+            <GrokGlyph className="size-7" />
+            Grok Bot
+          </span>
         </h2>
         <p className="hidden text-[14px] font-medium leading-5 md:block" style={{ color: C.secondary }}>
-          Give Claude and ChatGPT a full ad and video studio
+          Give Claude, ChatGPT and Grok Bot a full ad and video studio
         </p>
       </div>
 
@@ -1003,16 +1007,20 @@ function ModelWall() {
           <span>Every creative model, inside</span>
           <span className="inline-flex items-center gap-2.5">
             <ClaudeGlyph className="size-10" />
-            Claude
+            Claude<span className="-ml-2.5 text-white">,</span>
           </span>
-          <span>and</span>
           <span className="inline-flex items-center gap-2.5">
             <OpenAiGlyph className="size-8" />
             ChatGPT
           </span>
+          <span>and</span>
+          <span className="inline-flex items-center gap-2.5">
+            <GrokGlyph className="size-8" />
+            Grok Bot
+          </span>
         </h2>
         <p className="text-[14px] font-medium leading-5" style={{ color: C.secondary }}>
-          Let Claude and ChatGPT use powerful image and video models.
+          Let Claude, ChatGPT and Grok Bot use powerful image and video models.
         </p>
       </div>
       <div className="mx-auto mt-10 flex max-w-[1240px] flex-col gap-12">

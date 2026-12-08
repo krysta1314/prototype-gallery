@@ -6,6 +6,7 @@ import Link from "next/link";
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/site-header/site-header";
 import { MarketingAgentPromptComposer } from "../marketing-agent-v14/page";
+import { HappyWanShowcase } from "../../(v1.12)/homepage-happywan/HappyWanShowcase";
 
 const ASSET_ROOT = "/prototypes/asset-library";
 const ASSETS = {
@@ -168,6 +169,25 @@ const heroSlides = [
 const LIVE_CDN = "https://assets.presslogic.com/buzzvideo/public";
 const LIVE_THUMB = "https://assets.presslogic.com/cdn-cgi/image/width=640,quality=30,format=auto,fit=scale-down/buzzvideo/public";
 type HeroSlide = { title: string; image: string; kind: "video" | "image"; poster?: string };
+/* v1.12:HappyWan 上新宣传片(2026-12-08 成片),happyWan 开关打开时排在模型卡片第一张 */
+const happyWanHeroSlide: HeroSlide = {
+  title: "HappyWan is available now",
+  image: "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-08/388575574752288768.mp4",
+  poster: "/video-library/posters/model-happywan.jpg",
+  kind: "video",
+};
+/* v1.12:入口卡片第一格放 HappyWan,原来的卡片依次后移一格,最后一张(Gemini Omni Flash)让出位置 */
+const happyWanQuickLink: QuickLink = { name: "HappyWan", description: "45s videos with up to 70 references", type: "Video", icon: "/prototypes/site/logos/alibaba-color.svg", badge: "new" };
+/* HappyWan 上线版首页的 6 张卡(2026-12-08 Monica):HappyWan、HappyWan Prime 都是 NEW;Seedance 2.5 已上线,标签换成 HOT,排在两个 HappyWan 后面;Seedance 2.0 这版不放 */
+const pickQuickLink = (name: string) => quickLinks.find((q) => q.name === name)!;
+const happyWanQuickLinks: readonly QuickLink[] = [
+  happyWanQuickLink,
+  { name: "HappyWan Prime", description: "Faster HappyWan for high-volume ads", type: "Video", icon: "/prototypes/site/logos/alibaba-color.svg", badge: "new" },
+  { ...pickQuickLink("Seedance 2.5"), badge: "hot" },
+  { ...pickQuickLink("Marketing Agent"), badge: undefined },
+  pickQuickLink("Canvas"),
+  pickQuickLink("Nano Banana Pro"),
+];
 const liveHeroSlides: readonly HeroSlide[] = [
   { title: "Kling 4.0", image: `${LIVE_CDN}/2026-10-29/374068923609440256.mp4`, poster: `${LIVE_THUMB}/2026-10-29/374069046821314560.jpg`, kind: "video" },
   { title: "Nano Banana 2.1", image: `${LIVE_CDN}/2026-10-10/367215782653911040.mp4`, poster: `${LIVE_THUMB}/2026-10-10/367215818720731136.jpg`, kind: "video" },
@@ -825,12 +845,15 @@ function MasonryGallery({
 export function HomepageContent({
   embedded = false,
   live = false,
+  happyWan = false,
   promoUserState = "logged-out",
   promoOfferPreviewState = "countdown",
 }: {
   embedded?: boolean;
   /** 用线上首页现在的内容(顶部轮播、入口卡片、Models 列表、作品分类),并去掉旧 Footer */
   live?: boolean;
+  /** v1.12:在入口卡片区和 MCP 区块之间加 HappyWan 大屏区 */
+  happyWan?: boolean;
   promoUserState?: PromoUserState;
   promoOfferPreviewState?: PromoOfferPreviewState;
 }) {
@@ -909,7 +932,7 @@ export function HomepageContent({
             onScroll={updateHeroEdges}
             className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-1 scroll-px-[14vw] sm:snap-none sm:scroll-px-0 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {(live ? liveHeroSlides : (heroSlides as readonly HeroSlide[])).map((slide, index) => (
+            {[...(happyWan ? [happyWanHeroSlide] : []), ...(live ? liveHeroSlides : (heroSlides as readonly HeroSlide[]))].map((slide, index) => (
               <div key={slide.title} data-hero-card className="group w-[72vw] shrink-0 snap-center sm:w-[46%] sm:snap-none lg:w-[calc((100%_-_3rem)/3.5)]">
                 <div className="relative aspect-video overflow-hidden rounded-[20px] border border-[#ececf1] bg-[#fff3ec] shadow-[0_10px_26px_rgba(26,26,46,0.1)]">
                   {slide.kind === "video" ? (
@@ -966,8 +989,8 @@ export function HomepageContent({
             </article>
 
             <div className="grid min-h-[280px] self-stretch grid-cols-2 gap-3 sm:min-h-[320px] min-[900px]:h-full min-[900px]:!min-h-0 min-[900px]:grid-cols-3 min-[900px]:grid-rows-2">
-              {(live ? liveQuickLinks : quickLinks).map(({ name, description, type, icon, badge }, linkIndex) => {
-                const featured = live ? linkIndex === 0 : name === "Seedance 2.5";
+              {(happyWan ? happyWanQuickLinks : live ? liveQuickLinks : quickLinks).map(({ name, description, type, icon, badge }, linkIndex) => {
+                const featured = live || happyWan ? linkIndex === 0 : name === "Seedance 2.5";
                 return (
                 <button key={name} onClick={() => runQuickLinkAction(name)} className={`group relative flex min-h-[136px] min-w-0 flex-col overflow-hidden rounded-2xl p-4 text-left transition hover:-translate-y-0.5 sm:min-h-[154px] sm:p-5 min-[900px]:!min-h-0 min-[900px]:!p-4 ${
                   featured
@@ -1004,6 +1027,8 @@ export function HomepageContent({
           </div>
         </div>
       </section>
+
+      {happyWan && <HappyWanShowcase />}
 
       <section className="px-3 py-4 sm:px-5 sm:py-6 lg:px-6">
         <div className="relative mx-auto flex max-w-[1600px] flex-col overflow-hidden rounded-[24px] border border-[#ececf1] bg-white sm:block sm:min-h-[390px]">
@@ -1207,6 +1232,7 @@ const QUICK_LINK_ACTIONS: Record<string, { agent?: "marketing" | "image" | "vide
   "Gemini Omni Flash": { agent: "video", prompt: "Turn my product photo into a short, dynamic video — smooth motion with the product in focus." },
   "Nano Banana Pro": { agent: "image", prompt: "Generate 4 clean studio product shots with soft lighting and on-brand color." },
   "Canvas": { href: "/prototypes/workflow-canvas" },
+  "HappyWan Prime": { href: "/prototypes/video-gen-modes" },
 };
 
 function runQuickLinkAction(name: string) {
@@ -1615,6 +1641,10 @@ function ModelBoardSection() {
 }
 
 export default function HomepagePrototype() {
+  return <HomepagePrototypeView />;
+}
+
+export function HomepagePrototypeView({ happyWan = false }: { happyWan?: boolean }) {
   const [promoUserState, setPromoUserState] = useState<PromoUserState>("logged-out");
   const [promoOfferPreviewState, setPromoOfferPreviewState] = useState<PromoOfferPreviewState>("countdown");
   // 开屏两个弹窗(新模型节 → Seedance 2.5 优惠)先关掉,评审时不打断浏览;
@@ -1766,7 +1796,7 @@ export default function HomepagePrototype() {
           />
 
           <div className="h-full min-h-0 overflow-y-auto overflow-x-hidden pt-14 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <HomepageContent embedded promoUserState={promoUserState} promoOfferPreviewState={promoOfferPreviewState} />
+            <HomepageContent embedded happyWan={happyWan} promoUserState={promoUserState} promoOfferPreviewState={promoOfferPreviewState} />
           </div>
           <MarketingAgentPromptComposer scrollReactive className="absolute bottom-5 left-1/2 z-50 w-[min(860px,calc(100%_-_32px))] -translate-x-1/2" />
         </main>

@@ -3,7 +3,7 @@ import { Space_Grotesk } from "@/app/fonts/google/space-grotesk";
 
 /* 只为给 Skills 页面一个像样的标签页标题(根布局默认是 Buzz Prototypes);页面本身是 client 组件，没法导出 metadata */
 export const metadata: Metadata = {
-  title: { default: "BuzzVideo Skills for Claude and ChatGPT", template: "%s | BuzzVideo" },
+  title: { default: "BuzzVideo Skills for Claude, ChatGPT and Grok Bot", template: "%s | BuzzVideo" },
 };
 
 /* 本页(含整页和对话框)的滚动条统一做细：6px、半透明滑块、无轨道底色。

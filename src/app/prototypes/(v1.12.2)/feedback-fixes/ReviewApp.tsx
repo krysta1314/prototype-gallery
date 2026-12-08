@@ -1,6 +1,6 @@
 "use client";
 
-/* v1.12.1 反馈修复 · 评审原型外壳(结构照评审原型规范):
+/* v1.12.2 反馈修复 · 评审原型外壳(结构照评审原型规范):
    左栏按模块分组的需求菜单(模块色浅底 + 分割线,可收起成窄栏);
    中间是这条需求改后的产品画面(1280×800,按列宽缩放，可直接点);
    下方像 Figma 一样把每个演示状态平铺成画面(有专门 Board 的用 Board),不放文字说明。
@@ -173,7 +173,7 @@ function Nav({ current, go, onCollapse }: { current: string; go: (id: string) =>
     <nav className="flex w-[280px] shrink-0 flex-col border-r border-black/[0.06] bg-[#f4f4f6]">
       <header className="px-5 pt-5 pb-3">
         <div className="flex items-center justify-between gap-2">
-          <h1 className="text-[15px] font-semibold">v1.12.1 反馈修复 · 评审</h1>
+          <h1 className="text-[15px] font-semibold">v1.12.2 反馈修复 · 评审</h1>
           <button type="button" onClick={onCollapse} title="收起菜单" className="-mr-1.5 rounded-md p-1 text-[#5f6070] hover:bg-white hover:text-[#1a1a2e]">
             <PanelLeftClose size={16} />
           </button>

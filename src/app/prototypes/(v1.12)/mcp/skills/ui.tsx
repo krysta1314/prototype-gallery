@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check, ChevronDown, CircleArrowUp, Copy, Loader2, Menu, X } from "lucide-react";
 import { siInstagram, siTiktok, siYoutube } from "simple-icons";
-import { CHATGPT_PLUGIN_URL, CLAUDE_CONNECT_URL, MCP_URL, mediaSrc, type Skill } from "./data";
+import { CHATGPT_PLUGIN_URL, CLAUDE_CONNECT_URL, GROK_INSTALL_URL, GROK_PLUGIN_URL, MCP_URL, mediaSrc, type Skill } from "./data";
 
 export const APPLE_FONT =
   '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif';
@@ -384,7 +384,7 @@ function Reveal({ show, children }: { show: boolean; children: React.ReactNode }
 
 /** 接入卡：照 Higgsfield /skills 原样——白 5% 外壳 + 右上角客户端切换、内层黑 30% 卡片三栏(竖向渐变分隔线),每步底下一条可复制 / 可打开的字段 */
 export function SetupSteps({ onCopy }: { onCopy: (text: string) => void }) {
-  const [client, setClient] = useState<"claude" | "chatgpt">("claude");
+  const [client, setClient] = useState<"claude" | "chatgpt" | "grok">("claude");
   type Step = { t: string; d: React.ReactNode; field: string; copy?: string; go?: string };
   const steps: Step[] =
     client === "claude"
@@ -393,10 +393,17 @@ export function SetupSteps({ onCopy }: { onCopy: (text: string) => void }) {
           { t: "Add it in Claude", d: <>Open <strong>Customize → Connectors</strong>, add a custom connector named BuzzVideo and paste the URL.</>, field: "claude.ai/customize/connectors", go: CLAUDE_CONNECT_URL },
           { t: "Sign in and ask", d: <><strong>Sign in to BuzzVideo once.</strong>{" "}<br className="hidden lg:block" />Then ask for any skill in plain words.</>, field: "Use BuzzVideo to make a UGC ad", copy: "Use BuzzVideo to make a UGC ad" },
         ]
-      : [
+      : client === "chatgpt"
+      ? [
           { t: "Open the BuzzVideo plugin", d: <>Find BuzzVideo in the ChatGPT plugins directory.</>, field: "chatgpt.com/plugins/buzzvideo", go: CHATGPT_PLUGIN_URL },
           { t: "Add and sign in", d: <>Click <strong>Add</strong>, then sign in to your BuzzVideo account.</>, field: "Add → Sign in to BuzzVideo" },
           { t: "Mention @BuzzVideo", d: <><strong>Start any chat with @BuzzVideo</strong>{" "}<br className="hidden lg:block" />or press Recreate on a skill below.</>, field: "@BuzzVideo", copy: "@BuzzVideo " },
+        ]
+      : [
+          // Grok Bot 是要先装的桌面应用，比另外两个多一步 install(照 higgsfield.ai/mcp?tab=grok-bot)
+          { t: "Install Grok Bot", d: <>Download and install Grok Bot{" "}<br className="hidden lg:block" />before adding the BuzzVideo plugin.</>, field: "x.ai/bot", go: GROK_INSTALL_URL },
+          { t: "Add the BuzzVideo plugin", d: <>Add the <strong>BuzzVideo</strong> plugin to Grok Bot, then sign in to connect your account.</>, field: "Add → Sign in to BuzzVideo", go: GROK_PLUGIN_URL || undefined },
+          { t: "Sign in and ask", d: <><strong>Ask Grok Bot for any skill</strong>{" "}<br className="hidden lg:block" />in plain words.</>, field: "Use BuzzVideo to make a UGC ad", copy: "Use BuzzVideo to make a UGC ad" },
         ];
   const divider =
     "lg:before:absolute lg:before:inset-y-0 lg:before:left-0 lg:before:w-px lg:before:bg-[linear-gradient(180deg,transparent_0%,rgba(255,255,255,0.1)_50%,transparent_100%)]";
@@ -404,7 +411,7 @@ export function SetupSteps({ onCopy }: { onCopy: (text: string) => void }) {
     <div className="w-full rounded-[1.25rem] bg-white/5 p-1 pt-2.5 backdrop-blur-2xl">
       <div className="flex w-full items-center justify-end px-2">
         <div className="flex shrink-0 items-center rounded-full sm:px-1.5">
-          {(["claude", "chatgpt"] as const).map((c) => (
+          {(["claude", "chatgpt", "grok"] as const).map((c) => (
             <button
               key={c}
               onClick={() => setClient(c)}
@@ -413,8 +420,8 @@ export function SetupSteps({ onCopy }: { onCopy: (text: string) => void }) {
                 client === c ? "text-white" : "text-white/50 hover:text-white"
               }`}
             >
-              {c === "claude" ? <ClaudeGlyph className="size-4" /> : <OpenAiGlyph className="size-4" />}
-              <span className="px-1">{c === "claude" ? "Claude" : "ChatGPT"}</span>
+              {c === "claude" ? <ClaudeGlyph className="size-4" /> : c === "chatgpt" ? <OpenAiGlyph className="size-4" /> : <GrokGlyph className="size-4" />}
+              <span className="px-1">{c === "claude" ? "Claude" : c === "chatgpt" ? "ChatGPT" : "Grok Bot"}</span>
             </button>
           ))}
         </div>
@@ -457,6 +464,15 @@ export function ClaudeGlyph({ className, white }: { className?: string; white?: 
   return (
     <svg viewBox="0 0 24 24" fill={white ? "#fff" : "#D97757"} fillRule="evenodd" className={className} aria-hidden>
       <path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z" />
+    </svg>
+  );
+}
+
+/* Grok Bot 官方字形(LobeHub icons · grokbot),单色跟 currentColor,和 /mcp 落地页同一个 */
+export function GrokGlyph({ className }: { className?: string }) {
+  return (
+    <svg viewBox="1.5 1.5 21 21" fill="currentColor" fillRule="evenodd" className={className} aria-hidden>
+      <path d="M 21.675 8.364 C 22.181 9.711 22.401 11.160 22.318 12.596 C 22.240 13.947 21.893 15.281 21.305 16.500 C 19.286 20.674 14.707 23.000 10.145 22.167 C 9.064 21.970 8.015 21.599 7.049 21.073 C 6.010 20.506 5.070 19.758 4.283 18.874 C 3.438 17.927 2.772 16.824 2.325 15.636 C 1.819 14.289 1.599 12.840 1.682 11.404 C 1.760 10.053 2.107 8.719 2.695 7.500 C 4.714 3.326 9.293 1.000 13.855 1.833 C 14.936 2.030 15.985 2.401 16.951 2.927 C 17.990 3.494 18.930 4.242 19.717 5.126 C 20.562 6.073 21.228 7.177 21.675 8.364 Z M 12.012 6.137 L 12.309 6.139 L 12.599 6.198 L 12.871 6.314 L 13.114 6.485 L 13.310 6.706 L 13.490 6.943 L 13.665 7.183 L 13.838 7.423 L 14.010 7.666 L 14.178 7.911 L 14.344 8.157 L 14.509 8.405 L 14.670 8.653 L 14.830 8.903 L 14.986 9.155 L 15.124 9.418 L 15.206 9.703 L 15.222 9.998 L 15.171 10.290 L 15.052 10.562 L 14.872 10.797 L 14.641 10.982 L 14.374 11.108 L 14.083 11.168 L 13.787 11.160 L 13.500 11.086 L 13.235 10.954 L 13.003 10.767 L 12.817 10.537 L 12.659 10.287 L 12.497 10.037 L 12.334 9.790 L 12.170 9.542 L 12.003 9.296 L 11.837 9.051 L 11.667 8.807 L 11.495 8.565 L 11.322 8.323 L 11.148 8.084 L 10.978 7.839 L 10.869 7.565 L 10.839 7.271 L 10.890 6.979 L 11.016 6.712 L 11.209 6.486 L 11.449 6.312 L 11.721 6.195 Z M 16.385 4.055 L 16.653 4.082 L 16.911 4.159 L 17.157 4.272 L 17.386 4.412 L 17.600 4.576 L 17.793 4.764 L 17.972 4.967 L 18.144 5.175 L 18.313 5.386 L 18.475 5.601 L 18.633 5.818 L 18.787 6.041 L 18.934 6.267 L 19.077 6.495 L 19.214 6.728 L 19.347 6.963 L 19.474 7.200 L 19.594 7.441 L 19.685 7.696 L 19.736 7.960 L 19.734 8.229 L 19.659 8.486 L 19.488 8.692 L 19.239 8.788 L 18.971 8.769 L 18.720 8.673 L 18.494 8.528 L 18.293 8.347 L 18.119 8.141 L 17.972 7.915 L 17.846 7.677 L 17.716 7.442 L 17.582 7.206 L 17.442 6.976 L 17.298 6.748 L 17.150 6.523 L 16.997 6.300 L 16.838 6.083 L 16.676 5.868 L 16.508 5.655 L 16.336 5.449 L 16.158 5.245 L 16.001 5.026 L 15.884 4.783 L 15.837 4.519 L 15.911 4.264 L 16.121 4.101 Z" />
     </svg>
   );
 }

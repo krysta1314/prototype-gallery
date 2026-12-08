@@ -1,7 +1,11 @@
 // BuzzVideo MCP Skills 介绍页的数据。卡片、分类、一键试用的提示词都在这里，页面只负责展示。
 // 效果素材在 public/prototypes/mcp-skill-showcase/<slug>.mp4 / .jpg(来自 2026-10-30 第 2 轮实测成片);没有的走占位。
 
-export const MCP_URL = "https://mcp.buzzvideo.ai/mcp";
+export const MCP_URL = "https://webapi.buzzvideo.ai/mcp";
+/** Grok Bot:先装应用，再用深链 grokbot://app/v1/plugin/add?id=<插件 ID> 加插件(Higgsfield 同做法)。BuzzVideo 的插件 ID 待开发提供，空着时按钮只展示不跳转 */
+export const GROK_INSTALL_URL = "https://x.ai/bot";
+export const GROK_PLUGIN_ID = "";
+export const GROK_PLUGIN_URL = GROK_PLUGIN_ID ? `grokbot://app/v1/plugin/add?id=${GROK_PLUGIN_ID}` : "";
 /** ChatGPT 插件目录里 BuzzVideo 的安装页(照 Higgsfield 的写法推测，上线前要和 ChatGPT 上架的实际地址核对) */
 export const CHATGPT_PLUGIN_URL = "https://chatgpt.com/plugins/buzzvideo?open_in_app=1";
 export const CLAUDE_CONNECT_URL = `https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=BuzzVideo&connectorUrl=${MCP_URL}`;
