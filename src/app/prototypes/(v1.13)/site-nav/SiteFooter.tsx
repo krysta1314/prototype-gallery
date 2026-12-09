@@ -121,12 +121,6 @@ export function SiteFooter({ mark, onLink, notify, compact = false }: { mark: bo
             </span>
             <span className="whitespace-nowrap text-[20px] font-extrabold tracking-tight text-[#240A03]">BuzzVideo AI</span>
           </NavA>
-            {/* 2026-11-30 母品牌背书：照 PressLogic Academy 的「POWERED BY + PressLogic 标」排法;PressLogic 官方白色横版 logo 原样引用 */}
-            <a href="https://www.presslogic.com" target="_blank" rel="noopener" aria-label="Powered by PressLogic" className="flex items-center gap-2.5 opacity-90 transition hover:opacity-100">
-              <span className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#240A03]/65">Powered by</span>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/prototypes/site/logos/presslogic-white.png" alt="PressLogic" className="h-[28px] w-auto" />
-            </a>
             {/* 社交：Instagram 图标(2026-11-19 Monica:从底条挪到 logo 下面，用图标) */}
             <div className="flex gap-2">
               {SOCIAL.map((so) => (
