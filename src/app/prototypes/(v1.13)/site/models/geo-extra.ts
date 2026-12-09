@@ -167,6 +167,53 @@ export const MODEL_GEO: Record<string, ModelGeo> = {
   },
 
   /* ───────── 图片 ───────── */
+  /* Nano Banana 3(2026-12-09):参数按 Google 官方 API 文档;和 2.1 的差别只写两边都核实过的(分辨率上限、透明背景 / 拆层 / 蒙版编辑) */
+  "nano-banana-3": {
+    metaTitle: "Google Nano Banana 3: AI Image Generator, 8K | BuzzVideo",
+    metaDescription: "Create and edit images with Google's Nano Banana 3 on BuzzVideo: 8K output, transparent backgrounds, 3 to 6 layers, layered SVG and up to 14 references.",
+    faq: [
+      {
+        q: "Nano Banana 3 vs Nano Banana 2.1: what's the difference?",
+        a: "Nano Banana 3 renders at up to 8K, while Nano Banana 2.1 stops at 4K. Nano Banana 3 also adds transparent backgrounds, splitting an image into 3 to 6 layers, and edits that stay inside the area you choose. Both take up to 14 reference images and offer the same 14 aspect ratios.",
+      },
+      {
+        q: "Can Nano Banana 3 edit part of an image?",
+        a: "Yes. Describe or mark the part you want to change, such as a product color, a prop or one line of text, and Nano Banana 3 changes only that. The rest of the image stays the same, so you can refine one image over several rounds.",
+      },
+      {
+        q: "Can Nano Banana 3 make transparent backgrounds?",
+        a: "Yes. Nano Banana 3 generates images on a real transparent background, so a sticker, a logo or a product cutout arrives as a PNG with an alpha channel and needs no background removal. It can also split a flat image into 3 to 6 layers, each exportable as its own PNG.",
+      },
+      {
+        q: "Nano Banana 3 vs Nano Banana Pro: what's the difference?",
+        a: "Nano Banana 3 is the newer of the two Google image models. It renders at up to 8K in 14 aspect ratios and adds transparent backgrounds, layers and layered SVG output. Nano Banana Pro renders at up to 4K in 10 aspect ratios. Both take up to 14 reference images.",
+      },
+      {
+        q: "Who made Nano Banana 3 and when was it released?",
+        a: "Nano Banana 3 is an AI image generation and editing model made by Google. It was released in December 2026 as the successor to Nano Banana 2.1, adding 8K output, transparent backgrounds, layer splitting and layered SVG files. On BuzzVideo it sits next to Google's Nano Banana 2.1 and Nano Banana Pro.",
+      },
+      {
+        q: "Can Nano Banana 3 split an image into layers?",
+        a: "Yes. Nano Banana 3 separates a flat image into 3 to 6 layers, such as the background, each main element and the text. Each layer can be exported on a transparent background, so a finished ad becomes editable parts again and a designer can reuse the product or the headline in a new layout.",
+      },
+      {
+        q: "Can Nano Banana 3 make SVG files?",
+        a: "Yes. Nano Banana 3 can output a layered SVG in place of a flat image. Text stays live and editable, so you can fix a typo or change a headline in a design tool, and each element sits in its own group. Banners, logos and icons arrive ready for a designer to finish.",
+      },
+      {
+        q: "Can Nano Banana 3 write text in other languages?",
+        a: "Yes. Nano Banana 3 renders readable text inside the image, from a poster headline to the small print on a label. You can ask it to swap the copy into another language, such as Spanish, French or Japanese, and it rewrites the words while the layout, type style and artwork stay in place.",
+      },
+      {
+        q: "What are Nano Banana 3's thinking levels?",
+        a: "Nano Banana 3 has three thinking levels: minimal, medium and high. The level sets how much the model reasons about your prompt before it draws the image. A higher level gives it more room to plan dense layouts, long text and scenes built from several reference images.",
+      },
+      {
+        q: "Nano Banana 3 vs GPT Image 2.6 Sunburst: what's the difference?",
+        a: "Both make images with transparent backgrounds and SVG output. Nano Banana 3 renders at up to 8K in 14 aspect ratios, splits an image into 3 to 6 layers and takes up to 14 reference images. GPT Image 2.6 Sunburst takes up to 16 reference images and has five quality levels, from Low to Max.",
+      },
+    ],
+  },
   "nano-banana-2-1": {
     faq: [
       {

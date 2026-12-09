@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08 14:21",
+ "generated": "2026-12-09 16:52",
  "films": [
   {
    "id": "yt-tutorial-01",
@@ -564,6 +564,48 @@
    ],
    "poster": "/video-library/posters/model-kling4-0.jpg",
    "updated": "2026-10-29"
+  },
+  {
+   "id": "model-nano-banana-3",
+   "category": "模型宣传片",
+   "title": "Nano Banana 3",
+   "desc": "模型上新宣传片",
+   "order": 0,
+   "versions": [
+    {
+     "label": "最新版",
+     "date": "2026-12-09",
+     "note": "",
+     "files": [
+      {
+       "label": "4K 原版",
+       "name": "Nano Banana 3_4K.mp4",
+       "size": 35381205,
+       "mtime": "2026-12-09",
+       "w": 3840,
+       "h": 2160,
+       "dur": 15.2,
+       "key": "749f766326c8/Nano Banana 3_4K.mp4",
+       "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-09/388975961611231232.mp4",
+       "local": "~/Desktop/BuzzVideo_Demo工程/模型宣传片/Nano Banana 3/4K/Nano Banana 3_4K.mp4"
+      },
+      {
+       "label": "1080p 分享版",
+       "name": "Nano Banana 3_share.mp4",
+       "size": 6842027,
+       "mtime": "2026-12-09",
+       "w": 1920,
+       "h": 1080,
+       "dur": 15.2,
+       "key": "689e291b4d9e/Nano Banana 3_share.mp4",
+       "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-09/388975956083138560.mp4",
+       "local": "~/Desktop/BuzzVideo_Demo工程/模型宣传片/Nano Banana 3/压缩版/Nano Banana 3_share.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/model-nano-banana-3.jpg",
+   "updated": "2026-12-09"
   },
   {
    "id": "demo-30s",
@@ -3594,6 +3636,144 @@
    ],
    "poster": "/video-library/posters/blog-valentines-day-ads.jpg",
    "updated": "2026-12-08"
+  },
+  {
+   "id": "blog-clothing-video-ads",
+   "category": "博客视频",
+   "title": "clothing-video-ads",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-09",
+     "date": "2026-12-09",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "cl_door.mp4",
+       "size": 3175256,
+       "mtime": "2026-12-09",
+       "w": 1280,
+       "h": 720,
+       "dur": 11.5,
+       "key": "622e187f9049/cl_door.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-09/clothing-video-ads/cl_door.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "cl_video.mp4",
+       "size": 2259526,
+       "mtime": "2026-12-09",
+       "w": 716,
+       "h": 1284,
+       "dur": 8.1,
+       "key": "d13b9d408d2b/cl_video.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-09/clothing-video-ads/cl_video.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-clothing-video-ads.jpg",
+   "updated": "2026-12-09"
+  },
+  {
+   "id": "blog-dry-january-ads",
+   "category": "博客视频",
+   "title": "dry-january-ads",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-09",
+     "date": "2026-12-09",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "dj_video.mp4",
+       "size": 1334147,
+       "mtime": "2026-12-09",
+       "w": 716,
+       "h": 1284,
+       "dur": 8.1,
+       "key": "c741a57ff64c/dj_video.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-09/dry-january-ads/dj_video.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-dry-january-ads.jpg",
+   "updated": "2026-12-09"
+  },
+  {
+   "id": "blog-gen",
+   "category": "博客视频",
+   "title": "gen",
+   "desc": "每日博客配图视频",
+   "order": 0,
+   "versions": [
+    {
+     "label": "2026-12-09",
+     "date": "2026-12-09",
+     "note": "",
+     "files": [
+      {
+       "label": "原版",
+       "name": "cl_final.mp4",
+       "size": 2259526,
+       "mtime": "2026-12-09",
+       "w": 716,
+       "h": 1284,
+       "dur": 8.1,
+       "key": "99b4114bb3c1/cl_final.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-09/gen/cl_final.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "dj_final.mp4",
+       "size": 1334147,
+       "mtime": "2026-12-09",
+       "w": 716,
+       "h": 1284,
+       "dur": 8.1,
+       "key": "dd58691c28cb/dj_final.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-09/gen/dj_final.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "door_trim.mp4",
+       "size": 3175256,
+       "mtime": "2026-12-09",
+       "w": 1280,
+       "h": 720,
+       "dur": 11.5,
+       "key": "bb19912ce7a8/door_trim.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-09/gen/door_trim.mp4"
+      },
+      {
+       "label": "原版",
+       "name": "doorfilm.mp4",
+       "size": 27115795,
+       "mtime": "2026-12-09",
+       "w": 1280,
+       "h": 720,
+       "dur": 20.0,
+       "key": "1f760f8e99f4/doorfilm.mp4",
+       "url": null,
+       "local": "~/Desktop/BuzzVideo博客工程/daily/2026-12-09/gen/doorfilm.mp4"
+      }
+     ]
+    }
+   ],
+   "poster": "/video-library/posters/blog-gen.jpg",
+   "updated": "2026-12-09"
   }
  ]
 }

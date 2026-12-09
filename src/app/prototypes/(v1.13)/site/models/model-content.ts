@@ -274,6 +274,25 @@ function withGeoFaq(slug: string, faq: { q: string; a: string; low?: number }[])
 
 /* 个别模型的「Best uses」手写版(2026-12-07 Monica:HappyWan 照 openart.ai/ai-model/happy-wan 的 Built for Full Scenes and Short Dramas 四条去做去写;文案自己写，不照抄) */
 const GOOD_FOR: Record<string, { title: string; body: string }[]> = {
+  /* Nano Banana 3(2026-12-09):四条从 Google DeepMind 模型页的能力里挑和广告 / 品牌团队最相关的(品牌一致、多语言、局部编辑、透明素材) */
+  "nano-banana-3": [
+    {
+      title: "Product ads that stay on brand",
+      body: "A product launch needs the same bottle, label and palette on every asset. Upload your product shots and logo, set the brand colors by hex code, and Nano Banana 3 makes the hero image, the social posts and the banner as one matching set. The label text stays readable and the product keeps its shape from the close-up to the lifestyle scene.",
+    },
+    {
+      title: "One ad, localized for each market",
+      body: "A summer campaign runs in the US, Spain and Japan, and each market needs the ad in its own language. Approve the English version once, then ask Nano Banana 3 for the others. The product shot and the styling carry over, so the regional teams only need to check the wording.",
+    },
+    {
+      title: "Fast edits on approved visuals",
+      body: "The client signed off on the image, then asked for a different jacket color and a new tagline. Tell Nano Banana 3 those two changes and send the revision back the same afternoon. The model, the pose and the street behind her stay as approved, so the client can compare the two versions directly and you skip a fresh round of generations.",
+    },
+    {
+      title: "Stickers, cutouts and design assets",
+      body: "Nano Banana 3 generates images on a real transparent background, so a sticker pack, an icon set or a product cutout arrives as a PNG you can use right away. Drop the files straight into a storefront, a slide deck or a video edit with no background removal step, and print the stickers without a white box around them.",
+    },
+  ],
   happywan: [
     {
       title: "Live-action short dramas",

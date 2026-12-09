@@ -49,6 +49,8 @@ export const MODELS: ModelEntry[] = [
   M("HeyGen Video", "heygen-video", "video", "HeyGen", "live", "Omni-reference clips up to 15s with native sound", { badge: "New" }),
 
   /* ── 图片 22 ── */
+  /* 2026-12-09 Monica:Nano Banana 3 模型落地页(Google 12 月新图片模型;dev 接口当天还没接入，参数按 Google 官方 API 文档 aistudio.google.com/docs/models/gemini-nano-banana-3 写，上线后按 dev 后台再核一次) */
+  M("Nano Banana 3", "nano-banana-3", "image", "Google", "live", "Precise edits, layers and brand control, up to 8K", { featured: true, badge: "New" }),
   M("Nano Banana 2.1", "nano-banana-2-1", "image", "Google", "live", "Fast all-rounder with sharp text, consistent characters", { featured: true, badge: "Hot" }),
   M("GPT Image 2.5 Sunburst", "gpt-image-2-5-sunburst", "image", "OpenAI", "live", "Fine print, labels and detailed portraits", { featured: true }),
   M("Nano Banana Pro", "nano-banana-pro", "image", "Google", "live", "Highest fidelity for hero and text-heavy layouts", { featured: true }),

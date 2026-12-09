@@ -118,6 +118,14 @@ export const PROTOTYPES: Prototype[] = [
     version: "素材库",
   },
   {
+    slug: "model-nano-banana-3",
+    title: "模型落地页 · Nano Banana 3",
+    desc: "Google 12 月新图片模型 Nano Banana 3 的官网落地页(/nano-banana-3),接在官网模型页模板里：首屏、示例、三步用法、七条能力(局部编辑 / 拆层 / 分层 SVG / 品牌色和字体 / 清晰文字和多语言 / 14 张参考图主体一致 / 最高 8K)、四个用途、参数表、FAQ 和 SEO / GEO 结构化数据。能力照 Google DeepMind 模型页排，参数按官方 API 文档(1K–8K、14 张参考图、14 种比例、透明背景)。23 条素材全部用 Nano Banana 3(AIGC UAT 接口)生成：首屏 5 张、示例 6 张、步骤 1 张，功能行和用途行 11 张是生成底图 + 代码合成的对比图 / 拆层图 / 多联图。",
+    date: "2026-12-09",
+    href: "/prototypes/site/nano-banana-3",
+    version: "v1.12",
+  },
+  {
     slug: "homepage-happywan",
     title: "首页 · HappyWan 大屏区 + 作品集页",
     desc: "HappyWan / HappyWan Prime 上线:在产品首页入口卡片区和 MCP 区块之间新增一块 **HappyWan 大屏区**(参考 higgsfield.ai 首页 Happy Wan 区)——上面是可切换的横屏主片大屏(4 条轮播，播完自动下一条，可开声音，Try HappyWan 进生成页),下面是一面视频墙(点横屏片在大屏播，点竖屏片进作品集),墙底按钮进 **HappyWan 作品集页** `/prototypes/homepage-happywan/gallery`(对应线上 /gallery/seedance-2-5 的 HappyWan 版，点卡片弹出带声音的播放器，`?v=` 直接打开某一条)。素材先用 12-07 落地页那 18 条 HappyWan 成片，新的首页主片生成后替换。字标艺术字后期再做，目前是文字占位。",

@@ -40,6 +40,8 @@ export const HERO_LEADS: Record<string, string> = {
     "FLUX 3 Max Video is Black Forest Labs' AI video generator that turns text, a first frame or a set of keyframes into clips of up to 20 seconds. On BuzzVideo, it lets you control how product videos and ads start, move and end, at up to 1080p with optional native audio.",
 
   /* ── 图片 ── */
+  "nano-banana-3":
+    "Nano Banana 3 is Google's AI image generator and editor, released in December 2026. On BuzzVideo, create product ads, posters and brand visuals at up to 8K from text and up to 14 reference images, then edit one area, split the image into layers or export a layered SVG.",
   "nano-banana-2-1":
     "Nano Banana 2.1 is Google's AI image generator, a fast all-rounder with sharp text rendering and consistent characters. On BuzzVideo, create and edit product shots, ad creatives and social posts from text and up to 14 reference images, at up to 4K and in 14 aspect ratios from tall stories to wide banners.",
   "gpt-image-2-5-sunburst":

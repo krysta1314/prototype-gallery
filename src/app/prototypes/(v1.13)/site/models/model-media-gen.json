@@ -3357,5 +3357,237 @@
    "uploaded": "2026-12-07",
    "source": "AIGC dev 接口 2026-12-07 · wan-3.0-prime（HappyWan 页占位素材）"
   }
+ ],
+ "nano-banana-3": [
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-h1-portrait.webp",
+   "poster": null,
+   "aspect": "4:5",
+   "prompt": "Editorial fashion portrait, 4:5. a beautiful East Asian woman in her early 20s with a natural warm skin tone, real skin texture and a few light freckles, soft glossy lips, dark hair in a sleek low bun with two loose face-framing strands, small silver hoop earrings and two thin layered silver necklaces. She wears an oversized vintage brown leather jacket over a white ribbed tank top. Head and shoulders framing, she looks slightly off camera with a relaxed, confident expression, lips closed, not posing for the camera. Direct on-camera flash at blue-hour dusk on a city rooftop, softly blurred skyline lights behind her, subtle film grain, 50mm lens look. No text, no watermark.",
+   "alt": "Flash portrait made with Nano Banana 3 of a young woman in a brown leather jacket on a city rooftop at dusk",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09)",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-h2-poster.webp",
+   "poster": null,
+   "aspect": "4:5",
+   "prompt": "Music event poster design, 4:5, two-color risograph print look in warm orange and deep navy on off-white paper with visible grain. Top 40% of the poster is clear paper with the headline \"SUNDAY SOUNDS\" in very large bold condensed navy capitals on two lines. Directly under it, in small navy capitals: \"ROOFTOP SESSIONS · EVERY SUNDAY 6PM\". Bottom 55%: a flat illustration of a hand holding up a vinyl record so that the record reads as a big orange setting sun over a simple skyline. At the very bottom edge, small text: \"FREE ENTRY\". The text never overlaps the illustration. Spell every word exactly as written, no other text.",
+   "alt": "Two-color music poster made with Nano Banana 3, with the headline SUNDAY SOUNDS and a vinyl record as a setting sun",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09)",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-h3-can.webp",
+   "poster": null,
+   "aspect": "4:5",
+   "prompt": "Summer drink ad photo, 4:5. A young woman's hand with short chrome-silver nails and two stacked silver rings holds up a slim matte pastel-pink can with the word \"POMELO\" in bold white rounded capitals running vertically, an illustrated grapefruit half and \"Sparkling Grapefruit\" in small white letters, against a deep clear blue sky with one small cloud, hard midday sun, cold condensation drops. On the left, vertically centered in the open sky, a designed advertising headline lockup on three tightly stacked lines: \"Pink.\" in a big, juicy retro script with a soft pink (#FF8FA3) fill, thick white outline and small offset shadow, tilted up about 6 degrees; \"Fizzy.\" in very bold condensed white capitals with three tiny bubbles rising from the last letter; \"Zero sugar.\" in small white capitals with wide letter spacing inside a thin white rounded outline pill; one small white four-point sparkle at the top right of the lockup. The lettering stays in the sky and does not touch the can or the hand. One hand only. No other text.",
+   "alt": "A hand holds a pink POMELO sparkling grapefruit can against a blue sky, with a hand-lettered headline reading Pink. Fizzy. Zero sugar. on the left",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09)",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-h4-stickers.webp",
+   "poster": null,
+   "aspect": "1:1",
+   "prompt": "A sticker sheet, 1:1: nine glossy die-cut vinyl stickers with thick white borders and soft drop shadows, arranged in a loose, slightly rotated 3 by 3 grid on a fully transparent background. The nine stickers: a croissant, a mirrored disco ball, an iced matcha latte in a clear cup, a pair of cherries, a silver flip phone, a chrome four-point star, a banana wearing tiny round sunglasses, a pink tulip, and a white speech bubble that reads \"ok bye\" in black lowercase letters. Playful Gen Z illustration style with bold flat colors and small highlights. No other text.",
+   "alt": "Nine glossy die-cut stickers on a transparent background, including a disco ball, a matcha latte and an ok bye speech bubble",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09)",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-h5-brandkit.webp",
+   "poster": null,
+   "aspect": "16:9",
+   "prompt": "Brand identity presentation board for a neighbourhood café called \"Fig & Fern\", 16:9, overhead flat-lay photo on a cream paper surface with soft daylight and soft shadows. Use only this brand palette: deep green #1F3D2B, cream #F2E8D5 and accent orange #E4572E. The wordmark \"Fig & Fern\" is set in a soft rounded serif typeface. Items neatly arranged with space between them: a deep green takeaway coffee cup with the cream wordmark \"Fig & Fern\", a cream paper bag with a small orange fig icon, a menu card titled \"Fig & Fern\" with a few neat lines of small text, a round sticker with the fig icon, a folded deep green tote bag with the cream wordmark, and three square paper color swatches labeled \"#1F3D2B\", \"#F2E8D5\" and \"#E4572E\". Calm, editorial composition. No other text.",
+   "alt": "Brand identity flat-lay for the café Fig & Fern with a cup, bag, menu, tote and three hex color swatches",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09)",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-e1-tins.webp",
+   "poster": null,
+   "aspect": "4:5",
+   "prompt": "Packaging design flat-lay photo, 4:5, shot from directly overhead on terracotta tiles in warm daylight. Three round spice tins from one brand, \"SALT & EMBER\", lie in a diagonal row with their illustrated paper labels facing up. Each label has the brand name \"SALT & EMBER\" in small black capitals at the top and one large product name: the first tin, brick red, reads \"SMOKED PAPRIKA\"; the second, mustard yellow, reads \"GOLDEN TURMERIC\"; the third, deep green, reads \"DRIED OREGANO\". Each label has a simple block-print illustration of its ingredient. A few loose spices and a small wooden spoon sit beside the tins. All text sharp and spelled exactly as written.",
+   "alt": "Three SALT & EMBER spice tins on terracotta tiles labeled Smoked Paprika, Golden Turmeric and Dried Oregano",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09)",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-e2-infographic.webp",
+   "poster": null,
+   "aspect": "16:9",
+   "prompt": "Editorial infographic, 16:9, titled \"How pour-over coffee works\" in a bold dark serif at the top left on a warm cream background. Below, four evenly spaced illustrated steps from left to right, joined by thin arrows, in a flat illustration style with terracotta, deep green and charcoal: step 1 a kettle heating, labeled \"1 Heat\" with the caption \"Water to 94°C\"; step 2 a paper filter with grounds, labeled \"2 Bloom\" with the caption \"Wet the grounds, wait 30 seconds\"; step 3 a gooseneck kettle pouring in a spiral, labeled \"3 Pour\" with the caption \"Slow circles for 2 minutes\"; step 4 a filled cup, labeled \"4 Serve\" with the caption \"About 3 minutes in total\". Clean grid, generous spacing, all text crisp and spelled exactly as written. No other text.",
+   "alt": "Infographic titled How pour-over coffee works with four labeled steps: Heat, Bloom, Pour and Serve",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09)",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-e3-busstop.webp",
+   "poster": null,
+   "aspect": "9:16",
+   "prompt": "Cinematic street photo, 9:16. The same woman as in the reference image, with the same face, hair, earrings and necklaces and the same brown leather jacket and white tank top, now waits at a city bus stop on a rainy night. She stands under a clear umbrella held in her right hand, looking down the street to the left, calm expression. Wet pavement reflects pink and teal shop lights, soft rain, shallow depth of field, 35mm lens look, natural proportions. Full upper body in frame. No text.",
+   "alt": "The same model as the rooftop portrait, kept consistent from one reference image, waiting under a clear umbrella at a rainy bus stop at night",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09)",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-e4-editorial.webp",
+   "poster": null,
+   "aspect": "9:16",
+   "prompt": "Street-style fashion photo, 9:16. A beautiful young Black woman in her early 20s with natural glowing skin and long copper-brown braids sits on the stone front steps of a white London townhouse in soft morning daylight. She wears a butter-yellow knit cardigan and matching knit shorts, white crew socks and plain white leather sneakers with no logos, gold hoop earrings, and a small brown shoulder bag beside her. She looks away down the street, mid-laugh, candid and unposed. 35mm film look with fine grain, true-to-life colors. No text, no logos.",
+   "alt": "Street-style photo of a laughing young woman in a butter-yellow knit set on the steps of a white London townhouse",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09)",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-e5-papercraft.webp",
+   "poster": null,
+   "aspect": "16:9",
+   "prompt": "Macro studio photo of a layered cut-paper diorama of Positano on the Amalfi Coast at golden hour, 16:9. Stacked paper layers form the steep hillside of pastel houses in peach, cream, terracotta and pink, the dome of the church with its green and yellow tile pattern, a strip of beach with tiny striped paper umbrellas, and a deep turquoise paper sea with white cut-paper wave lines. Warm low light from the left casts real soft shadows between the paper layers, shallow depth of field. No text.",
+   "alt": "Layered cut-paper diorama of Positano on the Amalfi Coast at golden hour",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09)",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-e6-coast.webp",
+   "poster": null,
+   "aspect": "21:9",
+   "prompt": "Ultra-wide cinematic photo, 21:9. A vintage cream convertible drives along a winding cliffside coastal road at sunset, seen from a distance from slightly above. Two friends sit in the front seats, small in the frame, hair moving in the wind. Golden light on the sea to the left, long shadows on the road, dry grass and wildflowers in the foreground, light haze on distant headlands. Natural colors, 35mm anamorphic look. No text.",
+   "alt": "Ultra-wide photo of a cream vintage convertible on a cliffside coastal road at sunset",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09)",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-s1-market.webp",
+   "poster": null,
+   "aspect": "9:16",
+   "prompt": "Social media lifestyle photo, 9:16. The woman from the first reference image, with the same face, hair and jewelry, stands at an outdoor weekend farmers market in bright morning light. She wears a plain white T-shirt and straight light-blue jeans and carries the butter-yellow leather shoulder bag from the second reference image on her left shoulder, the bag clearly visible with its curved flap and silver buckle unchanged. Her right hand holds a paper cone of strawberries at chest height. She looks to the side at a stall, with a small natural smile. Stalls with flowers and fruit softly blurred behind her, 35mm lens look. No text.",
+   "alt": "The woman from the portrait reference at a farmers market, carrying the yellow shoulder bag from the product reference",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09)",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-f-edit.webp",
+   "poster": null,
+   "aspect": "16:9",
+   "prompt": "Edit the reference image: change only the color of the sofa fabric to a deep navy blue, hex #1F4E79. Keep the boucle texture of the sofa, the two cream cushions and the folded throw exactly as they are. Do not change anything else: the same room, coffee table, plant, rug, framed print, curtains, light and shadows, and the same framing.",
+   "alt": "Living room where only the sofa has been changed from beige to navy blue #1F4E79, with the original photo inset",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09) + 代码合成",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-f-layers.webp",
+   "poster": null,
+   "aspect": "16:9",
+   "prompt": "Split the reference ad into layers. From the reference image, isolate only the pink drink can with its condensation drops on a fully transparent background. Keep the can at exactly the same size, position, angle and lighting as in the reference. Remove everything else: no ledge, no grapefruit, no water, no sky, no text.",
+   "alt": "A flat POMELO drink ad split into four layers: headline, can, grapefruit slices and background",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09) + 代码合成",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-f-svg.webp",
+   "poster": null,
+   "aspect": "16:9",
+   "prompt": "Minimal graphic design banner, 16:9, flat vector style on a warm cream background. Left half: the headline \"OPEN STUDIO\" in very large bold black grotesque sans-serif capitals on two lines, and under it one smaller line in black: \"This Saturday · 10am to 6pm\". Right half: a flat vector illustration of a tall orange ceramic vase with three simple olive-green stems, standing on a terracotta-colored shelf line and casting one soft flat shadow to the right. Plenty of empty space, crisp edges, no gradients except the shadow. No other text.",
+   "alt": "Open Studio banner as a layered SVG with the headline selected as live, editable text and a layers panel",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09) + 代码合成",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-f-brand.webp",
+   "poster": null,
+   "aspect": "16:9",
+   "prompt": "Square social media post for the café brand \"Fig & Fern\", 1:1. Use only this brand palette: deep green #1F3D2B, cream #F2E8D5 and accent orange #E4572E. The wordmark \"Fig & Fern\" is set in a soft rounded serif typeface. A deep green background. In the center, a photo-real iced latte in a clear glass with a slice of fresh fig on the rim, standing on a small cream round plinth. At the top, the headline \"New: Iced Fig Latte\" in cream rounded serif letters. At the bottom, the wordmark \"Fig & Fern\" in small cream letters and a small orange fig icon. One thin orange line under the headline. No other text.",
+   "alt": "Fig & Fern brand kit with three hex colors and a serif wordmark, next to a matching post, banner and story",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09) + 代码合成",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-f-text.webp",
+   "poster": null,
+   "aspect": "16:9",
+   "prompt": "Edit the reference poster: replace only the three pieces of text with the Spanish versions below, in the same positions, sizes, colors and typeface style. Keep the photo, layout and everything else exactly the same. Headline: \"MAÑANAS LENTAS\". Line under the headline: \"Un festival de café de fin de semana\". Small line at the very top: \"DEGUSTACIONES GRATIS TODO EL DÍA\". Spell every character exactly as written and add no other text.",
+   "alt": "One coffee festival poster in English, Spanish, French and Japanese with the same layout and type style",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09) + 代码合成",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-f-refs.webp",
+   "poster": null,
+   "aspect": "16:9",
+   "prompt": "Beauty close-up photo, 4:5. One hand only: a young woman's hand with short natural nails and one thin gold ring holds the serum bottle from the reference image upright between her thumb and fingers, at chest height in front of a cream knit sweater, softly out of focus. Warm side light, the label facing the camera. Five fingers, natural relaxed grip, no second hand in frame. Keep the bottle from the reference image exactly the same: the amber glass, white dropper cap, and the white label with the same text and layout, fully readable. No other text.",
+   "alt": "The same LUMEA serum bottle from one reference photo on a bathroom shelf, in a hand and on a bus shelter poster",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09) + 代码合成",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-f-res.webp",
+   "poster": null,
+   "aspect": "16:9",
+   "prompt": "Fashion detail photo, 16:9, extremely fine detail. A young woman with long dark wavy hair, seen from behind in three-quarter view with her face turned in profile to the left, stands in a sunlit wildflower meadow. She wears a vintage mid-blue denim jacket whose whole back panel is covered in dense, intricate hand embroidery: red poppies, yellow daisies, green leaves and two small blue swallows, with every individual thread, stitch direction and slightly raised texture visible. Late afternoon backlight rims her hair, shallow depth of field, 85mm lens look. No text, no logos.",
+   "alt": "8K photo of an embroidered denim jacket with a zoomed-in circle showing each stitch of a red poppy",
+   "source": "AIGC UAT 接口 nano-banana-3 (8K 10880×6120, 2026-12-09) + 代码合成",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-u1-launch.webp",
+   "poster": null,
+   "aspect": "16:9",
+   "prompt": "Product launch image, 1:1. The serum bottle from the reference image stands on a glossy orange surface against a matching warm orange background, with two fresh orange slices and a few water drops around it, hard studio light and a crisp shadow. In the upper left, a small white rounded badge with the word \"NEW\" in orange capitals, and in the upper right the line \"Vitamin C Serum\" in white serif letters. Keep the bottle from the reference image exactly the same: the amber glass, white dropper cap, and the white label with the same text and layout, fully readable. No other text.",
+   "alt": "LUMEA vitamin C serum launch set from one product photo: a square post, a vertical story and a wide banner",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09) + 代码合成",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-u2-languages.webp",
+   "poster": null,
+   "aspect": "16:9",
+   "prompt": "Edit the reference ad: replace only the headline with the Spanish version \"El verano en una lata.\", in the same position, size, color and typeface style. Keep the photo, the can and its label, and everything else exactly the same. Spell every character exactly as written and add no other text.",
+   "alt": "One POMELO summer story ad in English, Spanish and Japanese",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09) + 代码合成",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-u3-revision.webp",
+   "poster": null,
+   "aspect": "16:9",
+   "prompt": "This is a precise local edit of the reference image, not a new image. Keep the exact same photo: identical framing, camera position and crop, the woman in the same place on the right with the same face, hair, pose and stride, the same street, buildings, yellow cab, crosswalk lines and overcast light, and the tagline in the same place on the left. Change only two things. One: recolor the trench coat from sage green to a warm camel tan, keeping its cut, belt and folds. Two: change the last word of the tagline so it reads \"Made for weekends.\" in the same typeface, size, color and position. Every other pixel stays as in the reference.",
+   "alt": "Approved fashion ad and its revision: the trench coat changed to camel and the tagline to Made for weekends.",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09) + 代码合成",
+   "uploaded": "2026-12-09"
+  },
+  {
+   "kind": "image",
+   "src": "/prototypes/site/models/nano-banana-3/lp-u4-stickers.webp",
+   "poster": null,
+   "aspect": "16:9",
+   "prompt": "A single glossy die-cut vinyl sticker with a thick white border, centered, on a fully transparent background, 1:1. Playful Gen Z illustration style with bold flat colors and small highlights. The sticker shows a mirrored silver disco ball with a few tiny sparkles. No text.",
+   "alt": "Four die-cut stickers generated on transparent backgrounds: a disco ball, a matcha latte, an ok bye bubble and a banana",
+   "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09) + 代码合成",
+   "uploaded": "2026-12-09"
+  }
  ]
 }

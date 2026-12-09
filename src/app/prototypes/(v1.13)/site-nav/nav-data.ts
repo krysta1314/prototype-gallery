@@ -1194,7 +1194,7 @@ const FOOTER_CURATED: [string, string[]][] = [
     "/gemini-omni-flash" /* #16(1.1) */, "/grok-imagine-video-1-5" /* #20 */, "/kling-3-0" /* #27 */, "/happywan" /* 2026-12-07 Monica 在 Footer 截图上标在最后新增 */]],
   ["Image Models", ["/gpt-image-2-6-sunburst" /* T2I #1 */, "/gpt-image-2-5-sunburst" /* #2 */, "/gpt-image-2-6-flare" /* #3 */, "/gpt-image-2-5-flare" /* #5 */, "/gpt-image-2" /* #6 */,
     "/nano-banana-2-1" /* #8 */, "/grok-imagine-2-0" /* #9 */, "/nano-banana-2" /* #13 */, "/seedream-5-5" /* #14 */, "/muse-image" /* #15 */, "/nano-banana-pro" /* #18 */,
-    "/mai-image-2-5" /* #19 */ /* 2026-11-27 Monica 标注拿掉 FLUX 3 Image、Qwen Image 3.0、Seedream 4.5、Nano Banana */]],
+    "/mai-image-2-5" /* #19 */, "/nano-banana-3" /* 2026-12-09 Monica 在 Footer 截图上标在最后新增 */ /* 2026-11-27 Monica 标注拿掉 FLUX 3 Image、Qwen Image 3.0、Seedream 4.5、Nano Banana */]],
   ["Audio Models", ["/gemini-3-8-flash-tts" /* TTS #7 */, "/elevenlabs-eleven-v3" /* #23 */, "/minimax-speech-2-8-hd" /* #29 */, "/minimax-speech-2-6-hd" /* #41 */,
     "/mureka-v9-5", "/lyria-3-5", "/elevenlabs-music-v2-5", "/minimax-music-3", "/seed-audio-1-0" /* 不在榜，按搜索量;2026-11-27 Monica 标注拿掉 ElevenLabs Sound Effects v3、Voice Replication 2.0、HeyGen Voice */]],
   /* 2026-11-27 Monica「footer 里在第二批的可以去掉了」:Solutions 一栏(行业 / 平台方案页)全部属于 v1.14 第二批，先不进 Footer;

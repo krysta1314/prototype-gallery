@@ -45,6 +45,15 @@ export function diagramFor(keyOrTitle: string, m: ModelEntry, f?: ModelFacts): D
     transparent: "alpha",
     res: quality ? "quality" : "res",
     sound: "sound",
+    /* Nano Banana 3 手写段落(2026-12-09):成片生成前先用最接近的示意图 */
+    layers: "cutout",
+    svg: "compose",
+    brand: "consistent",
+    text: "text",
+    "Product ads that stay on brand": "consistent",
+    "One ad, localized for each market": "text",
+    "Fast edits on approved visuals": "result",
+    "Stickers, cutouts and design assets": "cutout",
     /* HappyWan 手写段落(2026-12-07):成片生成前先用最接近的示意图 */
     edit: "result",
     cinematic: "res",

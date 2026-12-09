@@ -175,6 +175,45 @@ function CopyPrompt({ text }: { text: string }) {
 type Feature = { key: string; top: string; accent: string; body: string };
 
 /** 个别模型页首屏要对调位置的两张图(下标按槽位：0 最左、1 左内、2 正中、3 右内、4 最右) */
+/** 把长提示词缩成首屏能打出来的一段(≤240 字符):按句子取开头，不在引号中间断开;
+    依赖参考图 / 首帧的提示词(单独看不成立)返回空串，这张图留在首屏但不打字 */
+function heroShort(raw: string): string {
+  const p = raw.replace(/\s+/g, " ").trim();
+  if (p.length <= 240) return p;
+  const parts = p.split(/(?<=[.!?]["”]?)\s+(?=[A-Z"“])/);
+  let out = "";
+  let best = "";
+  for (const s of parts) {
+    if (out.length + s.length + 1 > 240) break;
+    out = `${out} ${s}`.trim();
+    const quotes = (out.match(/"/g) ?? []).length;
+    if (quotes % 2 === 0 && !/\b(e\.g|i\.e|vs|approx)\.$/.test(out) && !/[:,]$/.test(out)) best = out;
+  }
+  /* 开头几句太短(只交代了画幅 / 场景)或第一句就超长：改在 240 字符内最后一个逗号 / 分号处收住，引号要成对 */
+  if (best.length < 120) {
+    const cut = p.slice(0, 238);
+    for (let i = cut.length - 1; i > 100; i--) {
+      if ((cut[i] === "," || cut[i] === ";") && cut[i + 1] === " " && (cut.slice(0, i).match(/"/g) ?? []).length % 2 === 0 && !/\([^)]*$/.test(cut.slice(0, i))) {
+        best = `${cut.slice(0, i)}.`;
+        break;
+      }
+    }
+  }
+  if (best.length < 60) return "";
+  if (/reference image|uploaded|this frame|the image as|same .{0,30} as (in )?the|continue from|keep the image/i.test(best)) return "";
+  return best;
+}
+
+/** 首屏图的短提示词(≤240 字符),键是文件名(不带扩展名)。没配的模型沿用原始提示词 */
+const HERO_SHORT_PROMPTS: Record<string, Record<string, string>> = {
+  "nano-banana-3": {
+    "lp-h2-poster": "Two-color screen-print poster for a rooftop music night. Headline \"SUNDAY SOUNDS\" in bold navy capitals, a hand holding an orange vinyl record as the setting sun, city skyline below.",
+    "lp-h3-can": "Summer drink ad. A hand holds a pink POMELO can against a deep blue sky. On the left, a hand-lettered headline: \"Pink.\" in retro script, \"FIZZY.\" in bold capitals, \"ZERO SUGAR.\" in a pill.",
+    "lp-h1-portrait": "Editorial flash portrait of a young woman in a brown leather jacket on a city rooftop at dusk, hair in a low bun, small silver hoops, city lights soft behind her.",
+    "lp-h4-stickers": "Nine die-cut stickers on a transparent background: a croissant, a disco ball, an iced matcha, cherries, a flip phone, a chrome sparkle, a banana in sunglasses, a tulip and a speech bubble that says \"ok bye\".",
+    "lp-h5-brandkit": "Brand kit flat lay for a café called Fig & Fern: paper bag with an orange fig logo, menu card, business cards and three color swatches labeled with hex codes, on warm off-white paper.",
+  },
+};
 const HERO_SWAP: Record<string, [number, number]> = { "kling-3-0": [0, 3] };
 /** 个别模型页首屏固定放哪几条(按文件名，依次占槽位)。2026-11-26 Grok Imagine Video 1.5:左内的唇膏 UGC 穿帮被拿掉，
     换成本模型现成的奶奶滑板，其余四格保持原样 */
@@ -195,6 +234,24 @@ const HERO_SEQ: Record<string, string[]> = {
     功能行 / 用途行按 key(功能 key 或用途标题)对号入座，不走顺序分配 */
 type Pinned = { hero: string[]; examples: string[]; step: string; rows: Record<string, string> };
 const PINNED: Record<string, Pinned> = {
+  "nano-banana-3": { /* 2026-12-09:23 条素材照「什么位置放什么」的方案用 Nano Banana 3(UAT 接口)逐条生成;功能行 / 用途行是底图 + 代码合成(工程在 ~/Desktop/官网素材工程/16-nano-banana-3/) */
+    hero: ["lp-h2-poster", "lp-h3-can", "lp-h1-portrait", "lp-h4-stickers", "lp-h5-brandkit"],
+    examples: ["lp-e4-editorial", "lp-e1-tins", "lp-e2-infographic", "lp-e3-busstop", "lp-e5-papercraft", "lp-e6-coast"],
+    step: "lp-s1-market",
+    rows: {
+      edit: "lp-f-edit",
+      layers: "lp-f-layers",
+      svg: "lp-f-svg",
+      brand: "lp-f-brand",
+      text: "lp-f-text",
+      refs: "lp-f-refs",
+      res: "lp-f-res",
+      "Product ads that stay on brand": "lp-u1-launch",
+      "One ad, localized for each market": "lp-u2-languages",
+      "Fast edits on approved visuals": "lp-u3-revision",
+      "Stickers, cutouts and design assets": "lp-u4-stickers",
+    },
+  },
   happywan: { /* 2026-12-07 Monica 两轮箭头：恋综到正中(和提示词对应)、KTV 打戏左内;再把示例区的东京街头、狼人、动漫冰龙放到首屏最左、右内、最右;示例区保持原样不换(她说首屏和示例区可以重复) */
     hero: ["lp-e4-tokyo", "lp-h3-ktv", "lp-h4-recouple", "lp-e1-wolf", "lp-e6-anime"],
     examples: ["lp-e1-wolf", "lp-e2-podcast", "lp-e3-volta", "lp-e4-tokyo", "lp-e5-janitor", "lp-e6-anime", "lp-h2-asmr", "lp-h1-gummy", "lp-h5-stag"],
@@ -217,9 +274,55 @@ const HERO_ORDER: Record<string, number[]> = { "minimax-h3": [4, 0, 1, 2, 3], "m
 /* 个别模型的能力段手写文案(参数之外的卖点来自该模型公开资料) */
 /* 个别模型的能力段整段手写(2026-12-07 Monica:HappyWan 的 Key features 照 openart.ai/ai-model/happy-wan 的五条做，一模一样;文案自己写，不照抄) */
 const FEATURE_SUB: Record<string, string> = {
+  "nano-banana-3": "Nano Banana 3 is Google's image model for precise work: it edits one part of an image, splits it into layers and keeps your brand colors, text and subjects consistent at up to 8K.",
   happywan: "HappyWan brings Alibaba's HappyHorse and Wan teams together in one video model, with 45-second generation, 70 references and precise video editing.",
 };
 const FEATURE_LIST: Record<string, Feature[]> = {
+  /* Nano Banana 3(2026-12-09):七条照 Google DeepMind 模型页的主打能力排(局部编辑 → 拆层 → 品牌控制 → 文字和多语言 → 主体一致 → 分辨率);文案自己写，参数按官方 API 文档 */
+  "nano-banana-3": [
+    {
+      key: "edit",
+      top: "Edit just the part",
+      accent: "you want.",
+      body: "Nano Banana 3 changes the part of an image you point to and keeps the rest as it was. Swap a product color, replace a prop or fix one word on a label, and the lighting, the framing and the rest of the picture stay as they were. Keep refining the same image step by step: each round changes one thing, so an approved layout stays put while you polish the details.",
+    },
+    {
+      key: "layers",
+      top: "Split an image",
+      accent: "into layers.",
+      body: "The model separates a flat image into 3 to 6 layers: the background, each main element and the text. Move a layer, remove it, or export it on a transparent background as a clean PNG. A finished ad becomes a set of parts again, so a designer can lift the product out for a new layout or remove the headline to get the image without text.",
+    },
+    {
+      key: "svg",
+      top: "Layered SVG",
+      accent: "with live, editable text.",
+      body: "Ask Nano Banana 3 for an SVG and you get a layered, self-contained vector file in place of a flat picture. The headline stays live text, so you can fix a typo or swap the copy in a design tool, and each element sits in its own group. Move the vase, recolor the shelf or hide the shadow without redrawing anything, so the file is ready for a designer to finish.",
+    },
+    {
+      key: "brand",
+      top: "Stay on brand",
+      accent: "with hex colors and type style.",
+      body: "Set colors with hex codes and describe the font style in your prompt, and the model follows them. Add your logo, palette and past visuals as references, and it carries the same look from one image to the next. A full campaign set, from the square post to the wide banner, matches the brand system without a manual color fix on every file.",
+    },
+    {
+      key: "text",
+      top: "Crisp text",
+      accent: "in the language you need.",
+      body: "It renders sharp, readable text, from a poster headline down to the fine print on a label. Ask it to swap the copy into another language and it rewrites the words inside the image while the layout, type style and artwork stay in place. One approved design becomes a Spanish, French or Japanese version without rebuilding it.",
+    },
+    {
+      key: "refs",
+      top: "Up to 14 references,",
+      accent: "one consistent subject.",
+      body: "Add up to 14 reference images to one Nano Banana 3 generation. It keeps a character's face and outfit or a product's shape and label consistent across edits, camera angles and scenes. One product photo is enough to start: show a serum bottle on a bathroom shelf, in a model's hand and on a street ad, and it reads as the same bottle each time.",
+    },
+    {
+      key: "res",
+      top: "Production-ready output",
+      accent: "up to 8K.",
+      body: "Choose 1K, 2K, 4K or 8K for each image. Draft ideas at 1K, then render the final at 4K or 8K for print, out-of-home and large screens, where lighting, texture and small text still hold up. Switch between 14 aspect ratios, from 9:16 stories to 21:9 banners and extra-wide 8:1 strips, so each format is generated at its own size, not cropped from another.",
+    },
+  ],
   happywan: [
     {
       key: "duration",
@@ -385,6 +488,15 @@ export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink 
     /* 音频模型没有画面素材，首屏沿用图片池;其余只放本模型分到的首屏素材 */
     const h = m.type === "audio" ? heroPics(m.type, own, 12, m.slug) : [...alloc.hero];
     /* 2026-11-26 Monica 在 Kling 3.0 首屏上画箭头「换一下」:最左的餐厅图和右内的背影图对调(槽位顺序：最左、左内、正中、右内、最右) */
+    /* 2026-12-09 Monica「模板这个不是都会轮换的吗？」:首屏轮换只打 240 字以内的提示词(oa/hero.tsx PROMPT_MAX),
+       素材的原始提示词太长时整页不轮换。这里给首屏图配一句短提示词，只用于首屏打字和轮换，原始提示词不变 */
+    const short = HERO_SHORT_PROMPTS[m.slug] ?? {};
+    for (let i = 0; i < h.length; i++) {
+      const k = Object.keys(short).find((n) => h[i].src.includes(`/${n}.`));
+      /* 手写的短句优先;没有手写的，长提示词自动取开头几句(heroShort),各模型页首屏都能轮换 */
+      if (k) h[i] = { ...h[i], prompt: short[k] };
+      else if (h[i].prompt && h[i].prompt.length > 240) h[i] = { ...h[i], prompt: heroShort(h[i].prompt) };
+    }
     const swap = HERO_SWAP[m.slug];
     if (swap && h[swap[0]] && h[swap[1]]) [h[swap[0]], h[swap[1]]] = [h[swap[1]], h[swap[0]]];
     const order = HERO_ORDER[m.slug];
@@ -502,7 +614,7 @@ export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink 
       i === 0 ? (
         <StepPickModel m={m} siblings={siblings} />
       ) : i === 1 ? (
-        <StepPrompt prompt={alloc.step ? promptFor(alloc.step, placeholder) : withPrompts[0]?.prompt ?? placeholder} chips={chips.slice(1)} /> /* 2026-11-27 第 2 步提示词跟第 3 步成片走 */
+        <StepPrompt prompt={alloc.step ? promptFor(alloc.step, placeholder) : withPrompts[0]?.prompt ?? placeholder} chips={chips.slice(1).map((c) => (alloc.step?.aspect && c === samples[0]?.aspect ? alloc.step.aspect : c))} /> /* 2026-11-27 第 2 步提示词跟第 3 步成片走 */
       ) : alloc.step ? (
         <StepResult sample={alloc.step} m={m} from={d.fromCredits} />
       ) : (
