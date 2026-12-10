@@ -87,7 +87,11 @@ const WN = "/prototypes/site/whats-new";
 const RELEASE_MEDIA: Record<string, { img: string; video?: string; wide?: boolean }> = {
   "v1.16": { img: `${NAVIMG}/studios/design.webp`, video: `${NAVIMG}/studios/design.mp4` },
   "v1.13": { img: `${NAVIMG}/image/image-generator.webp` },
-  "v1.12": { img: `${NAVIMG}/studios/editor.webp`, video: `${NAVIMG}/studios/editor.mp4` },
+  /* 2026-12-10:v1.12 这条讲独立工具页 → 配 Motion Control 工具页的前后对比(真人动作 → 角色照做),现成素材 */
+  "v1.12": { img: "/prototypes/site/pages/motion-control/hero-combined.webp", video: "/prototypes/site/pages/motion-control/hero-combined.mp4", wide: true },
+  /* 2026-12-10:现成素材 —— Nano Banana 3 落地页的局部编辑图;HappyWan 上新宣传片(首页同一条) */
+  "nano-banana-3": { img: "/prototypes/site/models/nano-banana-3/lp-f-edit.webp", wide: true },
+  happywan: { img: "/video-library/posters/model-happywan.jpg", video: "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-08/388575574752288768.mp4", wide: true },
   "v1.11": { img: `${NAVIMG}/studios/3d.webp`, video: `${NAVIMG}/studios/3d.mp4` },
   /* 2026-11-25 Monica:「这里要配图我们 marketing agent 里面的 LLM」→ 模型菜单(Gemini / Grok / Qwen / DeepSeek + Thinking 档位) */
   "v1.10": { img: `${WN}/llm.webp`, video: `${WN}/llm.mp4` },
@@ -183,7 +187,7 @@ export function ChangelogPage({ onLink }: { onLink: OnLink }) {
                     ))}
                   </ul>
                   {cta?.href && (
-                    <a {...a(cta.title, cta.href)} className="mt-6 inline-flex h-10 items-center rounded-full bg-gradient-to-b from-white to-[#CFCFCF] px-5 text-[13.5px] font-semibold text-[#090A0A] transition hover:brightness-110">
+                    <a {...(/^https?:/.test(cta.href) ? { href: cta.href, target: "_blank", rel: "noreferrer" } /* 站外地址直接新开 */ : a(cta.title, cta.href))} className="mt-6 inline-flex h-10 items-center rounded-full bg-gradient-to-b from-white to-[#CFCFCF] px-5 text-[13.5px] font-semibold text-[#090A0A] transition hover:brightness-110">
                       {cta.status === "Live" ? "Try Now" : "Learn More"}
                     </a>
                   )}

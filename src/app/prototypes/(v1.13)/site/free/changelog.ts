@@ -24,16 +24,43 @@ const ALL_RELEASES: Release[] = [
       { title: "New voiceover, music and sound effects models", body: nextModels.filter((m) => m.type === "audio").map((m) => m.name).join(", ") || "None in this release.", href: "/ai-audio-models", status: "Next release" },
     ],
   },
+  /* 2026-12-10 Monica:「What's New 也要更新，这个版本主要说做的几个独立工具页」→ v1.12 这条放出来，只讲工具页;
+     日期她给的 12 月 16 号;工具清单 = ai-tools/app/sidebarMenus.ts 的 TOOLS(10 个页面),按 Image / Video / Avatar 分三条。
+     原来写的 Video generation modes、Hybrid Reel Agent、Subtitle styles、MCP Skills 先拿掉(她没让写，发版后要补再加)。 */
   {
     version: "v1.12",
-    upcoming: true,
-    summary: "Video modes, AI tools in the sidebar, Hybrid Reel Agent and MCP Skills.",
+    date: "2026-12-16",
+    summary: "Ten new AI tools, each on its own page.",
     items: [
-      { title: "Video generation modes", body: "Every video model now exposes the input modes its API supports, such as first and last frame, edit, extend and lip sync, on the home page, in the Marketing Agent and on Canvas video nodes." },
-      { title: "Image, Video, Audio and Avatar tools", body: "New tool pages in the sidebar, including upscale, background removal, virtual try-on, talking avatar and lip sync, sharing the same credits as generation." },
-      { title: "Hybrid Reel Agent", body: "Upload your own footage and a prompt; the agent reads the clips, plans a storyboard, generates the missing shots and hands the cut to the editor." },
-      { title: "Subtitle styles", body: "18 static subtitle styles plus 5 word-by-word animated styles in the Hybrid Reel editor." },
-      { title: "MCP Skills", body: "Ready-made ad workflows you can run from your AI chat through BuzzVideo MCP.", href: "/mcp-skills" },
+      { title: "Image tools", body: "Upscale Image, Remove Object and Inpaint, Virtual Try-On and Model Swap, and Photo Angle Editor. Upload a photo, pick what to change and get the result on the same page.", href: "/upscale-image" },
+      { title: "Video tools", body: "Upscale Video, Motion Control, Video Character Swap and 3D to Video. Bring a clip you already have: copy its moves onto your character, swap the people in it, or turn a 3D blockout into a realistic shot." },
+      { title: "Avatar tools", body: "Lip Sync makes the person in a video say something new, and Talking Avatar turns one photo and a voice track into a talking video." },
+      { title: "One place to find them", body: "The tools sit in the sidebar under Image, Video and Avatar, use the same credits as generation, and show the cost before you run them." },
+    ],
+  },
+  /* 2026-12-10 Monica 贴了两条 Google Chat 发版公告(12/9 Nano Banana 3、12/8 HappyWan + Grok Bot + 首页)，「还有这 2 个」→ 各占一条。
+     公告里标了「下个版本支持」的不写:Nano Banana 3 的 8K、拆图层、思考深度;HappyWan 的首尾帧、视频编辑、视频延长。 */
+  {
+    version: "nano-banana-3",
+    date: "2026-12-09",
+    summary: "Nano Banana 3 is here.",
+    items: [
+      { title: "Nano Banana 3", body: "Google's newest image generation and editing model, the next generation after Nano Banana 2.1. 1K, 2K and 4K output in 14 aspect ratios, from a 1:8 strip to an 8:1 banner.", href: "/nano-banana-3" },
+      { title: "Consistent across a whole set", body: "Use up to 14 reference images to keep a product, logo or person the same across key visuals, social posts and banners." },
+      { title: "Edit only what you point at", body: "Change one area, such as an outfit color or a tagline, and the rest of the image stays exactly as it was." },
+      { title: "Design-ready output", body: "Transparent PNGs with no cutout step, layered SVGs with text you can still edit, and sharp in-image text you can switch to another language without changing the layout." },
+    ],
+  },
+  {
+    version: "happywan",
+    date: "2026-12-08",
+    summary: "HappyWan and HappyWan Prime, and BuzzVideo MCP in Grok Bot.",
+    items: [
+      { title: "HappyWan", body: "Alibaba's new video model. Up to 45 seconds in one generation at up to 1080p, with dialogue, music, sound effects and picture made together. Text to video, image to video and reference to video.", href: "/happywan" },
+      { title: "Up to 70 references", body: "50 images, 10 videos and 10 audio clips in one generation, so people, outfits, products and voices stay the same from shot to shot." },
+      { title: "HappyWan Prime", body: "The same features, several times faster and for fewer credits. Good for test runs and quick drafts." },
+      { title: "BuzzVideo MCP in Grok Bot", body: "Alongside Claude and ChatGPT: add the BuzzVideo plugin, sign in once, and generate videos, images and voiceovers from a Grok Bot chat." },
+      { title: "HappyWan on the home page", body: "A new HappyWan showcase on the home page and a gallery of videos made with it." },
     ],
   },
   /* ── 2026-11-25 Monica:「不准」→ 按 Notion「正式环境上线 Log」(BuzzVideo Product Management)逐条重写。
@@ -46,7 +73,8 @@ const ALL_RELEASES: Release[] = [
     date: "2026-11-24",
     summary: "3D Studio and editing a plan step on Canvas.",
     items: [
-      { title: "3D Studio", body: "Build a simple 3D scene and camera move, then generate the exact shot from it." },
+      /* 2026-12-10 Monica 在预览上圈了这条下面的空位:「加个 CTA 去 dev-app.buzzvideo.ai/3d-studio」 */
+      { title: "3D Studio", body: "Build a simple 3D scene and camera move, then generate the exact shot from it.", href: "https://dev-app.buzzvideo.ai/3d-studio", status: "Live" },
       { title: "Edit in Canvas from a generation plan", body: "Each phase of a Marketing Agent plan has an Edit in canvas button that opens that step on Canvas with its prompt, model, ratio and references." },
     ],
   },
