@@ -30,7 +30,8 @@ const ALL_RELEASES: Release[] = [
   {
     version: "v1.12",
     date: "2026-12-16",
-    summary: "Ten new AI tools, each on its own page.",
+    /* 2026-12-10 Monica 圈了标题:「换个，把功能名字列举出来」(原:Ten new AI tools, each on its own page) */
+    summary: "Motion Control, Lip Sync, Talking Avatar, Virtual Try-On and 6 more new tools.",
     items: [
       { title: "Image tools", body: "Upscale Image, Remove Object and Inpaint, Virtual Try-On and Model Swap, and Photo Angle Editor. Upload a photo, pick what to change and get the result on the same page.", href: "/upscale-image" },
       { title: "Video tools", body: "Upscale Video, Motion Control, Video Character Swap and 3D to Video. Bring a clip you already have: copy its moves onto your character, swap the people in it, or turn a 3D blockout into a realistic shot." },
