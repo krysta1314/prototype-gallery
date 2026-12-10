@@ -186,7 +186,8 @@ const happyWanQuickLinks: readonly QuickLink[] = [
   { ...pickQuickLink("Seedance 2.5"), badge: "hot" },
   { ...pickQuickLink("Marketing Agent"), badge: undefined },
   pickQuickLink("Canvas"),
-  pickQuickLink("Nano Banana Pro"),
+  /* 2026-12-10 Monica:香蕉卡换成 Nano Banana 3,描述按模型卖点重写(和 v1.13 模型目录里的一句话对齐) */
+  { ...pickQuickLink("Nano Banana Pro"), name: "Nano Banana 3", description: "8K images with precise, layered edits" },
 ];
 const liveHeroSlides: readonly HeroSlide[] = [
   { title: "Kling 4.0", image: `${LIVE_CDN}/2026-10-29/374068923609440256.mp4`, poster: `${LIVE_THUMB}/2026-10-29/374069046821314560.jpg`, kind: "video" },
@@ -1231,6 +1232,7 @@ const QUICK_LINK_ACTIONS: Record<string, { agent?: "marketing" | "image" | "vide
   "Seedance 2.0": { agent: "video", prompt: "Create a 15-second cinematic product video with a strong 3-second hook and synced sound." },
   "Gemini Omni Flash": { agent: "video", prompt: "Turn my product photo into a short, dynamic video — smooth motion with the product in focus." },
   "Nano Banana Pro": { agent: "image", prompt: "Generate 4 clean studio product shots with soft lighting and on-brand color." },
+  "Nano Banana 3": { agent: "image", prompt: "Generate 4 clean studio product shots with soft lighting and on-brand color." },
   "Canvas": { href: "/prototypes/workflow-canvas" },
   "HappyWan Prime": { href: "/prototypes/video-gen-modes" },
 };
