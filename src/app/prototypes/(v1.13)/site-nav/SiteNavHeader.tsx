@@ -1053,6 +1053,11 @@ function McpGlyph({ className }: { className?: string }) {
   );
 }
 /* 底部三种：一行推荐条 / 带大图横幅 / 两张并排卡 —— 不同菜单用不同的(Higgsfield 也是各不相同) */
+/* 横幅里画面向左淡出到底色(2026-12-10 Monica:「这里过渡要自然」)。原来是一条直线渐变(0 → 45%),深色夜景画面压在浅灰底上会出一条发灰的硬边;
+   改成缓入缓出的多段渐变，淡出区拉长到画面的 56%,起点和终点都没有明显的边。 */
+const BANNER_FADE =
+  "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.012) 6%, rgba(0,0,0,0.05) 12%, rgba(0,0,0,0.12) 18%, rgba(0,0,0,0.23) 24%, rgba(0,0,0,0.38) 30%, rgba(0,0,0,0.55) 36%, rgba(0,0,0,0.71) 42%, rgba(0,0,0,0.85) 47%, rgba(0,0,0,0.95) 52%, black 56%)";
+
 function Promo({ p, mark, onLink }: { p: NavPromo; mark: boolean; onLink: OnLink }) {
   if (p.kind === "banner")
     return (
@@ -1063,8 +1068,8 @@ function Promo({ p, mark, onLink }: { p: NavPromo; mark: boolean; onLink: OnLink
           src={p.img}
           alt=""
           loading="lazy"
-          className="absolute inset-y-0 right-0 h-full w-[62%] object-cover object-[50%_20%] transition duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
-          style={{ maskImage: "linear-gradient(to right, transparent, black 45%)", WebkitMaskImage: "linear-gradient(to right, transparent, black 45%)" }}
+          className="absolute inset-y-0 right-0 h-full w-[66%] object-cover object-[50%_20%] transition duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+          style={{ maskImage: BANNER_FADE, WebkitMaskImage: BANNER_FADE }}
         />
         {p.video && (
           /* Audio 横幅(2026-11-24 Monica:「他需要说话」)换成对镜说话的短片，字幕已烧进视频;两张横幅同为 124 高 */
@@ -1077,8 +1082,8 @@ function Promo({ p, mark, onLink }: { p: NavPromo; mark: boolean; onLink: OnLink
             playsInline
             preload="metadata"
             aria-hidden
-            className="absolute inset-y-0 right-0 h-full w-[62%] object-cover object-center motion-reduce:hidden"
-            style={{ maskImage: "linear-gradient(to right, transparent, black 45%)", WebkitMaskImage: "linear-gradient(to right, transparent, black 45%)" }}
+            className="absolute inset-y-0 right-0 h-full w-[66%] object-cover object-center motion-reduce:hidden"
+            style={{ maskImage: BANNER_FADE, WebkitMaskImage: BANNER_FADE }}
           />
         )}
         <span className="relative flex max-w-[52%] flex-col justify-center gap-1 px-5">

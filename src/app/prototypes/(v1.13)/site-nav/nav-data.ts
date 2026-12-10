@@ -522,7 +522,7 @@ export const HEADER: TopItem[] = [
         links: byHeat([...without(IMAGE_TOOLS, ["/ai-image-generator", "/ai-image-editor", "/ai-product-photography", "/virtual-try-on"]), ...IMAGE_MORE, L("AI Storyboard Generator", "/ai-storyboard-generator", "new")]),
         more: 5,
       },
-      { title: "Models", href: "/models", links: byModelHeat(modelLinks("image", false, false).filter((l) => l.label !== "MAI-Image-2.5" /* 2026-12-10 Monica 在截图上划掉 */)), more: 5, footer: ALL_IMAGE },
+      { title: "Models", href: "/models", links: byModelHeat(modelLinks("image", false, false).filter((l) => l.label !== "MAI-Image-2.5" /* 2026-12-10 Monica 在截图上划掉 */)).map((l) => (l.label === "Nano Banana 3" ? { ...l, tag: "new" as const } /* 2026-12-10 Monica:第一行 Nano Banana 3 带 NEW */ : l)), more: 5, footer: ALL_IMAGE },
     ],
     cards: [
       { tag: "new", title: "Nano Banana 3", desc: "Precise edits, layers and brand control, up to 8K", cta: "Try now", href: "/nano-banana-3", status: "new", img: "/prototypes/site/nav/image/nano-banana-2-1.webp" /* 2026-12-10 Monica:配图沿用原来这张，只换模型名和文案 */ },
