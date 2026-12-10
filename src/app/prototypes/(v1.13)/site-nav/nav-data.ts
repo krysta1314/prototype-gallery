@@ -62,7 +62,7 @@ export type NavTile = NavLink & {
 };
 
 /** 下拉底部一条推荐(当期主推的模型 / 活动) */
-export type NavPromo = { title: string; desc: string; cta: string; href: string; status: LinkStatus; img?: string; /** 横幅里循环播放的短片(和 img 是同一画面，img 当封面) */ video?: string; icon?: "video" | "audio" | "chat" | "chart" | "team" | "mcp"; /** strip = 一行推荐条;banner = 带大图的横幅 */ kind?: "strip" | "banner" };
+export type NavPromo = { /** 标题后的小标签(2026-12-10 Monica:Image 底部两张推荐卡加 New / Hot),用产品里现成的 NEW / HOT 徽章 */ tag?: "new" | "hot"; title: string; desc: string; cta: string; href: string; status: LinkStatus; img?: string; /** 横幅里循环播放的短片(和 img 是同一画面，img 当封面) */ video?: string; icon?: "video" | "audio" | "chat" | "chart" | "team" | "mcp"; /** strip = 一行推荐条;banner = 带大图的横幅 */ kind?: "strip" | "banner" };
 
 export type TopItem = {
   label: string;
@@ -227,7 +227,8 @@ const MODEL_HEAT: Record<string, number> = { "Seedance 2.5": 469, "Kling 4.0": 1
 const AA_ELO: Record<string, number> = { "GPT Image 2.6 Sunburst": 1263, "GPT Image 2.5 Sunburst": 1229, "GPT Image 2.6 Flare": 1227, "GPT Image 2.5 Flare": 1210, "GPT Image 2": 1195, "Nano Banana 2.1": 1175, "Grok Imagine Image 2.0": 1166, "Nano Banana 2": 1144, "Seedream 5.5": 1134, "Muse Image": 1126, "MAI-Image-2.5": 1118, "Nano Banana Pro": 1117, "FLUX 3 Image": 1114, "Nano Banana 2 Lite": 1110, "Seedream 5.0 Pro": 1104, "Qwen Image 3.0 Pro": 1094, "Qwen Image 3.0": 1075, "Seedream 4.5": 1030, "Seedream 5.0 lite": 1019, "Wan 2.7 Image": 988, "Nano Banana": 987, "Wan 2.7 Image Pro": 983, "Wan 3.0": 1174, "MiniMax H3": 1163, "Seedance 2.5": 1155, "Gemini Omni 1.2 Flash": 1153, "FLUX 3 Max Video": 1150, "HeyGen Video": 1148, "MiniMax H3 Max": 1144, "FLUX 3 Video": 1137, "Seedance 2.0": 1133, "Gemini Omni Flash": 1123, "Seedance 2.5 Flash": 1120, "Grok Imagine Video 1.5": 1049, "Kling 3.0 Omni": 1015, "Kling 3.0": 1000, "Vidu Q3 Pro": 933, "ElevenLabs v4": 1340.1, "ElevenLabs v4 Turbo": 1340, "Gemini 3.8 Flash TTS": 1282, "ElevenLabs v3": 1191, "MiniMax Speech 2.8 HD": 1173, "MiniMax Speech 2.6 HD": 1124 };
 /* 人工置顶(2026-11-24 Monica 定):Image 默认露出的前五个由她指定 —— 纯按榜单排的话首屏五个全是 OpenAI 的模型，
    所以前五改成每家一个代表:OpenAI 两档 + Google + xAI + 字节。置顶之后的仍按榜单 Elo 排。 */
-const MODEL_PIN: string[] = ["GPT Image 2.6 Sunburst", "GPT Image 2.6 Flare", "Nano Banana 2.1", "Grok Imagine Image 2.0", "Seedream 5.5",
+/* 2026-12-10 Monica 在截图上标:Image 的 Models 第一行放 Nano Banana 3(首屏五个因此变成香蕉 3 + 原来的前四，Seedream 5.5 收进 More)。 */
+const MODEL_PIN: string[] = ["Nano Banana 3", "GPT Image 2.6 Sunburst", "GPT Image 2.6 Flare", "Nano Banana 2.1", "Grok Imagine Image 2.0", "Seedream 5.5",
   /* 2026-11-24 Monica 在截图上标的 Video 前 10 个顺序，之后仍按榜单 Elo */
   "Seedance 2.5", "Wan 3.0", "MiniMax H3 Max", "Gemini Omni 1.2 Flash", "MiniMax H3", "FLUX 3 Max Video", "HeyGen Video", "MiniMax H3 Max Turbo", "FLUX 3 Video", "Seedance 2.0"];
 const byModelHeat = (links: NavLink[]) =>
@@ -519,11 +520,11 @@ export const HEADER: TopItem[] = [
         links: byHeat([...without(IMAGE_TOOLS, ["/ai-image-generator", "/ai-image-editor", "/ai-product-photography", "/virtual-try-on"]), ...IMAGE_MORE, L("AI Storyboard Generator", "/ai-storyboard-generator", "new")]),
         more: 5,
       },
-      { title: "Models", href: "/models", links: byModelHeat(modelLinks("image", false, false)), more: 5, footer: ALL_IMAGE },
+      { title: "Models", href: "/models", links: byModelHeat(modelLinks("image", false, false).filter((l) => l.label !== "MAI-Image-2.5" /* 2026-12-10 Monica 在截图上划掉 */)), more: 5, footer: ALL_IMAGE },
     ],
     cards: [
-      { title: "Nano Banana 2.1", desc: "Fast all-rounder with sharp text and consistent characters", cta: "Try now", href: "/nano-banana-2-1", status: "new", img: "/prototypes/site/nav/image/nano-banana-2-1.webp" },
-      { title: "GPT Image 2.5 Sunburst", desc: "Fine print, labels and detailed portraits", cta: "Try now", href: "/gpt-image-2-5-sunburst", status: "new", img: "/prototypes/site/nav/image/gpt-image-2-5-sunburst.webp" },
+      { tag: "new", title: "Nano Banana 3", desc: "Precise edits, layers and brand control, up to 8K", cta: "Try now", href: "/nano-banana-3", status: "new", img: "/prototypes/site/nav/image/nano-banana-2-1.webp" /* 2026-12-10 Monica:配图沿用原来这张，只换模型名和文案 */ },
+      { tag: "hot", title: "GPT Image 2.6 Sunburst", desc: "Finest detail for high-stakes visuals and multi-round edits", cta: "Try now", href: "/gpt-image-2-6-sunburst", status: "new", img: "/prototypes/site/nav/image/gpt-image-2-5-sunburst.webp" /* 同上，沿用原图 */ },
     ],
   },
   {

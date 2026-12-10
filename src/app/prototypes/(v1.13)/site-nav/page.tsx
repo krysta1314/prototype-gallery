@@ -134,7 +134,7 @@ function SitePreview({ part, auth, mark, onLink, notify }: { part: Part; auth: A
       />
       {/* 首页正文(Monica 2026-11-24:补上现在的首页)。访客 = 未登录状态;下面接 Footer,整页和线上一样能一路滚到底 */}
       <div className="relative">
-        <HomepageContent embedded live promoUserState={auth === "in" ? "member" : "logged-out"} />
+        <HomepageContent embedded live happyWan /* 2026-12-10 Monica:导航下面放最新的首页(带 HappyWan 大屏区) */ promoUserState={auth === "in" ? "member" : "logged-out"} />
         {/* 底部悬浮的 Marketing Agent 输入框(线上首页一直贴在底部);只在首页正文范围内吸底，到 Footer 就停 */}
         <div className="pointer-events-none sticky bottom-4 z-40 flex justify-center px-3 pb-4 sm:bottom-5">
           <MarketingAgentPromptComposer className="pointer-events-auto w-[min(860px,100%)]" />

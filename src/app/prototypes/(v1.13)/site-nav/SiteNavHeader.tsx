@@ -1120,8 +1120,13 @@ function PromoCard({ p, mark, onLink }: { p: NavPromo; mark: boolean; onLink: On
       <img src={p.img} alt="" loading="lazy" /* 2026-11-24 Monica:「放大点」—— 96×64 → 150×100,再按「小一点点」收到 126×84 */
         className="h-[84px] w-[126px] shrink-0 rounded-[11px] object-cover ring-1 ring-[#240A03]/[0.06]" />
       <span className="min-w-0">
-        <span className="block text-[14px] font-semibold text-[#240A03]">
+        <span className="flex items-center text-[14px] font-semibold text-[#240A03]">
           {p.title}
+          {/* 和首页入口卡片同一套 NEW / HOT 徽章(产品现成的斜角标),不另做一种标签 */}
+          {p.tag && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={`/prototypes/starter-guide/icons/${p.tag}.svg`} alt={p.tag === "hot" ? "Hot" : "New"} className="ml-2 h-[17px] w-auto shrink-0" />
+          )}
           <StatusDot status={p.status} mark={mark} />
         </span>
         <span className="mt-0.5 block text-[13px] leading-snug text-[#6F6C6C]">{p.desc}</span>
