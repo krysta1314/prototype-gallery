@@ -29,6 +29,8 @@ export type NavLink = {
   /** 菜单里标题下的一行说明(只 Header 用) */
   desc?: string;
   badge?: "New" | "Hot" | "Soon";
+  /** 名字后的 NEW / HOT 斜角标(2026-12-10 Monica 逐个指定才加;和上面的 badge 不同，badge 的 New / Hot 已不渲染) */
+  tag?: "new" | "hot";
 };
 
 export type NavGroup = {
@@ -228,7 +230,7 @@ const AA_ELO: Record<string, number> = { "GPT Image 2.6 Sunburst": 1263, "GPT Im
 /* 人工置顶(2026-11-24 Monica 定):Image 默认露出的前五个由她指定 —— 纯按榜单排的话首屏五个全是 OpenAI 的模型，
    所以前五改成每家一个代表:OpenAI 两档 + Google + xAI + 字节。置顶之后的仍按榜单 Elo 排。 */
 /* 2026-12-10 Monica 在截图上标:Image 的 Models 第一行放 Nano Banana 3(首屏五个因此变成香蕉 3 + 原来的前四，Seedream 5.5 收进 More)。 */
-const MODEL_PIN: string[] = ["Nano Banana 3", "GPT Image 2.6 Sunburst", "GPT Image 2.6 Flare", "Nano Banana 2.1", "Grok Imagine Image 2.0", "Seedream 5.5",
+const MODEL_PIN: string[] = [/* 2026-12-10 Monica:Video 的 Models 第一、二行放 HappyWan、HappyWan Prime */ "HappyWan", "HappyWan Prime", "Nano Banana 3", "GPT Image 2.6 Sunburst", "GPT Image 2.6 Flare", "Nano Banana 2.1", "Grok Imagine Image 2.0", "Seedream 5.5",
   /* 2026-11-24 Monica 在截图上标的 Video 前 10 个顺序，之后仍按榜单 Elo */
   "Seedance 2.5", "Wan 3.0", "MiniMax H3 Max", "Gemini Omni 1.2 Flash", "MiniMax H3", "FLUX 3 Max Video", "HeyGen Video", "MiniMax H3 Max Turbo", "FLUX 3 Video", "Seedance 2.0"];
 const byModelHeat = (links: NavLink[]) =>
@@ -555,10 +557,18 @@ export const HEADER: TopItem[] = [
         ]),
         more: 5,
       },
-      { title: "Models", href: "/models", links: byModelHeat(modelLinks("video", false, false)), more: 5, footer: ALL_VIDEO },
+      {
+        title: "Models",
+        href: "/models",
+        /* 2026-12-10 Monica:第一行 HappyWan、第二行 HappyWan Prime,都带 NEW。Prime 还没有自己的落地页，先指到 HappyWan 页。 */
+        links: byModelHeat([...modelLinks("video", false, false), L("HappyWan Prime", "/happywan", "new")]).map((l) => (l.label === "HappyWan" || l.label === "HappyWan Prime" ? { ...l, tag: "new" as const } : l)),
+        more: 5,
+        footer: ALL_VIDEO,
+      },
     ],
     /* 2026-11-24 Monica:Video 的推荐位放 Seedance 2.5(主推模型);横幅是一段循环短片 */
-    promo: { title: "Seedance 2.5", desc: "Flagship quality for long, premium ads up to 30 seconds, with native audio", cta: "Try now", href: "/seedance", status: "live", img: "/prototypes/site/nav/video/seedance-2-5.webp", video: "/prototypes/site/nav/video/seedance-2-5.mp4", kind: "banner" },
+    /* 2026-12-10 Monica:横幅从 Seedance 2.5 换成 HappyWan,带 NEW 标签;短片用 HappyWan 新生成(夜拍闪光灯，和菜单图卡同一调性) */
+    promo: { tag: "new", title: "HappyWan", desc: "Native 45-second videos with up to 70 references and local edits", cta: "Try now", href: "/happywan", status: "new", img: "/prototypes/site/nav/video/happywan.webp", video: "/prototypes/site/nav/video/happywan.mp4", kind: "banner" },
   },
   {
     label: "Audio",

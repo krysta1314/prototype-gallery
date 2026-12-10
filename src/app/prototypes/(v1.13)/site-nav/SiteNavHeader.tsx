@@ -966,8 +966,12 @@ function GroupList({ g, mark, onLink, onFly }: { g: NavGroup; mark: boolean; onL
                 ) : (
                   Icon && <Icon aria-hidden className="size-4 shrink-0 text-[#6F6C6C] transition group-hover/l:text-[#FF744D]" />
                 )}
-                <span className="min-w-0 font-medium leading-snug text-[#240A03]">
+                <span className="flex min-w-0 items-center font-medium leading-snug text-[#240A03]">
                   {navLabel(l)}
+                  {l.tag && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={`/prototypes/starter-guide/icons/${l.tag}.svg`} alt={l.tag === "hot" ? "Hot" : "New"} className="ml-2 h-4 w-auto shrink-0" />
+                  )}
                   <Badge b={l.badge} />
                   <StatusDot status={l.status} mark={mark} />
                 </span>
@@ -1078,7 +1082,13 @@ function Promo({ p, mark, onLink }: { p: NavPromo; mark: boolean; onLink: OnLink
           />
         )}
         <span className="relative flex max-w-[52%] flex-col justify-center gap-1 px-5">
-          <span className="text-[15px] font-semibold text-[#240A03]">{p.title}</span>
+          <span className="flex items-center text-[15px] font-semibold text-[#240A03]">
+            {p.title}
+            {p.tag && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={`/prototypes/starter-guide/icons/${p.tag}.svg`} alt={p.tag === "hot" ? "Hot" : "New"} className="ml-2 h-[17px] w-auto shrink-0" />
+            )}
+          </span>
           <span className="text-[13px] leading-snug text-[#6F6C6C]">{p.desc}</span>
           <span className="mt-1 inline-flex items-center gap-0.5 text-[13px] font-semibold text-[#240A03]">
             {p.cta}
