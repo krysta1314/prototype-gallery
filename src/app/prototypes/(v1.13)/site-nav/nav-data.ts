@@ -679,9 +679,10 @@ export const HEADER: TopItem[] = [
        BuzzVideo MCP 挪到底部推荐条(原推荐条是 MCP Skills,和卡片重复);
        Monica:四张卡都跳正式站 —— Claude / Claude Code / ChatGPT → buzzvideo.ai/mcp,MCP Skills → buzzvideo.ai/mcp/skills */
     tiles: [
+      /* 2026-12-10 Monica 在截图上标：前三张改成 Claude / ChatGPT / Grok Bot(新增 Grok Bot,Claude Code 这张让出位置) */
       T("Claude", MCP_LIVE, "live", "/prototypes/site/logos/claude-color.svg", "app"),
-      T("Claude Code", MCP_LIVE, "live", "/prototypes/site/logos/claude-color.svg", "app-code"),
       T("ChatGPT", MCP_LIVE, "live", "/prototypes/site/logos/openai.svg", "app"),
+      T("Grok Bot", MCP_LIVE, "live", "/prototypes/site/logos/grokbot.svg" /* Grok Bot 官方字形，和 MCP 落地页同一枚 */, "app"),
       T("MCP Skills", "https://buzzvideo.ai/mcp/skills", "live", "/prototypes/ai-tools/logo.svg", "app"),
     ],
     groups: [
