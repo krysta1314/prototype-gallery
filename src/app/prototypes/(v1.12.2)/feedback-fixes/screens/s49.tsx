@@ -1,6 +1,6 @@
 "use client";
 /* #49 删除改到右键菜单。底图 = UAT 真实画布(_uat.tsx);改动只有两处：
-   1. 选中节点的工具条去掉垃圾桶(UAT 现在是 Download Video | 复制 | 删除)
+   1. 选中节点的工具条去掉垃圾桶(UAT 现在是 Upscale Video / Lip Sync / Character Swap / Motion Control / 3D to Video | Download Video / Favorites / 复制 / 删除)
    2. 新增节点右键菜单(照即梦画布节点右键菜单：纯文字、右侧快捷键、删除放最下) */
 import type { ScreenProps, ScreenSpec } from "../types";
 import { MEDIA } from "../kit";
@@ -15,7 +15,7 @@ export const spec: ScreenSpec = {
   ],
   feature: [
     "画布、节点、工具条都和 UAT 现在一样，只改两处：选中节点的工具条去掉垃圾桶；新增节点右键菜单。",
-    "选中节点 → 上方工具条只剩 Download Video 和复制，不再有删除，避免点下载时误点删除。",
+    "选中节点 → 上方工具条和 UAT 现在一样（Upscale Video / Lip Sync / Character Swap / Motion Control / 3D to Video ｜ Download Video / Favorites / 复制），只是最右的垃圾桶拿掉，避免点复制或下载时误点删除。",
     "在节点上点右键 → 弹出菜单（不再是浏览器默认菜单），分三组：Copy ⌘C / Duplicate ⌘D / Paste ⌘V ｜ Download Video ｜ Undo ⌘Z / Redo ⌘⇧Z ｜ Delete ⌫（最下方）。Windows 上显示 Ctrl。",
     "在节点上点 Delete 或选中节点后按 Delete / Backspace → 直接删除节点和它的连线，不弹确认；用顶栏撤销或 ⌘Z 恢复（和 UAT 现在的撤销一致）。",
     "点菜单外任意处、按 Esc 或拖动画布 → 菜单收起。画布空白处右键不在这次范围内，保持现状。",
@@ -38,9 +38,9 @@ export const spec: ScreenSpec = {
 
 const W = 210;
 const H = 280; // 3:4
-const A = { x: 340, y: 262 };
-const B = { x: 700, y: 104 };
-const C = { x: 700, y: 432 };
+const A = { x: 270, y: 262 };
+const B = { x: 630, y: 116 };
+const C = { x: 630, y: 440 };
 const mid = (p: { y: number }) => p.y + 18 + H / 2;
 
 export default function Screen({ state, setState }: ScreenProps) {
@@ -65,8 +65,8 @@ export default function Screen({ state, setState }: ScreenProps) {
       </UatNode>
 
       {/* 工具条：改后没有删除；对照态是 UAT 现在的样子 */}
-      {state === "toolbar" || state === "node" ? <UatNodeToolbar x={B.x + 22} y={B.y - 48} withDelete={false} /> : null}
-      {state === "before" ? <UatNodeToolbar x={B.x + 8} y={B.y - 48} withDelete onDelete={() => setState("deleted")} /> : null}
+      {state === "toolbar" || state === "node" ? <UatNodeToolbar cx={B.x + W / 2} y={B.y - 52} withDelete={false} /> : null}
+      {state === "before" ? <UatNodeToolbar cx={B.x + W / 2} y={B.y - 52} withDelete onDelete={() => setState("deleted")} /> : null}
 
       {state === "node" ? (
         <UatContextMenu

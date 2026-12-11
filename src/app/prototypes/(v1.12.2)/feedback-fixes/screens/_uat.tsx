@@ -6,7 +6,7 @@
    - 左侧竖栏：橙色 + / Assets / Workflows | 3D / Image / Video / Audio
    - + 菜单：Upload(Image Video Audio) / Generate(Image Video Audio) / From library(Avatar Voice)
    - 节点：卡片上方「图标 + Video Generator」左、节点 ID 右；左右灰色连接点；选中 = 橙边 + 右侧橙点和橙色 +
-   - 选中节点上方白色工具条：Download Video | 复制 | 删除
+   - 选中视频节点上方白色工具条(2026-12-11 照 UAT 截图更新)：Upscale Video / Lip Sync / Character Swap / Motion Control / 3D to Video | Download Video / Favorites / 复制 / 删除
    - 底部缩放条：− 63% + Reset | 键盘；右下角消息按钮 */
 
 import type { CSSProperties, MouseEvent, ReactNode } from "react";
@@ -15,16 +15,20 @@ import {
   Box,
   Copy,
   Download,
+  Drama,
   FileAudio,
   FolderOpen,
   Gift,
+  Heart,
   Image as ImageIcon,
   ImagePlus,
   Keyboard,
   Maximize,
   MessageSquareText,
   Minus,
+  MonitorUp,
   Music,
+  PersonStanding,
   Play,
   Plus,
   Redo2,
@@ -289,15 +293,39 @@ export function UatImageBody({ src, ratio = "3/4" }: { src: string; ratio?: stri
 
 /* ---------- 选中节点上方的工具条 ---------- */
 
-export function UatNodeToolbar({ x, y, label = "Download Video", withDelete = true, onDelete }: { x: number; y: number; label?: string; withDelete?: boolean; onDelete?: () => void }) {
+const NODE_TOOLS = [
+  { label: "Upscale Video", Icon: MonitorUp },
+  { label: "Lip Sync", Icon: MessageSquareText },
+  { label: "Character Swap", Icon: Drama },
+  { label: "Motion Control", Icon: PersonStanding },
+  { label: "3D to Video", Icon: Box },
+];
+
+/** cx = 工具条水平中心(对齐节点中心)。UAT 现在最右是垃圾桶；withDelete=false 是 #49 改后 */
+export function UatNodeToolbar({ cx, y, withDelete = true, onDelete }: { cx: number; y: number; withDelete?: boolean; onDelete?: () => void }) {
+  const item = "flex h-7 items-center gap-1.5 rounded-md px-2 whitespace-nowrap hover:bg-[#F5F5F5]";
   return (
-    <div className={`absolute z-20 flex h-9 items-center gap-1 px-2 text-[13px] font-semibold ${FLOAT}`} style={{ left: x, top: y, ...UAT_FONT, color: INK }}>
-      <span className="flex items-center gap-1.5 px-1.5">
+    <div
+      className={`absolute z-20 flex h-10 -translate-x-1/2 items-center gap-0.5 px-2 text-[13px] font-semibold ${FLOAT}`}
+      style={{ left: cx, top: y, ...UAT_FONT, color: INK }}
+      onClick={(e) => e.stopPropagation()}
+    >
+      {NODE_TOOLS.map(({ label, Icon }) => (
+        <span key={label} className={item}>
+          <Icon size={15} />
+          {label}
+        </span>
+      ))}
+      <span className="mx-1.5 h-4 w-px bg-[#E8E8E8]" />
+      <span className={item}>
         <Download size={15} />
-        {label}
+        Download Video
       </span>
-      <span className="mx-1 h-4 w-px bg-[#E8E8E8]" />
-      <span className="flex size-7 items-center justify-center">
+      <span className={item}>
+        <Heart size={15} />
+        Favorites
+      </span>
+      <span className="flex size-7 items-center justify-center rounded-md hover:bg-[#F5F5F5]">
         <Copy size={15} />
       </span>
       {withDelete ? (
