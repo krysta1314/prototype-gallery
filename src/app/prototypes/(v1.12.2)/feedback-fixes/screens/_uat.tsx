@@ -301,8 +301,10 @@ const NODE_TOOLS = [
   { label: "3D to Video", Icon: Box },
 ];
 
-/** cx = 工具条水平中心(对齐节点中心)。UAT 现在最右是垃圾桶；withDelete=false 是 #49 改后 */
-export function UatNodeToolbar({ cx, y, withDelete = true, onDelete }: { cx: number; y: number; withDelete?: boolean; onDelete?: () => void }) {
+/** cx = 工具条水平中心(对齐节点中心)。UAT 现在最右是垃圾桶；withDelete=false 是 #49 改后。
+    iconOnly = #49 改后：Download Video / Favorites 只放图标(悬停出文字提示)，和复制一样 */
+export function UatNodeToolbar({ cx, y, withDelete = true, iconOnly = false, onDelete }: { cx: number; y: number; withDelete?: boolean; iconOnly?: boolean; onDelete?: () => void }) {
+  const iconBtn = "flex size-7 items-center justify-center rounded-md hover:bg-[#F5F5F5]";
   const item = "flex h-7 items-center gap-1.5 rounded-md px-2 whitespace-nowrap hover:bg-[#F5F5F5]";
   return (
     <div
@@ -317,15 +319,15 @@ export function UatNodeToolbar({ cx, y, withDelete = true, onDelete }: { cx: num
         </span>
       ))}
       <span className="mx-1.5 h-4 w-px bg-[#E8E8E8]" />
-      <span className={item}>
+      <span className={iconOnly ? iconBtn : item} title={iconOnly ? "Download Video" : undefined}>
         <Download size={15} />
-        Download Video
+        {iconOnly ? null : "Download Video"}
       </span>
-      <span className={item}>
+      <span className={iconOnly ? iconBtn : item} title={iconOnly ? "Favorites" : undefined}>
         <Heart size={15} />
-        Favorites
+        {iconOnly ? null : "Favorites"}
       </span>
-      <span className="flex size-7 items-center justify-center rounded-md hover:bg-[#F5F5F5]">
+      <span className={iconBtn} title={iconOnly ? "Duplicate" : undefined}>
         <Copy size={15} />
       </span>
       {withDelete ? (

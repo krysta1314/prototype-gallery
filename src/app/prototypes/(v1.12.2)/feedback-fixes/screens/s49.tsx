@@ -14,8 +14,8 @@ export const spec: ScreenSpec = {
     { id: "before", label: "对照：UAT 现在的工具条" },
   ],
   feature: [
-    "画布、节点、工具条都和 UAT 现在一样，只改两处：选中节点的工具条去掉垃圾桶；新增节点右键菜单。",
-    "选中节点 → 上方工具条和 UAT 现在一样（Upscale Video / Lip Sync / Character Swap / Motion Control / 3D to Video ｜ Download Video / Favorites / 复制），只是最右的垃圾桶拿掉，避免点复制或下载时误点删除。",
+    "画布、节点都和 UAT 现在一样，只改两处：选中节点的工具条去掉垃圾桶、Download Video 和 Favorites 只放图标；新增节点右键菜单。",
+    "选中节点 → 上方工具条左边五个工具和 UAT 现在一样（Upscale Video / Lip Sync / Character Swap / Motion Control / 3D to Video）；分隔线右边改成只放图标：下载、收藏、复制，鼠标悬停出文字提示（Download Video / Favorites / Duplicate）。最右的垃圾桶拿掉，避免点复制或下载时误点删除。",
     "在节点上点右键 → 弹出菜单（不再是浏览器默认菜单），分三组：Copy ⌘C / Duplicate ⌘D / Paste ⌘V ｜ Download Video ｜ Undo ⌘Z / Redo ⌘⇧Z ｜ Delete ⌫（最下方）。Windows 上显示 Ctrl。",
     "在节点上点 Delete 或选中节点后按 Delete / Backspace → 直接删除节点和它的连线，不弹确认；用顶栏撤销或 ⌘Z 恢复（和 UAT 现在的撤销一致）。",
     "点菜单外任意处、按 Esc 或拖动画布 → 菜单收起。画布空白处右键不在这次范围内，保持现状。",
@@ -65,7 +65,7 @@ export default function Screen({ state, setState }: ScreenProps) {
       </UatNode>
 
       {/* 工具条：改后没有删除；对照态是 UAT 现在的样子 */}
-      {state === "toolbar" || state === "node" ? <UatNodeToolbar cx={B.x + W / 2} y={B.y - 52} withDelete={false} /> : null}
+      {state === "toolbar" || state === "node" ? <UatNodeToolbar cx={B.x + W / 2} y={B.y - 52} withDelete={false} iconOnly /> : null}
       {state === "before" ? <UatNodeToolbar cx={B.x + W / 2} y={B.y - 52} withDelete onDelete={() => setState("deleted")} /> : null}
 
       {state === "node" ? (
