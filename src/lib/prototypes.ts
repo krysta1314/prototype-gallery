@@ -11,6 +11,7 @@ export type Version =
   | "v1.10"
   | "v1.11"
   | "v1.12"
+  | "v1.12.1"
   | "v1.12.2"
   | "v1.13"
   | "v1.14"
@@ -34,6 +35,7 @@ export const VERSIONS: Version[] = [
   "v1.10",
   "v1.11",
   "v1.12",
+  "v1.12.1",
   "v1.12.2",
   "v1.13",
   "v1.14",
@@ -100,6 +102,15 @@ export type Prototype = {
 
 export const PROTOTYPES: Prototype[] = [
   {
+    slug: "super-agent-brand-kit",
+    title: "Super Agent · Brand Kit 品牌资产",
+    desc: "一套 Kit = 一个品牌 / 客户：品牌身份、品牌知识与受众、产品与人物(锁定参考图)、声音、视频风格与模板、版本。从网站导入(复用 onboarding Brand DNA)/ 参考视频 / 空白新建；Enterprise 可锁定给客户，锁定后只有 Admin 能改。Super Agent 输入框选 Kit、对话里显示正在用的 Kit、没 Logo 先追问(#20)、锁定时拒绝改品牌(#62)。附 Higgsfield、即梦、HeyGen、Canva 竞品依据。",
+    date: "2026-12-14",
+    href: "/prototypes/super-agent-brand-kit",
+    version: "v1.12.1",
+    review: true,
+  },
+  {
     slug: "feedback-fixes",
     title: "v1.12.2 反馈修复 · 52 条需求的改后方案",
     desc: "Notion「Web端需求列表」v1.12.2 的 52 条反馈(Ryan、销售、Academy 培训、设计评审)逐条做成改后的产品界面，按模块分组:Marketing Agent、Canvas 基础操作、Canvas 节点与模板、生成质量与模型、声音与配音、工作区 · MCP · 其他。每条有演示状态和 PM 式功能说明 / 异常情况，网址 ?j=编号 直接打开某一条，&bare=1 只看界面。",
@@ -108,6 +119,14 @@ export const PROTOTYPES: Prototype[] = [
     version: "v1.12.2",
     review: true,
     accent: "violet",
+  },
+  {
+    slug: "model-guide",
+    title: "#33 模型选择指引 · 全部模型卡片",
+    desc: "后台启用的 51 个生成模型（视频 20、图片 18、音频 13）每个一张模型卡：一句大白话、能做什么、最佳使用场景、积分、标签、示例。和画布模型下拉里悬停弹出的卡片同一份数据，开发和运营照这页配置。",
+    date: "2026-12-11",
+    href: "/prototypes/model-guide",
+    version: "v1.12.2",
   },
   {
     slug: "material-library",

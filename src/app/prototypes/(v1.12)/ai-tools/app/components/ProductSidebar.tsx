@@ -120,15 +120,17 @@ export const ICONS: Record<string, Icon> = {
 };
 
 /** 默认不显示的导航项:外壳传 extraNav 才显示 */
-const EXTRA: NavKey[] = ["design"];
+const EXTRA: NavKey[] = ["design", "brand"];
 export const navVisible = (k: NavKey, extra: readonly NavKey[] = []) => !EXTRA.includes(k) || extra.includes(k);
 
 /** 官网首页(2026-11-24 Monica:侧栏的 logo 和 Home 都回官网首页 —— 首页现在在 v1.13 的导航原型里) */
 export const SITE_HOME = "/prototypes/site-nav";
 
-export type NavKey = "home" | "agent" | "canvas" | "studio" | "design" | "assets";
-/** 只在传了 extraNav 的外壳里出现的导航项(v1.16 Design Studio);ai-tools / video-gen-modes 不传，不显示 */
-export type ExtraNavKey = "design";
+export type NavKey = "home" | "agent" | "canvas" | "studio" | "design" | "brand" | "assets";
+/** 只在传了 extraNav 的外壳里出现的导航项(v1.16 Design Studio、v1.12.1 Brand Kit);ai-tools / video-gen-modes 不传，不显示 */
+export type ExtraNavKey = "design" | "brand";
+/** 放在下面一组(和 Assets 一起)的导航项 */
+const BOTTOM: NavKey[] = ["brand", "assets"];
 
 /** 导航项,或一个有页面的工具(TOOLS 的 key) */
 export type NavTarget = NavKey | ToolKey;
@@ -139,6 +141,7 @@ export const NAV: { key: NavKey; label: string; Icon: Icon }[] = [
   { key: "canvas", label: "Canvas", Icon: Frame },
   { key: "studio", label: "3D Studio", Icon: Box },
   { key: "design", label: "Design Studio", Icon: PenTool },
+  { key: "brand", label: "Brand Kit", Icon: Palette },
   { key: "assets", label: "Assets", Icon: FolderOpen },
 ];
 
@@ -300,7 +303,7 @@ export function ProductSidebar({
       </a>
 
       <nav className="mt-5 flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto [scrollbar-width:none]" aria-label="Primary">
-        {NAV.filter((n) => n.key !== "assets" && navVisible(n.key, extraNav)).map(({ key, label, Icon }) => {
+        {NAV.filter((n) => !BOTTOM.includes(n.key) && navVisible(n.key, extraNav)).map(({ key, label, Icon }) => {
           const on = active.nav === key;
           return (
             <button
@@ -366,7 +369,7 @@ export function ProductSidebar({
 
         <div className="mx-2 my-2 h-px shrink-0 bg-[#EDEEF0]" role="separator" />
 
-        {NAV.filter((n) => n.key === "assets").map(({ key, label, Icon }) => {
+        {NAV.filter((n) => BOTTOM.includes(n.key) && navVisible(n.key, extraNav)).map(({ key, label, Icon }) => {
           const on = active.nav === key;
           return (
             <button

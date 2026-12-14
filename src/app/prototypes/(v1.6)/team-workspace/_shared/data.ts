@@ -721,6 +721,7 @@ export type PermissionAreaId =
   | "team"
   | "users"
   | "permissions"
+  | "brand"
   | "credits"
   | "topup"
   | "billing"
@@ -767,6 +768,16 @@ export const PERMISSION_AREAS: PermissionArea[] = [
     levels: ["none", "view", "manage"],
     defaults: { owner: "manage", admin: "manage", finance: "none", member: "none" },
     ownerOnly: ["Changing your own role's row"],
+  },
+  {
+    // v1.12.1 Brand Kit(2026-12-14 Monica 定：加进权限页可调)。
+    // 只管「建 / 改 / 删团队 Kit」;用 Kit 不受这一档限制(No access 的人在 Agent 里仍会自动套用锁定的 Kit)。
+    // 锁定给客户(Enterprise)固定只有 Owner / Admin 能开关，不随这一档放开。
+    id: "brand",
+    title: "Brand Kits",
+    desc: "Create, edit and delete team Brand Kits. Locking a kit to a client stays with Owner and Admins.",
+    levels: ["none", "view", "manage"],
+    defaults: { owner: "manage", admin: "manage", finance: "none", member: "manage" },
   },
   {
     id: "credits",

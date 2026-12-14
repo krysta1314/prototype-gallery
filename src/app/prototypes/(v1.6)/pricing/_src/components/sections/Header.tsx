@@ -20,6 +20,8 @@ interface HeaderProps {
   title?: string;
   /** v1.7 起：副标题与计费切换之间的插槽，营销活动的配图放这里。不传则不渲染 */
   hero?: React.ReactNode;
+  /** 产品里按原因弹 pricing 时覆盖副标题(如 Brand Kit 超出权益)。不传用默认 */
+  subtitle?: string;
 }
 
 /**
@@ -47,6 +49,7 @@ export function Header({
   savingLabel,
   title = 'Choose a plan that fits your needs',
   hero,
+  subtitle,
 }: HeaderProps) {
   const isPaid = role !== 'free';
   const hasGroups = group !== undefined && onGroupChange !== undefined;
@@ -62,7 +65,7 @@ export function Header({
           group === 'business' ? 'max-w-3xl' : 'max-w-2xl'
         }`}
       >
-        {SUBTITLE[group ?? 'individual']}
+        {subtitle ?? SUBTITLE[group ?? 'individual']}
       </p>
       {isPaid && <SubscriptionStatusCard role={role} />}
       {hero}
