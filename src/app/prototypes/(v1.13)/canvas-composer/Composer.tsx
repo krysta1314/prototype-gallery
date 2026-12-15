@@ -10,7 +10,7 @@ import { createPortal } from "react-dom";
 import { ArrowLeftRight, ArrowUp, AudioLines, Check, FastForward, Film, FolderOpen, Loader2, Maximize2, Minimize2, MousePointerClick, Columns2, Paperclip, Scissors, SquarePlay, UsersRound, ChevronLeft, ChevronRight, Search, SlidersHorizontal, Volume2, VolumeX } from "lucide-react";
 import { ModelCard } from "../../(v1.12.2)/feedback-fixes/screens/_model-card";
 import { addable, byId, changeAssets, credits, perSecond, defaultModel, eff, fmtSecs, hasSound, labelled, limitOf, liveRefs, lyricsOf, maxChars, MODE, modelsOf, newDraft, normal, problem, ready, shotsOn, switchMode, switchModel, takesWeb, voicesOf, type Asset, type AssetKind, type AudioType, type Draft, type Kind, type Mode, type Model, type Slot } from "./data";
-import { settingsOf, valueOf, valueText, type Setting } from "./settings";
+import { chipText, isSeg, settingsOf, valueOf, valueText, type Setting } from "./settings";
 import { firstShots, ShotList } from "../../(v1.12)/video-gen-modes/app/components/ShotList";
 import { VoiceModal, type Voice } from "../../(v1.5)/audio-generation/shared";
 import { AddTile, Chip, DurationField, FLOAT, FOCUS, MenuRow, RangeField, Toggle, RatioGrid, ratioCols, RatioIcon, CreditIcon, RefTile, Seg, Thumb, Tip, WebForm, WebTile } from "./parts";
@@ -40,12 +40,12 @@ const EXAMPLES: [string, string][] = [
   ["Brand story", "We started in a small kitchen with one question. What if skincare could be simple again?"],
 ];
 /* 各弹层的宽 */
-const POP: Record<string, number> = { model: 440, size: 388, mode: 330, secs: 320, type: 280, more: 340, set: 260, variant: 220, mention: 240, add: 260, web: 326 };
+const POP: Record<string, number> = { model: 440, size: 388, mode: 330, secs: 320, type: 280, more: 340, set: 260, seg: 320, variant: 220, mention: 240, add: 260, web: 326 };
 /* 按内容算高度,用来决定往下还是往上开 */
 function popH(id: string, m: Model, refs: number, s?: Setting, more = 0) {
   if (id === "model") return 428;
   if (id === "more") return Math.min(340, 12 + more * 44);
-  if (s) return (s.hint ? 40 : 0) + (s.type === "pick" ? 12 + Math.min(8, s.options.length) * 35 : 60);
+  if (s) return (s.hint ? 40 : 0) + (isSeg(s) ? 90 : s.type === "pick" ? 40 + Math.min(8, s.options.length) * 35 : 60);
   if (id === "size") return 24 + (m.ratios.length ? 34 + Math.ceil(m.ratios.length / ratioCols(m.ratios.length)) * 54 : 0) + (m.res.length ? 74 : 0);
   if (id === "mode") return 12 + m.modes.length * 50;
   if (id === "secs") return m.steps ? 88 : m.autoSecs ? 138 : 104;
@@ -152,7 +152,7 @@ export default function Composer({
       y += n.offsetTop;
     }
     const s = setOf(id);
-    const w = POP[s ? "set" : id];
+    const w = POP[s ? (isSeg(s) ? "seg" : "set") : id];
     const h = popH(id, m, tags.length, s, more.length);
     const below = r.offsetHeight - (y + el.offsetHeight) + spaceBelow - 8;
     setPickIdx(0);
@@ -431,7 +431,7 @@ export default function Composer({
         </p>
       ) : null}
 
-      {/* 第 3 排:参数。重要的设置都单独一颗,写出名字和当前值;一行放不下换第二行(2026-12-15 Monica) */}
+      {/* 第 3 排:参数。重要的设置都单独一颗,只写当前值,不写标题(照即梦);一行放不下换第二行(2026-12-15 Monica) */}
       <div className="mt-3 flex items-end gap-2">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-0.5 gap-y-1">
         {kind === "audio" ? <Chip id="type" aria={`Audio type: ${AUDIO[draft.audioType].label}`} icon={<AudioLines size={15} className="shrink-0" />} label={AUDIO[draft.audioType].label} open={chipOn("type")} onClick={(el) => show("type", el)} /> : null}
@@ -458,11 +458,11 @@ export default function Composer({
         {m.variants ? <Chip id="variant" aria="Song or instrumental" label={draft.variant} open={chipOn("variant")} onClick={(el) => show("variant", el)} /> : null}
         {front.map((s) =>
           s.type === "switch" ? (
-            <Tip key={s.key} text={s.hint}>
-              <Chip id={`x:${s.key}`} aria={`${s.label}: ${valueText(draft, s)}`} caret={false} label={s.label} value={valueText(draft, s)} onClick={() => put1(s, !valueOf(draft, s))} />
+            <Tip key={s.key} text={s.hint ?? s.label}>
+              <Chip id={`x:${s.key}`} aria={`${s.label}: ${valueText(draft, s)}`} caret={false} label={chipText(draft, s)} onClick={() => put1(s, !valueOf(draft, s))} />
             </Tip>
           ) : (
-            <Chip key={s.key} id={`x:${s.key}`} aria={`${s.label}: ${valueText(draft, s)}`} label={s.label} value={valueText(draft, s)} open={chipOn(`x:${s.key}`)} onClick={(el) => show(`x:${s.key}`, el)} />
+            <Chip key={s.key} id={`x:${s.key}`} aria={`${s.label}: ${valueText(draft, s)}`} label={chipText(draft, s)} open={chipOn(`x:${s.key}`)} onClick={(el) => show(`x:${s.key}`, el)} />
           ),
         )}
         {more.length ? <Chip id="more" aria="More settings" icon={<SlidersHorizontal size={15} />} label={moreText(draft, more)} open={chipOn("more")} onClick={(el) => show("more", el)} /> : null}
@@ -497,7 +497,7 @@ export default function Composer({
       </div>
 
       {open ? (
-        <div data-pop className={`absolute z-50 rounded-2xl ${FLOAT}`} style={{ left: open.left, width: lib ? 340 : POP[setOf(open.id) ? "set" : open.id], ...(open.up ? { bottom: open.bottom } : { top: open.top }) }}>
+        <div data-pop className={`absolute z-50 rounded-2xl ${FLOAT}`} style={{ left: open.left, width: lib ? 340 : POP[setOf(open.id) ? (isSeg(setOf(open.id)!) ? "seg" : "set") : open.id], ...(open.up ? { bottom: open.bottom } : { top: open.top }) }}>
           {open.id === "model" ? <ModelMenu kind={kind} draft={draft} onPick={pickModel} maxH={open.up ? 372 : Math.min(372, spaceBelow - 70)} up={open.up} /> : null}
           {open.id === "size" ? (
             <div className="space-y-3 p-3">
@@ -592,19 +592,18 @@ const moreText = (d: Draft, list: Setting[]) => {
 /** 单个设置的小弹层:选项列表,或一条滑块 */
 function OneSetting({ s, draft, onChange }: { s: Setting; draft: Draft; onChange: (v: string | number | boolean, done?: boolean) => void }) {
   const v = valueOf(draft, s);
-  const hint = s.hint ? <p className="px-2.5 pt-1.5 pb-1 text-[12px] leading-4 text-[#6F6C6C]">{s.hint}</p> : null;
-  if (s.type === "range")
+  if (s.type === "range" || isSeg(s))
     return (
       <div className="p-3">
         <Field label={s.label}>
-          <RangeField label={s.label} min={s.min} max={s.max} step={s.step} unit={s.unit} value={v as number} onChange={onChange} />
+          {s.type === "range" ? <RangeField label={s.label} min={s.min} max={s.max} step={s.step} unit={s.unit} value={v as number} onChange={onChange} /> : s.type === "pick" ? <Seg label={s.label} value={v as string} onChange={(x) => onChange(x)} items={s.options.map(([o, l]) => ({ v: o, l }))} /> : null}
         </Field>
         {s.hint ? <p className="mt-2 text-[12px] leading-4 text-[#6F6C6C]">{s.hint}</p> : null}
       </div>
     );
   return s.type === "pick" ? (
     <div className="p-1.5">
-      {hint}
+      <p className="px-2.5 pt-1.5 pb-1 text-[12px] font-medium text-[#6F6C6C]">{s.label}</p>
       <div role="menu" aria-label={s.label} className="thin-scroll max-h-[290px] overflow-y-auto">
         {s.options.map(([o, l]) => (
           <MenuRow key={o} label={l} on={o === v} onClick={() => onChange(o, true)} />

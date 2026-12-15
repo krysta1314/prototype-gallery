@@ -1,6 +1,6 @@
 /* 每个模型除了比例 / 清晰度 / 时长 / 声音以外的设置。
    逐个照 UAT 的 get_model 核对(2026-12-15,51 个模型全查):选项、范围、默认值、哪个模式才有,都来自接口。
-   front = 重要,单独一颗按钮,写出名字和当前值;其余收进最后一颗「格式」按钮(2026-12-15 Monica:重要的信息要前置)。 */
+   front = 重要,单独一颗按钮,直接写当前值(chipText);其余收进最后一颗「格式」按钮(2026-12-15 Monica:重要的信息要前置)。 */
 
 import { byId, type Draft } from "./data";
 
@@ -102,3 +102,35 @@ export function valueText(d: Draft, s: Setting): string {
   if (s.type === "switch") return v ? "On" : "Off";
   return `${v}${s.unit ?? ""}`;
 }
+
+/** 按钮上的字:照即梦,不写标题,一句话就看得懂当前值(自动背景 → Auto background);标题只在弹层里出现(2026-12-15 Monica) */
+export function chipText(d: Draft, s: Setting): string {
+  const v = valueOf(d, s);
+  const t = valueText(d, s);
+  const signed = (x: number) => (x > 0 ? `+${x}` : `${x}`);
+  switch (s.key) {
+    case "background": return `${t} background`;
+    case "thinking": return `${t} thinking`;
+    case "reasoning": return `${t} reasoning`;
+    case "quality": return `${t} quality`;
+    case "enhance":
+    case "enhanceExtend": return v === "enabled" ? "Enhance on" : "Enhance off";
+    case "enhanceLevel": return v === "disabled" ? "Enhance off" : `${t} enhance`;
+    case "shots": return v === "off" ? "Multi-shot off" : `${t} shots`;
+    case "speed": return `${t} speed`;
+    case "speechRate": return v === 0 ? "Normal speed" : `${signed(v as number)} speed`;
+    case "pitch": return v === 0 ? "Normal pitch" : `${signed(v as number)} pitch`;
+    case "emotion": return v === "Auto" ? "Auto emotion" : t;
+    case "language": return v === "Auto" ? "Auto language" : t;
+    case "stability": return `${t} stability`;
+    case "similarity": return `${t} similarity`;
+    case "guidance": return `${t} prompt strength`;
+    case "steps": return `${t} steps`;
+    case "influence": return `${t} influence`;
+    case "vocals": return `${t} vocals`;
+    case "instrumental": return v ? "Instrumental" : "With vocals";
+  }
+  return s.type === "switch" ? `${s.label} ${v ? "on" : "off"}` : t;
+}
+/** 选项少:弹层用分段按钮;多:竖排列表 */
+export const isSeg = (s: Setting) => s.type === "pick" && s.options.length <= 4;

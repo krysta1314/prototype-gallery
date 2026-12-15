@@ -27,7 +27,7 @@ export function Tip({ text, children, side = "top" }: { text: ReactNode; childre
 }
 
 /** 底栏按钮:字号和颜色照 UAT 那颗设置按钮,拆成几颗;不要边框(2026-12-15 Monica),悬停浅灰底、打开浅橙底 */
-export function Chip({ id, icon, label, value, caret = true, open, flash, disabled, onClick, aria, className = "" }: { id: string; icon?: ReactNode; label?: ReactNode; value?: string; caret?: boolean; open?: boolean; flash?: boolean; disabled?: boolean; onClick?: (el: HTMLElement) => void; aria: string; className?: string }) {
+export function Chip({ id, icon, label, caret = true, open, flash, disabled, onClick, aria, className = "" }: { id: string; icon?: ReactNode; label?: ReactNode; caret?: boolean; open?: boolean; flash?: boolean; disabled?: boolean; onClick?: (el: HTMLElement) => void; aria: string; className?: string }) {
   return (
     <button
       type="button"
@@ -39,12 +39,7 @@ export function Chip({ id, icon, label, value, caret = true, open, flash, disabl
       className={`inline-flex h-8 shrink-0 items-center justify-center gap-1 rounded-[10px] text-[13px] font-semibold whitespace-nowrap transition-colors duration-150 ${label === undefined ? "w-8" : "px-1.5"} ${open ? "bg-[#FFF4ED] text-[#FF5E1A]" : flash ? "bg-[#FFF1E8] text-[#6A6B7B]" : "text-[#6A6B7B] enabled:hover:bg-[#F4F4F6] enabled:hover:text-[#250B03]"} disabled:cursor-default ${FOCUS} ${className}`}
     >
       {icon}
-      {label !== undefined ? (
-        <span className="truncate">
-          {value === undefined ? label : <span className="font-medium">{label}</span>}
-          {value === undefined ? null : <span className={`ml-1 ${open ? "" : "text-[#250B03]"}`}>{value}</span>}
-        </span>
-      ) : null}
+      {label !== undefined ? <span className="truncate">{label}</span> : null}
       {caret ? <ChevronDown size={14} className={`-mr-0.5 shrink-0 transition-transform duration-150 ${open ? "rotate-180" : ""}`} /> : null}
     </button>
   );
