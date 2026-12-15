@@ -56,6 +56,7 @@ import {
   Video,
   Volume2,
   Clapperboard,
+  Compass,
   ListPlus,
   MicVocal,
   Palette,
@@ -67,7 +68,7 @@ import { COMING_SOON, MODULES, menuAction, moduleOf, type AgentJump, type MenuIt
 export type Icon = ComponentType<LucideProps>;
 
 /** 侧边栏底部(仅 lg+):邀请好友活动卡 + 社媒图标,照真实产品;原型里点了出「Coming soon」 */
-function SidebarPromo({ onNotice }: { onNotice: (text: string) => void }) {
+export function SidebarPromo({ onNotice }: { onNotice: (text: string) => void }) {
   return (
     <div className="mt-3 hidden shrink-0 space-y-3 lg:block">
       <button
@@ -120,15 +121,15 @@ export const ICONS: Record<string, Icon> = {
 };
 
 /** 默认不显示的导航项:外壳传 extraNav 才显示 */
-const EXTRA: NavKey[] = ["design", "brand"];
+const EXTRA: NavKey[] = ["explore", "design", "brand"];
 export const navVisible = (k: NavKey, extra: readonly NavKey[] = []) => !EXTRA.includes(k) || extra.includes(k);
 
 /** 官网首页(2026-11-24 Monica:侧栏的 logo 和 Home 都回官网首页 —— 首页现在在 v1.13 的导航原型里) */
 export const SITE_HOME = "/prototypes/site-nav";
 
-export type NavKey = "home" | "agent" | "canvas" | "studio" | "design" | "brand" | "assets";
+export type NavKey = "home" | "agent" | "explore" | "canvas" | "studio" | "design" | "brand" | "assets";
 /** 只在传了 extraNav 的外壳里出现的导航项(v1.16 Design Studio、v1.12.1 Brand Kit);ai-tools / video-gen-modes 不传，不显示 */
-export type ExtraNavKey = "design" | "brand";
+export type ExtraNavKey = "explore" | "design" | "brand";
 /** 放在下面一组(和 Assets 一起)的导航项 */
 const BOTTOM: NavKey[] = ["brand", "assets"];
 
@@ -137,7 +138,9 @@ export type NavTarget = NavKey | ToolKey;
 
 export const NAV: { key: NavKey; label: string; Icon: Icon }[] = [
   { key: "home", label: "Home", Icon: House },
-  { key: "agent", label: "Marketing Agent", Icon: Sparkles },
+  { key: "agent", label: "Super Agent", Icon: Sparkles },
+  /* v1.12.1 Super Agent 技能广场(照即梦「探索 › 技能」);只在传了 extraNav 的外壳里出现 */
+  { key: "explore", label: "Explore", Icon: Compass },
   { key: "canvas", label: "Canvas", Icon: Frame },
   { key: "studio", label: "3D Studio", Icon: Box },
   { key: "design", label: "Design Studio", Icon: PenTool },

@@ -1282,7 +1282,7 @@ function MegaPanel({
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 const GUTTER = 12;
 
-function DesktopMenu({ mark, onLink, compact, dim = false, dark = false }: { mark: boolean; onLink: OnLink; compact: boolean; dim?: boolean; dark?: boolean }) {
+function DesktopMenu({ mark, onLink, compact, dim = false, dark = false, menu = HEADER }: { mark: boolean; onLink: OnLink; compact: boolean; dim?: boolean; dark?: boolean; menu?: TopItem[] }) {
   const [open, setOpen] = useState<string | null>(null);
   const [hot, setHot] = useState<string | null>(null);
   const [box, setBox] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
@@ -1299,7 +1299,7 @@ function DesktopMenu({ mark, onLink, compact, dim = false, dark = false }: { mar
   const wrapRef = useRef<HTMLDivElement>(null);
   const triggers = useRef<Record<string, HTMLLIElement | null>>({});
   const panels = useRef<Record<string, HTMLDivElement | null>>({});
-  const items = HEADER.filter((i) => i.groups || i.tiles);
+  const items = menu.filter((i) => i.groups || i.tiles);
   const openIdx = items.findIndex((i) => i.label === open);
 
   const cancel = () => window.clearTimeout(timer.current);
@@ -1398,7 +1398,7 @@ function DesktopMenu({ mark, onLink, compact, dim = false, dark = false }: { mar
             transition: pill ? t("left, width, opacity", 280) : t("opacity", 180),
           }}
         />
-        {HEADER.map((item) => {
+        {menu.map((item) => {
           const has = !!(item.groups || item.tiles);
           const active = open === item.label;
           return (
@@ -1502,7 +1502,7 @@ function DesktopMenu({ mark, onLink, compact, dim = false, dark = false }: { mar
 
 /* ───────── 手机 / 平板:抽屉 + 手风琴 ───────── */
 
-function MobileDrawer({ open, onClose, mark, onLink, footer }: { open: boolean; onClose: () => void; mark: boolean; onLink: OnLink; footer?: ReactNode }) {
+function MobileDrawer({ open, onClose, mark, onLink, footer, menu = HEADER }: { open: boolean; onClose: () => void; mark: boolean; onLink: OnLink; footer?: ReactNode; menu?: TopItem[] }) {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
@@ -1525,7 +1525,7 @@ function MobileDrawer({ open, onClose, mark, onLink, footer }: { open: boolean; 
           </button>
         </div>
         <nav aria-label="Main" className="min-h-0 flex-1 overflow-y-auto px-2 py-2">
-          {HEADER.map((item) =>
+          {menu.map((item) =>
             item.groups || item.tiles ? (
               <details key={item.label} className="group border-b border-[#f1f1f4] last:border-0">
                 <summary className="flex h-12 cursor-pointer list-none items-center justify-between rounded-xl px-3 text-[15px] font-bold text-[#1a1a2e] [&::-webkit-details-marker]:hidden">
@@ -1612,7 +1612,7 @@ function MobileDrawer({ open, onClose, mark, onLink, footer }: { open: boolean; 
 const ctaBtn =
   "inline-flex h-10 items-center whitespace-nowrap rounded-xl bg-gradient-to-r from-[#FFA73C] to-[#FF5255] px-4 text-[14px] font-bold text-white shadow-[0_8px_22px_rgba(255,82,85,0.26)] transition hover:brightness-105";
 
-export function SiteNavHeader({ mark, onLink, onAuth, overlay = false, glass = false, account }: { mark: boolean; onLink: OnLink; onAuth: (what: "login" | "signup") => void; overlay?: boolean; /** 透明顶栏(首页,Monica 2026-11-24):没有底色、没有分界线，内容从下面透过去;只加一层向下渐隐的柔化，保证菜单字看得清 */ glass?: boolean; /** 已登录时顶栏右侧的账号区(Invite / 积分 / 礼物 / 帮助 / 头像)。传了就替换掉 Sign Up */ account?: ReactNode }) {
+export function SiteNavHeader({ mark, onLink, onAuth, overlay = false, glass = false, account, menu }: { /** 换掉菜单数据(v1.13.1 Super Agent Studios 用，加了新工作室);不传就是 HEADER */ menu?: TopItem[]; mark: boolean; onLink: OnLink; onAuth: (what: "login" | "signup") => void; overlay?: boolean; /** 透明顶栏(首页,Monica 2026-11-24):没有底色、没有分界线，内容从下面透过去;只加一层向下渐隐的柔化，保证菜单字看得清 */ glass?: boolean; /** 已登录时顶栏右侧的账号区(Invite / 积分 / 礼物 / 帮助 / 头像)。传了就替换掉 Sign Up */ account?: ReactNode }) {
   const [drawer, setDrawer] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   /* 2026-11-19 Monica:落地页(黑色首屏)顶部 Header 透明、字变白;往下滚动后变回白底黑字 */
@@ -1644,7 +1644,7 @@ export function SiteNavHeader({ mark, onLink, onAuth, overlay = false, glass = f
           <img src={LOGO} alt="" className="size-8" />
           <span className={`whitespace-nowrap text-[18px] font-extrabold tracking-tight transition-colors duration-300 ${clear ? "text-white" : "text-[#240A03]"}`}>BuzzVideo AI</span>
         </NavA>
-        <DesktopMenu mark={mark} onLink={onLink} compact={false} dim dark={clear} />
+        <DesktopMenu mark={mark} onLink={onLink} compact={false} dim dark={clear} menu={menu} />
         <div className={`col-start-3 flex items-center justify-end gap-1.5 ${account ? "ml-auto" : ""}`}>
           <div className={account ? "flex items-center" : "hidden items-center gap-1.5 sm:flex"}>{auth}</div>
           <button
@@ -1663,6 +1663,7 @@ export function SiteNavHeader({ mark, onLink, onAuth, overlay = false, glass = f
         onClose={() => setDrawer(false)}
         mark={mark}
         onLink={onLink}
+        menu={menu}
         footer={account ? undefined : <div className="[&>button]:w-full [&>button]:justify-center">{auth}</div>}
       />
     </>

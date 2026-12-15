@@ -9,7 +9,7 @@
 
 import { useCallback, useState } from "react";
 import { menuAction } from "@/app/prototypes/(v1.12)/ai-tools/app/sidebarMenus";
-import { ProductApp as ToolsShell, type ProductView } from "@/app/prototypes/(v1.12)/ai-tools/app/ProductApp";
+import { ProductApp as ToolsShell, type ProductView, type ShellChrome } from "@/app/prototypes/(v1.12)/ai-tools/app/ProductApp";
 import type { ToolsApi } from "@/app/prototypes/(v1.12)/ai-tools/app/tools/api";
 import { createFixtureApi } from "@/app/prototypes/(v1.12)/ai-tools/app/fixture";
 import type { UpscaleApi } from "@/app/prototypes/(v1.12)/ai-tools/app/api";
@@ -43,7 +43,10 @@ export function ProductApp({
   toolsApi,
   persist = false,
   upscaleApi,
+  chrome,
 }: {
+  /** 外层自带侧边栏(v1.13.1 Super Agent Studios);不传 = 原样 */
+  chrome?: ShellChrome;
   onCanvas: () => void;
   /** 打开时直接切到某个模型 + 模式(开发原型的 ?model=&mode=,思维导图「看 UI」用) */
   initialStart?: { model?: ModelKey; mode?: ModeKey; type?: CreationType; imageModel?: string; audioModel?: string; prompt?: string };
@@ -76,6 +79,7 @@ export function ProductApp({
       <ToolsShell
         /* 带着 Image / Audio / Music / SFX / Marketing 这些类型进来 = 在 Marketing Agent 这一页，侧栏高亮它而不是 Home(Home 是 Video Gen) */
         initialHomeNav={initialStart?.type && initialStart.type !== "video" ? "agent" : "home"}
+        chrome={chrome}
         api={api}
         toolsApi={toolsApi}
         initialView={initialView}
@@ -114,6 +118,7 @@ export function ProductApp({
                 generateMs={generateMs}
                 onMenu={onMenu}
                 onInvite={onInvite}
+                onAgentCreate={chrome?.onAgentCreate}
               />
             </div>
           );

@@ -29,10 +29,10 @@ const ICON_ROOT = "/prototypes/marketing-agent/composer-icons";
 /** 三种创作模式:标题(渐变部分 + 两行标语,Monica 定稿原文)、图标、模型标、下方工具卡片的类别、Create 的 toast */
 export const AGENT_MODES: Record<AgentMode, { label: string; hero: [string, string]; icon: string; model?: string; cards?: "Image" | "Video"; notBuilt: string }> = {
   marketing: {
-    label: "Marketing Agent",
+    label: "Super Agent",
     hero: ["Your ideas,", "campaign-ready in seconds"],
     icon: `${ICON_ROOT}/marketing-agent.svg`,
-    notBuilt: "Marketing Agent chat isn't part of this prototype.",
+    notBuilt: "Super Agent chat isn't part of this prototype.",
   },
   image: {
     label: "Image Gen",

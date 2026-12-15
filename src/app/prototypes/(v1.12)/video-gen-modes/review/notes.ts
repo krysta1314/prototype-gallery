@@ -10,13 +10,13 @@ export const NOTES: Record<ReviewView, NoteSection[]> = {
   home: [
     {
       title: "Creation type 与两种入口",
-      what: "首页输入框底栏的「Creation type」下拉有 Marketing Agent / Image Gen / Video Gen / Voiceover / Music / Sound Effects 六种(2026-11-18 原 Audio Gen 拆成后三种);右侧说明(图标块 + 描述 + Key features + How to use)照线上原文，Voiceover 用线上 Audio Gen 的说明，Music / Sound Effects 同一口吻。本需求只动其中两种：选 Video Gen 时输入框变成「先选模型、再选模式」的视频输入框;选 Marketing Agent 时输入框不加模式控件，由 agent 自己判断用哪个模式。",
+      what: "首页输入框底栏的「Creation type」下拉有 Super Agent / Image Gen / Video Gen / Voiceover / Music / Sound Effects 六种(2026-11-18 原 Audio Gen 拆成后三种);右侧说明(图标块 + 描述 + Key features + How to use)照线上原文，Voiceover 用线上 Audio Gen 的说明，Music / Sound Effects 同一口吻。本需求只动其中两种：选 Video Gen 时输入框变成「先选模型、再选模式」的视频输入框;选 Super Agent 时输入框不加模式控件，由 agent 自己判断用哪个模式。",
       rules: [
-        "Image Gen(2026-11-05 加):输入框照真实产品——左上「+」上传参考图，提示词，底栏 Image Gen / 图片模型(GPT-image-2 默认，另有 GPT Image 2.6 Flare、GPT Image 2.6 Sunburst(2026-11-09 加)、GPT Image 2.5 Sunburst、Nano Banana 2、Seedream 5.0 Pro)/ 条数 / 积分 / Create;点 Create 只弹 toast。侧边栏 Image 里带「✦ Agent」标签的项(Text to Image、Image Edit、Remove Background、Product Photography、Relight、Image Face Swap)都进 Image Gen 并预填提示词，选中第一个 [占位];侧边栏亮 Home。视频类进 Video Gen,音频类(Background Music、Sound Effects)仍进 Marketing Agent。",
-        "首页大标题跟着 Creation type 换(2026-11-05 定稿):Marketing Agent「Your ideas, / campaign-ready in seconds」;Image Gen「Ad-ready product shots, / no photoshoot needed」;Video Gen「Ad-ready video clips, / with sound, from one prompt」;Voiceover「Natural voiceovers, / no recording studio needed」;Music「Background music for every ad, / in any mood or genre」;Sound Effects「Whooshes, clicks and ambience, / ready in seconds」(2026-11-18 由 Audio Gen 拆出)。(Audio Gen 本原型没做，只出 toast)",
+        "Image Gen(2026-11-05 加):输入框照真实产品——左上「+」上传参考图，提示词，底栏 Image Gen / 图片模型(GPT-image-2 默认，另有 GPT Image 2.6 Flare、GPT Image 2.6 Sunburst(2026-11-09 加)、GPT Image 2.5 Sunburst、Nano Banana 2、Seedream 5.0 Pro)/ 条数 / 积分 / Create;点 Create 只弹 toast。侧边栏 Image 里带「✦ Agent」标签的项(Text to Image、Image Edit、Remove Background、Product Photography、Relight、Image Face Swap)都进 Image Gen 并预填提示词，选中第一个 [占位];侧边栏亮 Home。视频类进 Video Gen,音频类(Background Music、Sound Effects)仍进 Super Agent。",
+        "首页大标题跟着 Creation type 换(2026-11-05 定稿):Super Agent「One box for every ad, / campaign-ready in seconds」;Image Gen「Ad-ready product shots, / no photoshoot needed」;Video Gen「Ad-ready video clips, / with sound, from one prompt」;Voiceover「Natural voiceovers, / no recording studio needed」;Music「Background music for every ad, / in any mood or genre」;Sound Effects「Whooshes, clicks and ambience, / ready in seconds」(2026-11-18 由 Audio Gen 拆出)。(Audio Gen 本原型没做，只出 toast)",
         "打开下拉 → 左列四种类型，悬停哪种右侧就讲哪种(介绍 / Key features / How to use),照真实产品。",
         "本原型默认停在 Video Gen;Image Gen、Audio Gen 不在本需求范围，选了出 toast「Coming soon in this prototype」(原型行为)。",
-        "标题跟着类型换(产品定稿文案):Marketing Agent 是「Marketing Agent: Your ideas, campaign-ready in seconds」;Image Gen 是「Image Gen: Ad-ready product shots, no photoshoot needed」;Video Gen 是「Video Gen: Ad-ready video clips, with sound, from one prompt」。",
+        "标题跟着类型换(产品定稿文案):Super Agent 是「Super Agent: One box for every ad, campaign-ready in seconds」;Image Gen 是「Image Gen: Ad-ready product shots, no photoshoot needed」;Video Gen 是「Video Gen: Ad-ready video clips, with sound, from one prompt」。",
       ],
     },
     {
@@ -95,17 +95,17 @@ export const NOTES: Record<ReviewView, NoteSection[]> = {
     },
     {
       title: "侧边栏工具(ai-tools 并入)",
-      what: "侧边栏 Image / Video / Audio / Avatar 和 ai-tools 原型是同一套，工具页(Upscale Image,以及 2026-11-05 拆出来的 Motion Control、Video Character Swap、3D to Video、Lip Sync、Talking Avatar、Voice Clone)都能在这里打开，积分余额共用;Image 菜单除 Upscale Image 外都走 Agent:Resize & Expand、Product Photography、Remove Object 进 Marketing Agent,其余进首页 Image Gen,都预填简短提示词。",
+      what: "侧边栏 Image / Video / Audio / Avatar 和 ai-tools 原型是同一套，工具页(Upscale Image,以及 2026-11-05 拆出来的 Motion Control、Video Character Swap、3D to Video、Lip Sync、Talking Avatar、Voice Clone)都能在这里打开，积分余额共用;Image 菜单除 Upscale Image 外都走 Agent:Resize & Expand、Product Photography、Remove Object 进 Super Agent,其余进首页 Image Gen,都预填简短提示词。",
       rules: [
-        "加工类菜单项直接打开工具页(2026-11-05 从 Video Gen 模式拆出):Video › Motion Control、Video Character Swap、Insert Shot、3D to Video(Video Relight 2026-11-06 删除);Avatar › Lip Sync、Talking Avatar。Audio 菜单 4 项(含 Voice Clone)2026-11-06 起都进首页 Audio Gen,Voice Enhancer 菜单项 2026-11-06 删除。Video Reframe / Video Resize 2026-11-05 不做页面，走 Marketing Agent(agent 用 MiniMax H3 Max reframe-video)。",
+        "加工类菜单项直接打开工具页(2026-11-05 从 Video Gen 模式拆出):Video › Motion Control、Video Character Swap、Insert Shot、3D to Video(Video Relight 2026-11-06 删除);Avatar › Lip Sync、Talking Avatar。Audio 菜单 4 项(含 Voice Clone)2026-11-06 起都进首页 Audio Gen,Voice Enhancer 菜单项 2026-11-06 删除。Video Reframe / Video Resize 2026-11-05 不做页面，走 Super Agent(agent 用 MiniMax H3 Max reframe-video)。",
         "生成类专项能力的菜单项回到首页 Video Gen,直接切到 MiniMax H3 Max 的对应模式，顶部 toast 写「Camera Control on MiniMax H3 Max」:Video › Camera Control →「Camera Control」。",
-        "通用模型的菜单项(Image to Video、Text to Video、URL to Video 等)照 ai-tools:回首页并预填提示词，视频类进 Video Gen,其余进 Marketing Agent。",
+        "通用模型的菜单项(Image to Video、Text to Video、URL to Video 等)照 ai-tools:回首页并预填提示词，视频类进 Video Gen,其余进 Super Agent。",
         "Video › Live Director 2026-11-05 删除(先不上),菜单里也去掉了。",
       ],
     },
     {
-      title: "Marketing Agent:agent 自己选模式",
-      what: "Marketing Agent 的输入框照现在(左边灰色「+」上传格;底栏 Manual、Web Explore、LLM 切换),不加模型 / 模式控件。点「Create」后进入对话:agent 先回一张「Video plan」卡，写明用哪个模型、哪个模式和理由，然后开始生成(顶部 toast「Your video is generating」;生成中和结果不在本需求范围，原型不演示)。",
+      title: "Super Agent:agent 自己选模式",
+      what: "Super Agent 的输入框照现在(左边灰色「+」上传格;底栏 Manual、Web Explore、LLM 切换),不加模型 / 模式控件。点「Create」后进入对话:agent 先回一张「Video plan」卡，写明用哪个模型、哪个模式和理由，然后开始生成(顶部 toast「Your video is generating」;生成中和结果不在本需求范围，原型不演示)。",
       rules: [
         "模式判断(原型里用关键词 + 素材类型演示，真实产品由 agent 判断):有视频 + edit / replace / remove 一类说法 →「Edit Video」;有视频 + extend / continue →「Extend Video」;2 张图 + from…to / transform / turn into →「First & Last Frame」(第一张首帧、第二张尾帧);1 张图 + animate / bring to life →「First & Last Frame」(只放首帧);其他 →「Omni Reference」(所有文件当参考)。",
         "模型：默认 Seedance 2.5;Seedance 2.5 不支持这个模式就换第一个支持的(「Keyframes」→ Kling 4.0,「Camera Control」→ MiniMax H3 Max)。",

@@ -55,6 +55,9 @@ export type HomeContext = {
   onInvite: () => void;
 };
 
+/** 外层自带侧边栏时传(v1.13.1 Super Agent Studios):换掉侧边栏和手机抽屉，积分用外层的并回报变化。不传 = 原样 */
+export type ShellChrome = { sidebar: ReactNode; onMenu: () => void; credits: number; onCredits: (n: number) => void; /** Super Agent 输入框点 Create 交给外层(不传 = 原来的演示对话) */ onAgentCreate?: (prompt: string, files: { kind: string; name: string }[]) => void };
+
 export function ProductApp({
   api,
   toolsApi,
@@ -69,7 +72,9 @@ export function ProductApp({
   fill = false,
   extraNav,
   balance: balanceProp,
+  chrome,
 }: {
+  chrome?: ShellChrome;
   /** 外层管余额时传进来(v1.16 Design Studio:编辑器里扣的积分同步到顶栏);不传 = 外壳自己管 */
   balance?: number;
   /** 额外显示的侧边栏导航项(v1.16 Design Studio 传 ["design"]);点了只回到首页这一层，由 onNavigate 的外层接管显示 */
@@ -111,7 +116,7 @@ export function ProductApp({
   const [jump, setJump] = useState<(AgentJump & { id: string }) | null>(null);
   const [toast, setToast] = useState<TopToastData | null>(null);
   /* 钱包:所有页面同一个余额。ref 是同步的最新值,charge 要当场判断够不够 */
-  const [balance, setBalanceState] = useState(() => initialState().balance);
+  const [balance, setBalanceState] = useState(() => chrome?.credits ?? initialState().balance);
   const balanceRef = useRef(balance);
   const setBalance = useCallback((n: number) => {
     balanceRef.current = n;
@@ -140,34 +145,44 @@ export function ProductApp({
   );
   /* 手机宽度的侧边栏抽屉(顶栏菜单按钮打开) */
   const [drawer, setDrawer] = useState(false);
-  const openDrawer = useCallback(() => setDrawer(true), []);
+  const chromeMenu = chrome?.onMenu;
+  const openDrawer = useCallback(() => (chromeMenu ? chromeMenu() : setDrawer(true)), [chromeMenu]);
+  const chromeCredits = useRef(chrome?.onCredits);
+  useEffect(() => {
+    chromeCredits.current = chrome?.onCredits;
+  });
+  useEffect(() => {
+    chromeCredits.current?.(balance);
+  }, [balance]);
   const closeDrawer = useCallback(() => setDrawer(false), []);
 
   const notify: Notify = useCallback((text, kind = "info", retry) => setToast({ id: newId(), text, kind, retry }), []);
   /* 右上角切工作区(2026-11-06):每个工作区一份积分余额，切走时记下当前的，切过去换成那边的 */
   const balancesRef = useRef<Record<string, number>>({});
   const ws = useWorkspace();
+  /* 外层管积分时(chrome),切工作区不换余额 */
+  const ownCredits = !chrome;
   const [seenWs, setSeenWs] = useState<string[]>([]);
   /* 刷新后停在团队工作区：开场把余额换成那个工作区的 */
   useEffect(() => {
     const id = currentWorkspaceId();
-    if (id === PERSONAL_ID) return;
+    if (id === PERSONAL_ID || !ownCredits) return;
     let live = true;
     void Promise.resolve().then(() => live && setBalance(WORKSPACE_CREDITS[id] ?? DEFAULT_CREDITS));
     return () => {
       live = false;
     };
-  }, [setBalance]);
+  }, [setBalance, ownCredits]);
   useEffect(
     () =>
       onWorkspaceChange((next, prev) => {
         setSeenWs((s) => [...new Set([...s, prev, next])]);
         balancesRef.current[prev] = balanceRef.current;
-        setBalance(balancesRef.current[next] ?? WORKSPACE_CREDITS[next] ?? DEFAULT_CREDITS);
+        if (ownCredits) setBalance(balancesRef.current[next] ?? WORKSPACE_CREDITS[next] ?? DEFAULT_CREDITS);
         const ws = workspaceOf(next);
         notify(ws.personal ? "Switched to your personal account" : `Switched to ${ws.name}`, "success");
       }),
-    [notify, setBalance],
+    [notify, setBalance, ownCredits],
   );
   /* Voice Clone 做出来的音色：Lip Sync 的音色下拉里能选(「Use in Lip Sync」带过去并预选) */
   const [myVoices, setMyVoices] = useState<MyVoice[]>([]);
@@ -224,7 +239,7 @@ export function ProductApp({
   return (
     /* 版式照真实产品(buzzvideo.ai 1760 宽实测):浅灰底 + 左侧边栏,页面内容放在内缩 8px 的白色圆角面板里 */
     <div className={`relative flex ${fill ? "h-full" : "h-dvh"} overflow-hidden bg-[#FAFBFC]`} style={{ fontFamily: APPLE_FONT }}>
-      <ProductSidebar extraNav={extraNav} active={active} onNav={nav} onAgent={toAgent} onNotice={notify} onItem={itemHandler} />
+      {chrome?.sidebar ?? <ProductSidebar extraNav={extraNav} active={active} onNav={nav} onAgent={toAgent} onNotice={notify} onItem={itemHandler} />}
       <main className="relative min-w-0 flex-1 overflow-hidden bg-white shadow-[0_1px_3px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.03)] md:m-2 md:rounded-2xl">
         <div className={view === "home" ? "flex h-full min-w-0" : "hidden"}>
           {renderHome ? (

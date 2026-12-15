@@ -849,7 +849,10 @@ export function HomepageContent({
   happyWan = false,
   promoUserState = "logged-out",
   promoOfferPreviewState = "countdown",
+  studios,
 }: {
+  /** v1.13.1:入口卡片下面插一块 Studios(不传就没有) */
+  studios?: React.ReactNode;
   embedded?: boolean;
   /** 用线上首页现在的内容(顶部轮播、入口卡片、Models 列表、作品分类),并去掉旧 Footer */
   live?: boolean;
@@ -1029,6 +1032,7 @@ export function HomepageContent({
         </div>
       </section>
 
+      {studios}
       {happyWan && <HappyWanShowcase />}
 
       <section className="px-3 py-4 sm:px-5 sm:py-6 lg:px-6">

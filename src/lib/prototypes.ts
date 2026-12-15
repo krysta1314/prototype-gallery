@@ -14,6 +14,7 @@ export type Version =
   | "v1.12.1"
   | "v1.12.2"
   | "v1.13"
+  | "v1.13.1"
   | "v1.14"
   | "v1.15"
   | "v1.16"
@@ -38,6 +39,7 @@ export const VERSIONS: Version[] = [
   "v1.12.1",
   "v1.12.2",
   "v1.13",
+  "v1.13.1",
   "v1.14",
   "v1.15",
   "v1.16",
@@ -50,12 +52,12 @@ export const VERSIONS: Version[] = [
 ];
 
 /**
- * 已上线:v1.2–v1.11 这几版已经发布(v1.7–v1.9 于 2026-10-21、v1.11 于 2026-11-24 收进来),收进一个二级分组,
- * 一级筛选栏只留在做的版本(v1.12+)、专题与归档,不然横排会越来越长。
+ * 已上线:v1.2–v1.12 这几版已经发布(v1.7–v1.9 于 2026-10-21、v1.11 于 2026-11-24、v1.12 于 2026-12-15 收进来),收进一个二级分组,
+ * 一级筛选栏只留在做的版本(v1.12.1+)、专题与归档,不然横排会越来越长。
  * 注意这里不改各原型的 `version` 字段 —— 版本号本身还要用来定位需求,
  * 只是在画廊上多加一层归拢。
  */
-export const SHIPPED_VERSIONS: Version[] = ["v1.2", "v1.3", "v1.4", "v1.5", "v1.6", "v1.7", "v1.8", "v1.9", "v1.10", "v1.11"];
+export const SHIPPED_VERSIONS: Version[] = ["v1.2", "v1.3", "v1.4", "v1.5", "v1.6", "v1.7", "v1.8", "v1.9", "v1.10", "v1.11", "v1.12"];
 
 /** APP 平台自己的版本线(不跟网页版 v1.x 走):MVP → P1 → P2 */
 export const APP_VERSIONS: Version[] = ["APP MVP"];
@@ -102,6 +104,15 @@ export type Prototype = {
 
 export const PROTOTYPES: Prototype[] = [
   {
+    slug: "super-agent-studios",
+    title: "Super Agent Studios · 营销 / 动效 / 混合剪辑",
+    desc: "四条需求合成一个原型：首页 Studios 和自动分流（#104）、Marketing Studio（#107）、Motion Studio（#108）、Hybrid Reel 剪辑模板（#109）。都是先看方案和价格，批准后才扣积分，任何方案可以打开成 Canvas。",
+    date: "2026-12-15",
+    href: "/prototypes/super-agent-studios",
+    version: "v1.13.1",
+    review: true,
+  },
+  {
     slug: "canvas-composer",
     title: "画布输入框改版",
     desc: "以 UAT 现有输入框为底，照即梦改参数区：去掉 Model Settings 大弹层，模型、模式、比例和清晰度、时长、声音各一个按钮，各开各的小弹层；输入框固定在节点下方，放不下时画布自动上移。视频、图片、音频节点共用一套，模型和参数用 UAT 现有的 51 个。含参考超限、积分不够、换模型自动调整等异常，附 UAT 与即梦对照。整屏可操作版在 /prototypes/canvas-composer/app。",
@@ -109,6 +120,14 @@ export const PROTOTYPES: Prototype[] = [
     href: "/prototypes/canvas-composer",
     version: "v1.13",
     review: true,
+  },
+  {
+    slug: "super-agent-skills",
+    title: "Super Agent · Skills 技能广场",
+    desc: "照即梦「探索 › 技能」做的技能广场：9 个分类(按 Dreamina / Higgsfield / OpenArt 竞品调研定)、All / Team 切换、卡片、详情弹窗(需要提供什么 / 怎么做 / 规则)。收录 128 个可配置的 Skill，来自三个来源：同事在 Notion「Skill 收集」和 Google Doc 里交的 17 个(Ruby、Tinnie、Fox、Brenda，已去掉客户品牌)、即梦技能广场 690 个里改编给美英市场的 82 个、GitHub 热门开源 skill 29 个。右下角演示面板可按来源筛选，详情里有来源和配置状态。",
+    date: "2026-12-15",
+    href: "/prototypes/super-agent-skills",
+    version: "v1.12.1",
   },
   {
     slug: "super-agent-brand-kit",
@@ -144,6 +163,14 @@ export const PROTOTYPES: Prototype[] = [
     date: "2026-12-02",
     href: "/prototypes/material-library",
     version: "素材库",
+  },
+  {
+    slug: "model-kling-4-5",
+    title: "模型落地页 · Kling 4.5",
+    desc: "快手新视频模型 Kling 4.5 的官网落地页(/kling-4-5),接在官网模型页模板里。照 Higgsfield 的 Kling 4.5 页做全动画方向，再加一组照真实在投广告写的 Gen Z 广告。首屏、示例、三步用法、五条能力(45 秒完整故事 / 首尾帧 / 480p 草稿转 1080p / 一镜到底运镜 / 角色对白带声音)、四种动画用途、参数表、FAQ 和 SEO / GEO 结构化数据。19 条视频都用 Kling 4.5 生成，直接放 1080p 原片。参数按 fal 的 Kling 4.5 Preview 接口写，上线后按 dev 后台再核一次。",
+    date: "2026-12-15",
+    href: "/prototypes/site/kling-4-5",
+    version: "v1.12.1",
   },
   {
     slug: "model-nano-banana-3",

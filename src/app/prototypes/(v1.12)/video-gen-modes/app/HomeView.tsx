@@ -33,7 +33,8 @@ const agentCta =
 
 /* 标题跟着创作模式换(2026-11-05:Image Gen / Audio Gen 的标题 Monica 定稿) */
 const HEADLINE: Record<CreationType, [string, string, string]> = {
-  marketing: ["Marketing Agent:", "Your ideas,", "campaign-ready in seconds"],
+  /* 2026-12-15 Monica:Marketing Agent 改名 Super Agent,标题换成她定的这句 */
+  marketing: ["Super Agent:", "One box for every ad,", "campaign-ready in seconds"],
   image: ["Image Gen:", "Ad-ready product shots,", "no photoshoot needed"],
   video: ["Video Gen:", "Ad-ready video clips,", "with sound, from one prompt"],
   /* 2026-11-18 Audio Gen 拆成三种 */
@@ -52,6 +53,7 @@ export function HomeView({
   start,
   onMenu,
   onInvite,
+  onAgentCreate,
   onImageCreate,
   imageResults,
   aboveComposer,
@@ -76,6 +78,8 @@ export function HomeView({
   /** 窄屏打开侧边栏抽屉(外壳给) */
   onMenu?: () => void;
   onInvite?: () => void;
+  /** Super Agent 点 Create 交给外层(v1.13.1);不传 = 原来的演示对话 */
+  onAgentCreate?: (prompt: string, files: Asset[]) => void;
 }) {
   const applyStart = (c: ComposerState, st: NonNullable<typeof start>) => {
     if (st.model) c = selectModel(c, st.model).state;
@@ -129,6 +133,7 @@ export function HomeView({
   const createVideo = () => notify(composer.count > 1 ? `${composer.count} videos are generating` : "Your video is generating");
 
   const createAgent = () => {
+    if (onAgentCreate) return onAgentCreate(agentPrompt.trim(), agentFiles);
     const { state, reason } = planFromChat(agentPrompt.trim(), agentFiles);
     const v = validate(state, { inUK });
     const ok = v.ok;
@@ -232,7 +237,7 @@ export function HomeView({
                         onChange={(e) => setAgentPrompt(e.target.value)}
                         aria-label="Prompt"
                         rows={4}
-                        placeholder="Describe your idea, campaign with marketing agent. Use @ to reference uploaded files."
+                        placeholder="Describe your idea, campaign with Super Agent. Use @ to reference uploaded files."
                         className="min-w-0 flex-1 resize-none bg-transparent px-1 text-[15px] leading-relaxed text-[#1a1a2e] outline-none placeholder:text-[#a5a6b6]"
                       />
                     </div>

@@ -96,7 +96,7 @@ describe("review notes", () => {
     expect(sidebar).toContain("Voiceover / Music / Sound Effects");
     expect(titles).not.toContain("Product Avatar 工具页");
     expect(titles).not.toContain("Custom Avatar 工具页");
-    expect(sidebar).toContain("Avatar › UGC Avatar、Product Avatar(→ Marketing Agent");
+    expect(sidebar).toContain("Avatar › UGC Avatar、Product Avatar(→ Super Agent");
   });
 
   it("home notes state the routing rule and list every agent-jump item", () => {
@@ -104,6 +104,6 @@ describe("review notes", () => {
     expect(sidebar).toContain("有专门模型的工具做成独立工具页");
     for (const t of ["Text to Image", "Image Edit", "Product Photography", "Relight", "Image Face Swap", "Image to Video", "Text to Video", "URL to Video", "Video Edit", "Background Music", "Sound Effects"])
       expect(sidebar, t).toContain(t);
-    expect(NOTES.home.map((n) => n.title)).toContain("从菜单跳 Marketing Agent");
+    expect(NOTES.home.map((n) => n.title)).toContain("从菜单跳 Super Agent");
   });
 });

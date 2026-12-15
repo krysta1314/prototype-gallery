@@ -544,7 +544,7 @@ export function BkComposer({ text, chip, popover, refs, onCreate }: { text?: str
         </span>
         <span className={`${PILL} border-[#ececf1] text-[#ff5e1a]`}>
           <Sparkles size={15} />
-          Marketing Agent
+          Super Agent
           <ChevronDown size={14} />
         </span>
         <span className={`${PILL} border-[#ececf1] text-[#6a6b7b]`}>

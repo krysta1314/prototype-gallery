@@ -15,7 +15,7 @@ const TYPES: { id: CreationType; label: string; icon?: string; Icon?: LucideIcon
      Voiceover 用线上 Audio Gen 的描述，Music / Sound Effects 照同一口吻写 */
   {
     id: "marketing",
-    label: "Marketing Agent",
+    label: "Super Agent",
     icon: `${ICON}/marketing-agent.svg`,
     description: "AI marketing expert — marketing strategy, ad copy, and creatives in one.",
     features: [
