@@ -44,8 +44,8 @@ const POP: Record<string, number> = { model: 440, size: 388, mode: 330, secs: 32
 /* 按内容算高度,用来决定往下还是往上开 */
 function popH(id: string, m: Model, refs: number, s?: Setting, more = 0) {
   if (id === "model") return 428;
-  if (id === "more") return Math.min(340, 12 + more * 44);
-  if (s) return (s.hint ? 40 : 0) + (isSeg(s) ? 90 : s.type === "pick" ? 40 + Math.min(8, s.options.length) * 35 : 60);
+  if (id === "more") return more === 1 ? 90 : Math.min(372, 12 + more * 40);
+  if (s) return isSeg(s) ? 90 : s.type === "pick" ? 40 + Math.min(8, s.options.length) * 35 : 70;
   if (id === "size") return 24 + (m.ratios.length ? 34 + Math.ceil(m.ratios.length / ratioCols(m.ratios.length)) * 54 : 0) + (m.res.length ? 74 : 0);
   if (id === "mode") return 12 + m.modes.length * 50;
   if (id === "secs") return m.steps ? 88 : m.autoSecs ? 138 : 104;
@@ -431,11 +431,11 @@ export default function Composer({
         </p>
       ) : null}
 
-      {/* 第 3 排:参数。重要的设置都单独一颗,只写当前值,不写标题(照即梦);一行放不下换第二行(2026-12-15 Monica) */}
+      {/* 第 3 排:参数。重要的设置都单独一颗,只写当前值,不写标题(照即梦);只有一排,次要的收进最后的图标(2026-12-15 Monica) */}
       <div className="mt-3 flex items-end gap-2">
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-0.5 gap-y-1">
+        <div className="flex min-w-0 flex-1 items-center gap-x-0.5">
         {kind === "audio" ? <Chip id="type" aria={`Audio type: ${AUDIO[draft.audioType].label}`} icon={<AudioLines size={15} className="shrink-0" />} label={AUDIO[draft.audioType].label} open={chipOn("type")} onClick={(el) => show("type", el)} /> : null}
-        <Chip id="model" aria={`Model: ${m.name}`} className="max-w-[260px]" icon={<ModelLogo m={m} />} label={m.name} open={chipOn("model")} onClick={(el) => show("model", el)} />
+        <Chip id="model" aria={`Model: ${m.name}`} className="max-w-[260px] min-w-0 shrink!" icon={<ModelLogo m={m} />} label={m.name} open={chipOn("model")} onClick={(el) => show("model", el)} />
         {video ? (
           m.modes.length > 1 ? (
             <Chip id="mode" aria={`Mode: ${MODE[draft.mode].label}`} flash={flash("mode")} label={MODE[draft.mode].label} open={chipOn("mode")} onClick={(el) => show("mode", el)} />
@@ -465,7 +465,11 @@ export default function Composer({
             <Chip key={s.key} id={`x:${s.key}`} aria={`${s.label}: ${valueText(draft, s)}`} label={chipText(draft, s)} open={chipOn(`x:${s.key}`)} onClick={(el) => show(`x:${s.key}`, el)} />
           ),
         )}
-        {more.length ? <Chip id="more" aria="More settings" icon={<SlidersHorizontal size={15} />} label={moreText(draft, more)} open={chipOn("more")} onClick={(el) => show("more", el)} /> : null}
+        {more.length ? (
+          <Tip text={moreText(draft, more)}>
+            <Chip id="more" aria={`More settings: ${moreText(draft, more)}`} caret={false} icon={<SlidersHorizontal size={15} />} open={chipOn("more")} onClick={(el) => show("more", el)} />
+          </Tip>
+        ) : null}
         {video && hasSound(draft) ? (
           <Tip text={!m.soundOff ? `${m.name} always adds sound` : draft.sound ? "Sound on" : "Sound off"}>
             <Chip id="sound" aria={draft.sound ? "Turn sound off" : "Turn sound on"} caret={false} disabled={!m.soundOff} icon={draft.sound ? <Volume2 size={16} className={m.soundOff ? "" : "opacity-50"} /> : <VolumeX size={16} />} onClick={() => setDraft((d) => ({ ...d, sound: !d.sound }))} />
@@ -535,7 +539,7 @@ export default function Composer({
             </div>
           ) : null}
           {setOf(open.id) ? <OneSetting s={setOf(open.id)!} draft={draft} onChange={(v, done) => (put1(setOf(open.id)!, v), done && setOpen(null))} /> : null}
-          {open.id === "more" ? <MoreSettings list={more} draft={draft} onChange={put1} /> : null}
+          {open.id === "more" ? more.length === 1 ? <OneSetting s={more[0]} draft={draft} onChange={(v) => put1(more[0], v)} /> : <MoreSettings list={more} draft={draft} onChange={put1} /> : null}
           {open.id === "web" ? <WebForm onAdd={(web) => (setDraft((d) => ({ ...d, web })), setOpen(null))} /> : null}
           {open.id === "variant" ? (
             <div role="menu" className="p-1.5">
@@ -583,11 +587,8 @@ export default function Composer({
   }
 }
 
-/** 收进去的那颗按钮也写出当前格式 */
-const moreText = (d: Draft, list: Setting[]) => {
-  const f = list.filter((s) => /^(format|rate|seedFormat|elFormat)$/.test(s.key)).map((s) => valueText(d, s));
-  return f.length ? f.join(" · ").replace(/(kHz) \d+ kbps/, "$1").replace(/^(\w+) (\d)/, "$1 · $2") : "More";
-};
+/** 收进去的设置:悬停写出改过的值,没改过就写 More settings */
+const moreText = (d: Draft, list: Setting[]) => list.filter((s) => valueOf(d, s) !== s.def).map((s) => chipText(d, s)).join(" · ") || "More settings";
 
 /** 单个设置的小弹层:选项列表,或一条滑块 */
 function OneSetting({ s, draft, onChange }: { s: Setting; draft: Draft; onChange: (v: string | number | boolean, done?: boolean) => void }) {
@@ -598,7 +599,6 @@ function OneSetting({ s, draft, onChange }: { s: Setting; draft: Draft; onChange
         <Field label={s.label}>
           {s.type === "range" ? <RangeField label={s.label} min={s.min} max={s.max} step={s.step} unit={s.unit} value={v as number} onChange={onChange} /> : s.type === "pick" ? <Seg label={s.label} value={v as string} onChange={(x) => onChange(x)} items={s.options.map(([o, l]) => ({ v: o, l }))} /> : null}
         </Field>
-        {s.hint ? <p className="mt-2 text-[12px] leading-4 text-[#6F6C6C]">{s.hint}</p> : null}
       </div>
     );
   return s.type === "pick" ? (
@@ -632,20 +632,19 @@ function MoreSettings({ list, draft, onChange }: { list: Setting[]; draft: Draft
       </div>
     );
   return (
-    <div className="thin-scroll max-h-[340px] overflow-y-auto p-1.5">
+    <div className="thin-scroll max-h-[372px] overflow-y-auto p-1.5">
       {list.map((s) =>
         s.type === "range" ? (
-          <div key={s.key} className="flex h-11 items-center gap-3 px-2.5 text-[13px] font-medium text-[#250B03]">
+          <div key={s.key} className="flex h-10 items-center gap-3 px-2.5 text-[13px] font-medium text-[#250B03]">
             <span className="w-[76px] shrink-0">{s.label}</span>
             <div className="min-w-0 flex-1">
               <RangeField label={s.label} min={s.min} max={s.max} step={s.step} unit={s.unit} value={valueOf(draft, s) as number} onChange={(v) => onChange(s, v)} />
             </div>
           </div>
         ) : (
-          <button key={s.key} type="button" role={s.type === "switch" ? "switch" : undefined} aria-checked={s.type === "switch" ? !!valueOf(draft, s) : undefined} onClick={() => (s.type === "switch" ? onChange(s, !valueOf(draft, s)) : setSub(s.key))} className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-[10px] px-2.5 py-1.5 text-left text-[13px] font-medium text-[#250B03] hover:bg-[#F7F7F9] ${FOCUS}`}>
+          <button key={s.key} type="button" role={s.type === "switch" ? "switch" : undefined} aria-checked={s.type === "switch" ? !!valueOf(draft, s) : undefined} onClick={() => (s.type === "switch" ? onChange(s, !valueOf(draft, s)) : setSub(s.key))} className={`flex min-h-10 w-full items-center justify-between gap-3 rounded-[10px] px-2.5 py-1.5 text-left text-[13px] font-medium text-[#250B03] hover:bg-[#F7F7F9] ${FOCUS}`}>
             <span>
               {s.label}
-              {s.hint ? <span className="block text-[12px] leading-4 font-normal text-[#6F6C6C]">{s.hint}</span> : null}
             </span>
             {s.type === "switch" ? (
               <Toggle on={!!valueOf(draft, s)} />
