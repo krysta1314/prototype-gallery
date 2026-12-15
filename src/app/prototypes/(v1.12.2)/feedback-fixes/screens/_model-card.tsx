@@ -92,8 +92,8 @@ function Sample({ m }: { m: GuideModel }) {
   );
 }
 
-export function ModelCard({ m, className = "" }: { m: GuideModel; className?: string }) {
-  const credits = creditsLine(m);
+/** credits:调用方自己算好的积分文案(v1.13 画布输入框用每秒单价),不传就用 creditsLine */
+export function ModelCard({ m, className = "", credits = creditsLine(m) }: { m: GuideModel; className?: string; credits?: string | null }) {
   return (
     <div className={`overflow-hidden rounded-xl border border-[#E8E8E8] bg-white ${className}`}>
       <Sample m={m} />

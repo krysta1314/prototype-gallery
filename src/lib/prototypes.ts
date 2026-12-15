@@ -102,6 +102,15 @@ export type Prototype = {
 
 export const PROTOTYPES: Prototype[] = [
   {
+    slug: "canvas-composer",
+    title: "画布输入框改版",
+    desc: "以 UAT 现有输入框为底，照即梦改参数区：去掉 Model Settings 大弹层，模型、模式、比例和清晰度、时长、声音各一个按钮，各开各的小弹层；输入框固定在节点下方，放不下时画布自动上移。视频、图片、音频节点共用一套，模型和参数用 UAT 现有的 51 个。含参考超限、积分不够、换模型自动调整等异常，附 UAT 与即梦对照。整屏可操作版在 /prototypes/canvas-composer/app。",
+    date: "2026-12-15",
+    href: "/prototypes/canvas-composer",
+    version: "v1.13",
+    review: true,
+  },
+  {
     slug: "super-agent-brand-kit",
     title: "Super Agent · Brand Kit 品牌资产",
     desc: "一套 Kit = 一个品牌 / 客户：品牌身份、品牌知识与受众、产品与人物(锁定参考图)、声音、视频风格与模板、版本。从网站导入(复用 onboarding Brand DNA)/ 参考视频 / 空白新建；Enterprise 可锁定给客户，锁定后只有 Admin 能改。Super Agent 输入框选 Kit、对话里显示正在用的 Kit、没 Logo 先追问(#20)、锁定时拒绝改品牌(#62)。附 Higgsfield、即梦、HeyGen、Canva 竞品依据。",
