@@ -12,6 +12,7 @@ import { APPLE_FONT } from "../../(v1.12)/hybrid-reel/agent/chat/shell";
 import { allLinks, STATUS_LABEL, type LinkStatus } from "./nav-data";
 import { SiteNavHeader, STATUS_DOT, targetOf, type OnLink } from "./SiteNavHeader";
 import { SiteFooter } from "./SiteFooter";
+import { HomeFaq } from "./HomeFaq";
 /* 首页正文：直接复用 v1.4 的产品首页原型(和线上 buzzvideo.ai 首页同一套内容),不另画一份 */
 import { HomepageContent } from "../../(v1.4)/homepage/page";
 import { MarketingAgentPromptComposer } from "../../(v1.4)/marketing-agent-v14/page";
@@ -135,6 +136,8 @@ function SitePreview({ part, auth, mark, onLink, notify }: { part: Part; auth: A
       {/* 首页正文(Monica 2026-11-24:补上现在的首页)。访客 = 未登录状态;下面接 Footer,整页和线上一样能一路滚到底 */}
       <div className="relative">
         <HomepageContent embedded live happyWan /* 2026-12-10 Monica:导航下面放最新的首页(带 HappyWan 大屏区) */ promoUserState={auth === "in" ? "member" : "logged-out"} />
+        {/* 2026-12-15 Monica:模型列表和页脚之间加「What is BuzzVideo AI?」+ FAQ;直达链接 /prototypes/site-nav#faq */}
+        <HomeFaq onLink={onLink} />
         {/* 底部悬浮的 Marketing Agent 输入框(线上首页一直贴在底部);只在首页正文范围内吸底，到 Footer 就停 */}
         <div className="pointer-events-none sticky bottom-4 z-40 flex justify-center px-3 pb-4 sm:bottom-5">
           <MarketingAgentPromptComposer className="pointer-events-auto w-[min(860px,100%)]" />
