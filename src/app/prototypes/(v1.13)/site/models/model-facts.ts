@@ -37,6 +37,8 @@ export const FACTS: ModelFacts[] = [
   V("seedance-2-0-fast", [4, 15], ["480p", "720p"], ["1:1", "3:4", "4:3", "9:16", "16:9", "21:9"], { images: 9, videos: 3, audios: 3 }, true),
   V("seedance-2-0-mini", [4, 15], ["480p", "720p"], ["1:1", "3:4", "4:3", "9:16", "16:9", "21:9"], { images: 9, videos: 3, audios: 3 }, true),
   V("kling-4-0", [3, 30], ["720p", "1080p"], ["Auto", "16:9", "9:16", "1:1", "21:9"], { images: 10, videos: 5 }, false),
+  /* Kling 4.5(2026-12-15):fal 的 kling/v4.5-preview 三个接口(text / image / draft to video);没有参考图、视频编辑、延长，声音不能关 */
+  V("kling-4-5", [3, 45], ["480p", "1080p"], ["Auto", "16:9", "9:16", "1:1", "4:3", "3:4", "21:9"], {}, false, ["Text to video, and image to video with a first frame, a last frame or both.", "A 480p draft can be rendered again as the same video at 1080p."], "notion-v1.13"),
   V("kling-3-0", [3, 15], ["720p", "1080p", "4K"], ["16:9", "9:16", "1:1"], { images: 2 }, true),
   /* HappyWan(2026-12-07):竞品落地页公布的参数 —— 最长 45 s、480p / 720p / 1080p、参考 50 图 + 10 视频 + 10 音频(共 70,参考视频 / 音频各累计 ≤45 s)、首尾帧、按时间段 / 画面区域局部编辑。
      最短时长、比例、能否关声音竞品都没写:最短沿用 Wan 3.0 的 2 s、声音按 Wan 系列可关;比例不写。上线后按 dev 后台改 */

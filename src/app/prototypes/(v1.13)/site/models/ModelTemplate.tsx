@@ -206,6 +206,13 @@ function heroShort(raw: string): string {
 
 /** 首屏图的短提示词(≤240 字符),键是文件名(不带扩展名)。没配的模型沿用原始提示词 */
 const HERO_SHORT_PROMPTS: Record<string, Record<string, string>> = {
+  "kling-4-5": {
+    "lp-07-runaway-letter": "Pencil animation on warm white paper. The wind takes a girl's red letter, and she chases it through a hill town down to the sea. Only the letter has color.",
+    "lp-08-locker-party": "Live-action headphone ad, 35mm. A girl walks down a dull school hallway, puts on white headphones, and the whole hallway turns into a dance party around her.",
+    "lp-01-storm-courier": "Hand-drawn 2D anime. A courier in a yellow raincoat fights a storm serpent on the rooftops with nothing but a red umbrella, then delivers her letter. She says, \"Sorry I'm late.\"",
+    "lp-03-skater-knight": "1990s anime. A skateboarder launches off a castle banister at an old knight, who stops him with one hand and never drops his ice cream.",
+    "lp-10-ramen-rollers": "TV cartoon with thick outlines. A roller skater carries a full bowl of ramen down a very steep street, dodging everything, without spilling a drop.",
+  },
   "nano-banana-3": {
     "lp-h2-poster": "Two-color screen-print poster for a rooftop music night. Headline \"SUNDAY SOUNDS\" in bold navy capitals, a hand holding an orange vinyl record as the setting sun, city skyline below.",
     "lp-h3-can": "Summer drink ad. A hand holds a pink POMELO can against a deep blue sky. On the left, a hand-lettered headline: \"Pink.\" in retro script, \"FIZZY.\" in bold capitals, \"ZERO SUGAR.\" in a pill.",
@@ -232,8 +239,27 @@ const HERO_SEQ: Record<string, string[]> = {
 /* FLUX 3 Max Video(同日):汉堡挪到正中，纸杯蛋糕挪到右内，正中的电脑顺延到最右 */
 /** 整页素材按位置写死(文件名不带扩展名)。2026-12-07 HappyWan:21 条素材是照「什么位置拍什么」的方案逐条生成剪辑的，
     功能行 / 用途行按 key(功能 key 或用途标题)对号入座，不走顺序分配 */
+/** 成片不是在 BuzzVideo 上生成的模型(BuzzVideo 还没接入，直接用厂商 / fal 接口出的片):文案不写「on BuzzVideo」。接入后删掉对应项 */
+const OFFSITE = new Set(["kling-4-5"]);
 type Pinned = { hero: string[]; examples: string[]; step: string; rows: Record<string, string> };
 const PINNED: Record<string, Pinned> = {
+  "kling-4-5": { /* 2026-12-15:成片直接用 1080p 原片(Monica「不用压」),文件在 assets.presslogic.com,所以按封面文件名对号;
+       辣椒油广告只出现在 draft 那条(480p 草稿 / 1080p 成片左右对照),首屏不再放，避免同页重复 */
+    hero: ["lp-07-runaway-letter", "lp-08-locker-party", "lp-01-storm-courier", "lp-03-skater-knight", "lp-10-ramen-rollers"],
+    examples: ["lp-02-lemon-plunge", "lp-06-sour-splash", "lp-01-storm-courier", "lp-11-bus-stop-shoes", "lp-10-ramen-rollers", "lp-09-clay-karaoke"],
+    step: "lp-04-neon-pingpong",
+    rows: {
+      duration: "lp-12-laundromat-ghost",
+      frames: "lp-13-train-heist",
+      draft: "lp-14-draft-vs-1080p",
+      camera: "lp-15-market-chase",
+      dialogue: "lp-16-classroom-duet",
+      "Anime series and fight scenes": "lp-17-claw-duel",
+      "3D characters and mascots": "lp-18-hamster-bakery",
+      "Cartoon shorts in any style": "lp-19-style-shift-cafeteria",
+      "Action and mecha scenes": "lp-20-harbor-diver",
+    },
+  },
   "nano-banana-3": { /* 2026-12-09:23 条素材照「什么位置放什么」的方案用 Nano Banana 3(UAT 接口)逐条生成;功能行 / 用途行是底图 + 代码合成(工程在 ~/Desktop/官网素材工程/16-nano-banana-3/) */
     hero: ["lp-h2-poster", "lp-h3-can", "lp-h1-portrait", "lp-h4-stickers", "lp-h5-brandkit"],
     examples: ["lp-e4-editorial", "lp-e1-tins", "lp-e2-infographic", "lp-e3-busstop", "lp-e5-papercraft", "lp-e6-coast"],
@@ -274,10 +300,43 @@ const HERO_ORDER: Record<string, number[]> = { "minimax-h3": [4, 0, 1, 2, 3], "m
 /* 个别模型的能力段手写文案(参数之外的卖点来自该模型公开资料) */
 /* 个别模型的能力段整段手写(2026-12-07 Monica:HappyWan 的 Key features 照 openart.ai/ai-model/happy-wan 的五条做，一模一样;文案自己写，不照抄) */
 const FEATURE_SUB: Record<string, string> = {
+  "kling-4-5": "Kling 4.5 is built for stories with movement: longer clips, a first and last frame you choose, and a draft you can check before the 1080p render.",
   "nano-banana-3": "Nano Banana 3 is Google's image model for precise work: it edits one part of an image, splits it into layers and keeps your brand colors, text and subjects consistent at up to 8K.",
   happywan: "HappyWan brings Alibaba's HappyHorse and Wan teams together in one video model, with 45-second generation, 70 references and precise video editing.",
 };
 const FEATURE_LIST: Record<string, Feature[]> = {
+  "kling-4-5": [
+    {
+      key: "duration",
+      top: "Tell a whole story",
+      accent: "in 45 seconds.",
+      body: "Kling 4.5 makes videos from 3 to 45 seconds in one generation, long enough for a beginning, a twist and an ending. This short about a laundromat owner and a lost little ghost has ten shots and follows the same two characters from the first night to the last. Write the prompt as a shot list with a time range for each shot, and the pacing follows it.",
+    },
+    {
+      key: "frames",
+      top: "Set the first frame",
+      accent: "and the last.",
+      body: "Upload the image you want to open on, the image you want to end on, or both, and describe what happens in between. This heist starts on a train roof and lands on a station platform, with the same scarf, catsuit and drawing style all the way through. Use it to end an ad on your exact product shot, or to join one clip to the next.",
+    },
+    {
+      key: "draft",
+      top: "Draft at 480p,",
+      accent: "finish at 1080p.",
+      body: "Check the idea as a 480p draft first. When it works, render the same draft at 1080p: the story, the timing and the camera stay put, and the lines and textures come out sharper. You only pay for full quality on the version you plan to post. The clip here shows one video at both settings, with the draft on the left.",
+    },
+    {
+      key: "camera",
+      top: "One camera move,",
+      accent: "no cuts.",
+      body: "Give the camera its own directions and Kling 4.5 follows the route. In this market race it pulls back from a cinnamon roll, swings behind two kids, drops to street level and circles the stall, all in a single shot. Write the path in order with times, and say \"one continuous camera move with no cuts\" so the scene never jumps.",
+    },
+    {
+      key: "dialogue",
+      top: "Characters who talk,",
+      accent: "with sound built in.",
+      body: "Kling 4.5 generates voices, music and sound effects together with the picture. In this classroom scene one friend speaks English and the other answers in Japanese, each with her own voice. Put the exact line in quotes, name who says it, and list the background sounds at the end of the prompt. Every clip comes with audio.",
+    },
+  ],
   /* Nano Banana 3(2026-12-09):七条照 Google DeepMind 模型页的主打能力排(局部编辑 → 拆层 → 品牌控制 → 文字和多语言 → 主体一致 → 分辨率);文案自己写，参数按官方 API 文档 */
   "nano-banana-3": [
     {
@@ -433,7 +492,7 @@ export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink 
      首屏 5 张每个主体(同一产品 / 场景的变体算一个)只放一张，本模型主体不够时用同类别的其他成片补(不带提示词，不打进输入框);
      剩下的本模型素材错开主体排：示例轮播 6 → 使用步骤 1 → Key features / Best uses,整页同一文件只用一次 */
   const pin = PINNED[m.slug];
-  const byName = (n: string) => own.find((x) => x.src.endsWith(`/${n}.mp4`) || x.src.endsWith(`/${n}.webp`));
+  const byName = (n: string) => own.find((x) => x.src.endsWith(`/${n}.mp4`) || x.src.endsWith(`/${n}.webp`) || !!x.poster?.endsWith(`/${n}.webp`)); /* 成片放在素材域名时按封面文件名找 */
   const alloc = useMemo(() => {
     if (pin) {
       const list = (ns: string[]) => ns.map(byName).filter((x): x is Pic => !!x);
@@ -492,7 +551,7 @@ export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink 
        素材的原始提示词太长时整页不轮换。这里给首屏图配一句短提示词，只用于首屏打字和轮换，原始提示词不变 */
     const short = HERO_SHORT_PROMPTS[m.slug] ?? {};
     for (let i = 0; i < h.length; i++) {
-      const k = Object.keys(short).find((n) => h[i].src.includes(`/${n}.`));
+      const k = Object.keys(short).find((n) => h[i].src.includes(`/${n}.`) || !!h[i].poster?.includes(`/${n}.`));
       /* 手写的短句优先;没有手写的，长提示词自动取开头几句(heroShort),各模型页首屏都能轮换 */
       if (k) h[i] = { ...h[i], prompt: short[k] };
       else if (h[i].prompt && h[i].prompt.length > 240) h[i] = { ...h[i], prompt: heroShort(h[i].prompt) };
@@ -705,7 +764,7 @@ export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink 
       {!audioKind && alloc.examples.length > 0 && (
         <OAExamples
           title={`Explore ${m.name} examples and prompts`}
-          sub={`Every example below was generated with ${m.name} on BuzzVideo. Hover to read the prompt, then try it or write your own.`}
+          sub={`Every example below was generated with ${m.name}${OFFSITE.has(m.slug) ? "" : " on BuzzVideo"}. Hover to read the prompt, then try it or write your own.`}
           tabs={[{ label: m.name, pics: alloc.examples }]}
           onUse={(p) => openWithPrompt(modelHref(m.slug), p, m.name, onLink)}
         />
@@ -904,7 +963,7 @@ export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink 
                 "@context": "https://schema.org",
                 "@type": s.kind === "video" ? "VideoObject" : "ImageObject",
                 name: s.alt,
-                description: `Made with ${m.name} on BuzzVideo.${s.prompt ? ` Prompt: ${sentenceCut(s.prompt.replace(/\s+/g, " "), 300)}` : ""}`,
+                description: `Made with ${m.name}${OFFSITE.has(m.slug) ? "" : " on BuzzVideo"}.${s.prompt ? ` Prompt: ${sentenceCut(s.prompt.replace(/\s+/g, " "), 300)}` : ""}`,
                 contentUrl: s.src.startsWith("http") ? s.src : `https://buzzvideo.ai${s.src}`,
                 ...(s.kind === "video" ? { thumbnailUrl: s.poster ? (s.poster.startsWith("http") ? s.poster : `https://buzzvideo.ai${s.poster}`) : undefined, uploadDate: s.uploaded ?? s.src.match(/20\d\d-\d\d-\d\d/)?.[0] ?? "2026-11-19", ...(s.duration ? { duration: `PT${s.duration}S` } : {}) } : {}),
                 creator: { "@type": "Organization", name: "BuzzVideo AI" },

@@ -3589,5 +3589,216 @@
    "source": "AIGC UAT 接口 nano-banana-3 (2K, 2026-12-09) + 代码合成",
    "uploaded": "2026-12-09"
   }
+ ],
+ "kling-4-5": [
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391173558413352960.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-01-storm-courier.webp",
+   "aspect": "16:9",
+   "prompt": "Hand-drawn 2D anime film, crisp ink outlines, cel shading, painted watercolor backgrounds, fluid full-frame action animation. Palette: deep indigo storm, warm amber windows, one bright yellow raincoat. 16:9, 30 seconds, 8 shots.\n\nCharacter (the same in every shot): Mina, a 19-year-old courier. Short wet black bob, bright yellow raincoat, navy shorts, brown lace-up boots, one brown leather satchel worn across her body at her left hip. Her only weapon is one oversized red umbrella with a wooden hook handle, as long as she is tall. She is the only person on the rooftops.\nCreature (the same in every shot): one colossal serpent made of dark storm cloud, no legs and no wings, pale blue lightning running under its skin, two white eyes, one glowing blue core in the middle of its forehead.\n\nShot 1 (0-3s): Wide shot, heavy night rain over a hillside town of tiled rooftops. Mina stands on a roof ridge, the closed umbrella resting on her right shoulder. Behind her the clouds slowly begin to coil.\nShot 2 (3-7s): Low angle. The serpent's head pushes out of the clouds and roars, rain blasting toward camera. Cut to Mina's face: she is calm, and her left hand pulls the satchel strap tight.\nShot 3 (7-11s): Fast side tracking shot. Mina sprints along the ridge toward the serpent, the closed umbrella held low in her right hand. The serpent's tail smashes the tiles just behind her heels.\nShot 4 (11-15s): The serpent fires a bolt of lightning. Mina plants both feet, grips the umbrella with both hands and snaps it open in front of her like a shield. The lightning splits around the red canopy and lights up the whole town.\nShot 5 (15-19s): A gust fills the open umbrella and lifts her straight up. The camera rises with her above the clouds into silent moonlight. At the highest point she closes the umbrella.\nShot 6 (19-23s): She dives headfirst, both hands holding the closed umbrella pointed down like a spear, speed lines streaming past. The tip strikes the glowing core. One instant of black-and-white ink impact, then color returns.\nShot 7 (23-26s): The serpent bursts into millions of soft raindrops. The clouds open and golden dawn spreads over the wet rooftops.\nShot 8 (26-30s): Quiet doorway on a small balcony. Mina, soaked and out of breath, the closed umbrella hooked over her left forearm, takes one dry cream envelope from the satchel with her right hand and gives it to a small elderly woman in a lilac cardigan. Mina says, slightly embarrassed: \"Sorry I'm late.\"\n\nAudio: driving taiko drums and strings from shot 3, full silence above the clouds in shot 5, one deep impact in shot 6, then soft dripping water and a single piano. Only one spoken line, in the last shot.\nKeep: one umbrella, one satchel, one serpent. The umbrella is closed in shots 1-3, open in shot 4 and most of shot 5, closed again from the end of shot 5. The envelope is blank. No text, no subtitles, no logos, no blood.",
+   "alt": "A courier in a yellow raincoat shields herself from lightning with a red umbrella, 2D anime",
+   "duration": 30,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391172775265492992.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-02-lemon-plunge.webp",
+   "aspect": "9:16",
+   "prompt": "Playful high-end 3D animated soda commercial, glossy studio render, bright summer light, vertical 9:16, 10 seconds, 5 shots.\nHero (same in every shot): one round yellow lemon character with tiny arms and legs, big nervous eyes, a small green leaf on top and a pair of blue swimming goggles pushed up on the forehead.\nSidekick: one small orange goldfish who stays inside a round glass fishbowl.\nSet: a giant clear drinking glass as tall as a building, full of ice cubes and sparkling water, next to a high white diving board under a clean blue sky.\nShot 1 (0-2s): Low angle up at the high diving board. The lemon stands at the very end, knees shaking so hard the board rattles. It looks down.\nShot 2 (2-3.5s): Lemon's view straight down: the giant glass of ice looks tiny far below.\nShot 3 (3.5-5s): Close-up of the goldfish in its bowl at the poolside, totally deadpan. It says: \"Do it.\"\nShot 4 (5-7.5s): Side view. The lemon pulls the goggles over its eyes with both hands, jumps and falls in a perfect dive in slow motion, then hits the sparkling water. A huge fizzy splash of lemon juice, bubbles and ice fills the whole frame.\nShot 5 (7.5-10s): The splash clears to a clean product shot: one tall yellow soda can with a plain white lemon-slice symbol and no lettering, ice cold with water drops, standing upright in crushed ice. The lemon, now relaxed, leans on the can. Empty blue space above. The camera holds still.\nAudio: rattling board, a drum roll, wind rush, big splash, fizz, one bright pop chord. Only one spoken line, from the goldfish.\nKeep: one lemon, one goldfish, one can. No text, no subtitles, no logos, no watermark.",
+   "alt": "A nervous lemon character leans on a yellow soda can in crushed ice, 3D animated ad",
+   "duration": 10,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391172780634202112.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-03-skater-knight.webp",
+   "aspect": "16:9",
+   "prompt": "1990s hand-painted TV anime, cel animation with light film grain, thick shadows, warm sunset palette, 16:9, 10 seconds, 5 shots.\nCharacters: Dez, 17, spiky brown hair, red hoodie, baggy jeans, one green skateboard. Sir Aldous, a huge old knight in scratched silver armor without a helmet, long white beard, seated on a stone throne; a pink strawberry ice cream cone in his LEFT hand at all times, a longsword in his RIGHT hand.\nSet: the courtyard of an old castle at sunset with cherry petals in the air.\nShot 1 (0-2s): Wide. Dez stands on his board at the top of the long stone stairs and faces the knight across the courtyard. Petals drift.\nShot 2 (2-4s): Dez drops in and rides down the stone banister at full speed, sparks flying, camera racing beside him.\nShot 3 (4-6s): Dez launches off the end of the banister, spins once in the air with the board under his feet and flies straight at the knight, shouting.\nShot 4 (6-8s): The knight does not stand up. He raises the sword with his right hand and stops the board with the flat of the blade. A round shockwave blows petals and dust outward. His left hand calmly keeps the ice cream perfectly level.\nShot 5 (8-10s): Close-up. Dez hangs frozen in the air, mouth open. The knight takes one slow lick of the ice cream and says in a deep voice: \"Again.\"\nAudio: rolling wheels, grinding stone, one huge metal clang, then silence and birds. Only one spoken line.\nKeep: one skateboard, one sword, one ice cream cone. No blood. No text, no subtitles, no logos, no watermark.",
+   "alt": "A skateboarder jumps at an old knight in a castle courtyard, 1990s anime style",
+   "duration": 10,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391172785696727040.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-04-neon-pingpong.webp",
+   "aspect": "16:9",
+   "prompt": "Stylized 3D animated feature film with graphic comic-book shading, bold color blocks, pink and cyan neon, 16:9, 10 seconds, 5 shots.\nCharacters: Nia, 20, dark brown skin, long black braids, orange tracksuit, one red paddle in her right hand. Grandpa Lo, 70, tiny, bald, round glasses, white tank top and blue shorts, one black paddle in his right hand.\nSet: one green ping-pong table on a wet rooftop at night, glowing abstract neon shapes all around with no letters. One white ball only.\nShot 1 (0-2s): Wide. The two players face each other across the table, steam rising, neon reflecting in the puddles. Nia bounces the ball once on the table and serves.\nShot 2 (2-4s): Very fast rally, camera whipping left and right with the ball, which leaves a glowing white trail.\nShot 3 (4-6s): The camera travels right behind the ball through the air as Nia jumps and smashes it with her right hand. A ring of color bursts on impact.\nShot 4 (6-8s): Extreme slow motion. The ball spins toward Grandpa Lo's face and reflects in his round glasses. He yawns with his mouth wide open and casually lifts his paddle.\nShot 5 (8-10s): The ball flies back past Nia in a straight line of light before she can move. Her braids blow back. Wide shot: she stands stunned, he sips tea from a small cup in his left hand.\nAudio: crisp ball hits that speed up into a drum beat, a bass drop on the smash, sudden silence, one tea sip. No dialogue.\nKeep: one ball, one table, two players, one paddle each. No text, no subtitles, no logos, no watermark.",
+   "alt": "Two players in a neon rooftop ping-pong match, stylized 3D animation",
+   "duration": 10,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391173567942811648.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-06-sour-splash.webp",
+   "aspect": "9:16",
+   "prompt": "Funny high-end 3D animated candy commercial, translucent glossy gummy material with light glowing through it, bright candy colors, vertical 9:16, 10 seconds, 4 shots.\nCharacters (same in every shot): exactly three gummy sea animals: a red gummy octopus, a green gummy turtle and a blue gummy whale, each with small simple eyes and a happy smile.\nSet: a theme park log flume made entirely of candy: a hollow pink wafer-roll boat on a slide of clear syrup. At the bottom lies a pool of sparkling white sour sugar.\nShot 1 (0-2.5s): The three gummies sit in one row in the boat, octopus in front, turtle in the middle, whale at the back, at the very top of the drop. They smile. The boat tips over the edge.\nShot 2 (2.5-5s): The camera is fixed on the front of the boat looking back at them. They plunge down, arms and fins up, soft bodies stretching in the wind, screaming with joy.\nShot 3 (5-7s): Side view. The boat smashes into the pool of sour sugar. A giant white cloud of sugar crystals explodes and fills the frame.\nShot 4 (7-10s): The cloud clears. The boat floats slowly toward camera. All three are completely covered in sparkling sour sugar and their faces are squeezed into extreme puckered sour expressions, eyes shut tight, bodies shrunk and wrinkled. One beat of silence, then all three smile at once and pop back to full size.\nAudio: clacking ride chain, cheerful screams, a crunchy sugar explosion, silence, then a tiny squeak and a pop. No dialogue.\nKeep: exactly three gummies in the same order. No text, no subtitles, no logos, no watermark.",
+   "alt": "Three gummy sea animals land in sour sugar, 3D animated candy ad",
+   "duration": 10,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391172796069240832.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-07-runaway-letter.webp",
+   "aspect": "16:9",
+   "prompt": "Hand-drawn pencil animation on warm white paper, visible graphite lines and sketchy shading that gently boils from frame to frame. Everything is gray pencil except ONE color: the red envelope. 16:9, 15 seconds, 6 shots.\nCharacter (same in every shot): Elsie, 16, freckles, curly hair in a short ponytail, striped sweater, dungarees, sneakers.\nSet: a small hilly seaside town with a bakery, stairs, laundry lines and a pier.\nShot 1 (0-2.5s): Elsie stands at a round mailbox holding the red envelope in her right hand, taking a nervous breath. A gust of wind pulls it out of her fingers.\nShot 2 (2.5-5s): Side tracking shot. The envelope tumbles through the air down the street and Elsie runs after it, arm stretched out, passing the bakery window.\nShot 3 (5-7.5s): The envelope slides along a laundry line. Elsie ducks under the white sheets one after another, and her shadow runs across them.\nShot 4 (7.5-10s): High angle. She races down a long winding staircase, the envelope always one step ahead.\nShot 5 (10-12.5s): At the end of the pier she jumps with both arms up and catches the envelope between her hands, landing on her knees on the wooden boards.\nShot 6 (12.5-15s): Close-up. She is out of breath and laughing. A boy of the same age with a cap and a fishing rod sits right next to her, looking at the envelope. She hides her face behind it. Soft red pencil color spreads across both their cheeks.\nAudio: pencil scratching, wind, running feet, a light accordion waltz that stops when she lands, gulls. No dialogue.\nKeep: one red envelope, blank. No text, no subtitles, no logos, no watermark.",
+   "alt": "A girl catches a red letter by the sea, pencil animation on paper",
+   "duration": 15,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391173573403795456.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-08-locker-party.webp",
+   "aspect": "16:9",
+   "prompt": "Photorealistic live-action commercial, shot on 35mm, shallow depth of field, natural skin texture, vivid but believable color, 16:9, 15 seconds, 6 shots.\nCharacter (same in every shot): a beautiful, stylish 19-year-old college student with warm tan skin, long dark wavy hair and light natural makeup, wearing a cropped burgundy varsity jacket with no letters, white tank top, loose light-blue jeans, small gold hoops, a black shoulder bag. PRODUCT: one pair of matte cream over-ear headphones with no logo.\nSet: a long college hallway with rows of tall mint-green lockers, flat gray morning light. Other students stand by the lockers, bored, on their phones.\nShot 1 (0-2.5s): She walks toward camera looking sleepy, headphones resting around her neck. Everything is gray and quiet.\nShot 2 (2.5-4s): Close-up. She lifts the headphones with both hands and puts them over her ears. In that instant the light turns warm and colorful and the music hits.\nShot 3 (4-7s): Tracking backward in front of her as she walks to the beat. The locker doors on both sides swing open one after another, and inside each one is a tiny glowing party: one has a small disco ball and dancing lights, one has a cloud of confetti, one has a small brass band.\nShot 4 (7-10s): Side tracking shot. She moves her shoulders to the music, trails her right hand along the lockers, and confetti bursts out behind her. The bored students are now dancing.\nShot 5 (10-12.5s): She reaches the classroom door and pulls the headphones down to her neck with both hands. Instantly: silence, gray light, closed lockers, bored students, no confetti on the floor.\nShot 6 (12.5-15s): Close-up of her face. She looks back down the normal hallway, then notices one single piece of gold confetti on her shoulder and smiles. The cream headphones around her neck are in sharp focus.\nAudio: dull hallway hum, then a punchy funk-pop track only while the headphones are on, then hum again. No dialogue.\nKeep: one pair of headphones. Hands have five fingers. No text, no subtitles, no logos, no watermark.",
+   "alt": "A girl in white headphones turns a school hallway into a party, live-action ad",
+   "duration": 15,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391173578952859648.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-09-clay-karaoke.webp",
+   "aspect": "9:16",
+   "prompt": "Handmade clay stop-motion commercial, real miniature set, fingerprints visible in the clay, felt and fabric props, slightly stepped 12-frames-per-second motion, warm pink and cherry red palette, vertical 9:16, 15 seconds, 5 shots.\nCharacter (same in every shot): Coco, a clay girl with a cherry red bob, big round eyes, pale clay lips, a silver sequin dress. PRODUCT: one clear square lip gloss tube filled with cherry red gloss, with a silver cap that has the applicator wand attached. No lettering.\nAudience: five knitted plush animals sitting at tiny tables: a bear, a rabbit, a cat, a duck and a frog.\nShot 1 (0-3s): On a tiny karaoke stage with a curtain, Coco holds a microphone in her right hand, opens her mouth and sings one horribly cracked note. The glasses on the tables shake and the plush animals cover their ears.\nShot 2 (3-5s): Close-up. Coco is embarrassed. The microphone is now in its stand. A small spotlight falls on the lip gloss tube standing on the stool beside her.\nShot 3 (5-8s): Extreme close-up of her face. Her left hand holds the tube, her right hand holds the wand by the silver cap and sweeps the gloss along her lips. The clay lips turn shiny cherry red.\nShot 4 (8-12s): Medium shot. With the tube back on the stool, she takes the microphone off the stand with her right hand and sings one clear, beautiful high note. Little clay hearts pour out of her mouth. One by one the plush animals melt happily in their chairs into heart-shaped puddles of wool.\nShot 5 (12-15s): Product shot. The closed lip gloss tube stands in the spotlight on the stage with small clay hearts around it, pink curtain behind, empty space above. The camera holds still.\nAudio: one squeaky off-key note, a cricket, a soft pop, one gorgeous sung note over piano, a tiny applause. No spoken words.\nKeep: one microphone, one gloss tube, exactly five plush animals. No text, no subtitles, no logos, no watermark.",
+   "alt": "A clay doll sings karaoke next to a lip gloss, stop-motion ad",
+   "duration": 15,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391173904686702592.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-10-ramen-rollers.webp",
+   "aspect": "16:9",
+   "prompt": "Modern American TV cartoon, thick clean outlines, flat bright colors, very elastic squash-and-stretch animation, 16:9, 15 seconds, 6 shots.\nCharacter (same in every shot): Pip, a lanky teenage girl with a big orange afro, teal shorts, yellow T-shirt, purple roller skates. She carries ONE round tray with ONE big steaming bowl of ramen, always flat on her RIGHT palm above shoulder height.\nSet: a steep colorful city street that runs downhill.\nShot 1 (0-2.5s): Pip rolls out of a noodle shop, looks at the very steep hill, gulps, and tips forward.\nShot 2 (2.5-5s): Fast side tracking shot. She zooms downhill, legs a blur, the bowl perfectly still on her palm as if glued in the air.\nShot 3 (5-7.5s): Two movers carry a huge pane of glass across the road. She bends backward under it like rubber; the tray passes above the glass on her stretched right arm.\nShot 4 (7.5-10s): She rolls over a sleeping bulldog, bounces off a striped shop awning and spins three times in the air. The soup rises out of the bowl as one wobbling ball, then drops neatly back in.\nShot 5 (10-12.5s): She brakes in front of an apartment door in a cloud of dust. Not a single drop is spilled. She wipes her forehead proudly with her left hand.\nShot 6 (12.5-15s): The door opens. A tiny grandmother looks at the bowl, then at Pip, and says: \"I ordered a salad.\" Pip's jaw drops to the ground.\nAudio: upbeat ska band, wheel squeals, boings, brake screech, then silence for the line and one sad trombone note. Only one spoken line.\nKeep: one tray, one bowl, always on the right hand. No text, no subtitles, no logos, no watermark.",
+   "alt": "A roller skater races downhill with a bowl of ramen, TV cartoon style",
+   "duration": 15,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391173583549816832.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-11-bus-stop-shoes.webp",
+   "aspect": "9:16",
+   "prompt": "Photorealistic live-action fashion commercial, vertical 9:16, 10 seconds, one locked-off low camera at ankle height for the whole video, clean jump cuts between people. Only feet and legs up to the knee are ever visible, never any faces.\nProduct (identical in every shot): chunky platform sneakers, all white leather with a thick bubblegum-pink sole and white laces, no logo.\nSet: the same bus stop in every shot: gray sidewalk, the metal leg of a bench on the left, a yellow curb line, soft overcast city light, blurred street behind.\nShot 1 (0-2s): A knight in shining steel leg armor stands waiting, wearing the white and pink sneakers. One metal knee clanks as a foot taps.\nShot 2 (2-4s): Jump cut, same frame. An astronaut in a bulky white space suit, wearing the same sneakers, rocks slowly from heel to toe.\nShot 3 (4-6s): Jump cut, same frame. A ballet dancer in pale pink tights and the edge of a tulle skirt, wearing the same sneakers, rises onto the toes and back down.\nShot 4 (6-8s): Jump cut, same frame. An office worker in sharp gray suit trousers, wearing the same sneakers, with a brown briefcase standing on the sidewalk, does one tiny secret dance step.\nShot 5 (8-10s): Jump cut, same frame. The people are gone. One single pair of the sneakers stands alone and clean in the middle of the sidewalk in a ray of sunlight. The camera holds still.\nAudio: city ambience, armor clank, suit breathing, a minimal beat that adds one layer with every cut and stops on the last shot. No dialogue.\nKeep: exactly two feet per person, both shoes matching. No text, no subtitles, no logos, no watermark.",
+   "alt": "Different people wear the same pink platform sneakers at a bus stop, live-action ad",
+   "duration": 10,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391172769678680064.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-12-laundromat-ghost.webp",
+   "aspect": "16:9",
+   "prompt": "Cozy hand-painted 2D animated short film, soft gouache textures, warm lamplight against blue night, gentle expressive character animation, 16:9, 45 seconds, 10 shots, one complete story.\nCharacters (same in every shot): Rosa, a round woman of about 60 with silver hair in a bun, red glasses on her nose, a mustard apron over a blue dress. Boo, one very small white ghost shaped like a pillowcase, two black dot eyes, pink cheeks, no arms unless it lifts its corners.\nSet: one small old laundromat at night with a row of five round dryers, a wooden counter and a big front window with rain outside.\nShot 1 (0-4s): Wide. Rosa alone folds towels at the counter. The shop is empty and quiet. She sighs.\nShot 2 (4-8s): The last dryer on the right switches itself on and glows. Rosa looks up over her glasses.\nShot 3 (8-12s): She walks over slowly, a rolled towel raised in her right hand like a bat, and opens the round dryer door with her left hand.\nShot 4 (12-16s): Close-up inside the dryer. Boo sits in a pile of warm socks, shaking with fear, and lets out a tiny hiccup. Rosa screams. Boo screams. Both stop.\nShot 5 (16-21s): Rosa lowers the towel. Her face softens. She says quietly: \"Oh, you're just cold, aren't you?\" She wraps the warm towel around Boo.\nShot 6 (21-26s): Morning light. Boo floats beside the counter, proudly folding a shirt with its corners, and wraps itself up in it by mistake. Rosa laughs.\nShot 7 (26-31s): Daytime. Customers stand in line. Boo puffs itself up with warm air and presses a shirt perfectly flat by hugging it. A little boy claps.\nShot 8 (31-36s): Evening. The shop is now full of light, plants and people chatting on the bench. Boo glides past above them, carrying a stack of folded towels on its head.\nShot 9 (36-41s): Night again, rain on the window. Rosa and Boo sit side by side on the bench, sharing one blanket and watching the dryers turn.\nShot 10 (41-45s): The last dryer on the right switches on by itself again. They look at each other. The round door opens and three more tiny ghosts peek out. Rosa smiles and picks up three towels.\nAudio: rain, humming machines, a shy music box melody that grows into a warm small-band waltz and returns to the music box at the end. Only one spoken line, in shot 5.\nKeep: one Rosa, one Boo until the last shot. No text, no subtitles, no logos, no watermark.",
+   "alt": "A laundromat owner finds a small ghost in a dryer, 45-second 2D animated short",
+   "duration": 45,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391173589379899392.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-13-train-heist.webp",
+   "aspect": "16:9",
+   "prompt": "Stylish 2D animated heist film, the same art style, character and colors as the two input images. One continuous sequence that starts exactly on the first image and ends exactly on the last image. 20 seconds, 5 shots.\nCharacter: the thief from the images, in the same black catsuit, red scarf and short platinum hair.\nShot 1 (0-4s): She lies flat on the roof of the speeding night train, scarf whipping in the wind. A tunnel rushes toward her and she presses herself down as it passes just above.\nShot 2 (4-8s): She slides to the edge of the roof, hooks her boots and swings upside down to look through a lit carriage window at a glowing blue gem on a velvet cushion.\nShot 3 (8-12s): Inside the carriage. She drops in silently through the open window, lifts the gem with her right hand and puts a lemon on the cushion in its place. A guard with a newspaper does not look up.\nShot 4 (12-16s): Outside. She runs along the roof toward the front, the gem in her right hand, and leaps off as the train enters a bright station. The red scarf opens behind her like a wing.\nShot 5 (16-20s): She lands softly on the platform, straightens up, and settles into the pose of the last image while the train speeds away behind her.\nAudio: rattling train, jazzy double bass and brushed drums, a short glass ting when the gem is lifted, brakes fading away. No dialogue.\nKeep: one gem, one scarf. No text, no subtitles, no logos, no watermark.",
+   "alt": "A thief swaps a glowing gem for a lemon on a night train, 2D animated film",
+   "duration": 20,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片 · 首尾帧图生视频"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391173909493374976.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-14-draft-vs-1080p.webp",
+   "aspect": "16:9",
+   "prompt": "High-energy 2D anime TV commercial, bold outlines, saturated cel shading, exaggerated food animation with glossy highlights and steam. Palette: dark teal kitchen at midnight, glowing chili red, golden noodles. 16:9, 15 seconds, 6 shots.\n\nCharacter (the same in every shot): Juno, a 21-year-old woman with a messy auburn bun, sleepy hazel eyes, an oversized sage green hoodie and striped pajama pants. She is alone in a small apartment kitchen.\nProduct (the same in every shot): one short round glass jar of dark red chili oil with visible chili flakes, a matte black screw lid, and a plain cream label with a single red flame symbol and no lettering.\nFood: one white ceramic bowl of plain noodles in clear broth, topped with two halves of a soft-boiled egg and chopped scallions.\n\nShot 1 (0-2.5s): A clock ticks in the dark kitchen. Juno sits at the table with her chin on her left hand, staring at the pale, boring bowl of noodles. The closed jar stands beside the bowl.\nShot 2 (2.5-5s): Close-up. Her left hand holds the jar steady on the table, her right hand twists the black lid off and sets it down. Red light pours out of the jar onto her face and her eyes snap wide open.\nShot 3 (5-9s): The chili oil shoots upward and becomes one long, glossy dragon of liquid red oil with chili flakes for scales. It circles the kitchen once, pulling the noodles, the egg halves and the scallions out of the bowl into a glowing spiral. The camera orbits Juno as she jumps up onto her chair, grinning, chopsticks in her right hand.\nShot 4 (9-11s): She points the chopsticks down at the empty bowl. The dragon turns and dives straight into it with all the food. A crown-shaped red splash freezes for an instant.\nShot 5 (11-13s): Close-up. The same bowl is full again, now shining red with the egg halves on top. Juno, seated, lifts noodles with the chopsticks and slurps them. A wave of heat blows her hair back and her cheeks turn pink. She says with full satisfaction: \"Okay. Now I'm awake.\"\nShot 6 (13-15s): Clean product shot. The jar with its lid on stands on the table next to the steaming red bowl, the flame symbol facing camera, empty dark teal space on the right. A tiny oil dragon curls once around the jar and disappears. The camera holds still.\n\nAudio: clock ticking, the pop of the lid, then fast electric guitar and drums with sizzling oil, one big splash, a loud slurp, and a warm final chord. Only one spoken line.\nKeep: one jar, one bowl, one pair of chopsticks, exactly two egg halves. Juno always has two hands with five fingers. The oil never touches her clothes. No text, no subtitles, no brand names.",
+   "alt": "The same shot as a 480p draft on the left and a 1080p final on the right",
+   "duration": 15,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片 · 480p 草稿与 1080p 成片左右拼接"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391173915206017024.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-15-market-chase.webp",
+   "aspect": "16:9",
+   "prompt": "Vibrant 2D animated adventure film with dynamic camera work, warm morning light, painted backgrounds, 16:9, 15 seconds, ONE continuous unbroken camera move with no cuts.\nCharacters (same all the way through): Milo, 11, dark curly hair, green T-shirt, brown shorts. June, 11, two blonde braids, red sundress over white leggings.\nSet: a crowded old-town street market seen from above, with rows of striped fabric awnings that bounce like trampolines. At the far end a bakery stall holds ONE last giant cinnamon roll on a plate.\nCamera path: 0-3s: start with a close-up of the cinnamon roll, then pull back fast through the whole market to the two kids standing on the first awning. 3-7s: swing around behind them and follow as they run and bounce from awning to awning side by side, Milo on the left, June on the right. 7-10s: drop down to street level and look up at their shadows racing across the fabric, past hanging fruit and paper lanterns. 10-12s: rise back up beside them as both leap from the last awning at the same moment. 12-15s: circle once around the bakery stall as they land and both reach out, then settle on the plate: it is empty. A fat orange cat sits behind it with icing on its whiskers.\nAudio: market chatter, bouncy strings and hand drums, fabric thumps, then a sudden stop and one satisfied purr. No dialogue.\nKeep: two children, one cinnamon roll, one cat. No text, no subtitles, no logos, no watermark.",
+   "alt": "Two kids race across striped market awnings in one continuous camera move",
+   "duration": 15,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391173919903637504.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-16-classroom-duet.webp",
+   "aspect": "16:9",
+   "prompt": "Modern Japanese slice-of-life anime, delicate linework, golden after-school sunlight, floating dust, 16:9, 15 seconds, 5 shots. Precise lip sync.\nCharacters (same in every shot): Hana, 17, long straight black hair, navy cardigan, gray skirt, speaks only Japanese. Zoe, 17, short curly auburn hair, freckles, the same cardigan and skirt, speaks only English.\nSet: an empty classroom with open windows and moving white curtains. The two sit at two desks beside each other, Hana on the left, Zoe on the right.\nShot 1 (0-3s): Wide. They sit with their backs turned to each other, arms crossed. Silence. A curtain moves.\nShot 2 (3-6s): Close-up of Zoe, still turned away, hurt. She says in English: \"You said you'd save me a seat.\"\nShot 3 (6-9s): Close-up of Hana. Her eyes get wet and she says softly in Japanese that she is sorry and was waiting the whole time.\nShot 4 (9-12s): Medium shot. Hana holds out one half of a melon bread with her right hand without looking. Zoe peeks over her shoulder and takes it with her left hand.\nShot 5 (12-15s): Wide from the doorway. They sit shoulder to shoulder, both chewing. Zoe says with her mouth full: \"I'm still mad.\" Hana laughs.\nAudio: distant baseball practice, wind, one soft piano phrase near the end. Exactly three spoken lines, only the named speaker moves her mouth.\nKeep: two girls, one melon bread in two halves. No text, no subtitles, no logos, no watermark.",
+   "alt": "Two friends make up in a classroom at sunset, anime dialogue scene",
+   "duration": 15,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391173929273712640.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-17-claw-duel.webp",
+   "aspect": "16:9",
+   "prompt": "Over-the-top shonen sports anime, extreme perspective, speed lines, glowing auras, dramatic lighting, 16:9, 20 seconds, 7 shots. It treats a claw machine game like a final battle.\nCharacters (same in every shot): Kai, 18, silver spiky hair, black bomber jacket, fingerless gloves. Mei, 18, long purple hair in a high ponytail, white jacket, round earrings.\nSet: a dark game arcade with two glass claw machines side by side. In each machine lies one round yellow chick plush on a pile of gray balls.\nShot 1 (0-3s): Low angle. Kai and Mei walk up to the two machines at the same time and glare sideways at each other.\nShot 2 (3-5s): Split screen: two hands each drop a coin into a slot. Both machines light up.\nShot 3 (5-8s): Close-up of hands on joysticks moving in a blur, blue aura around Kai, purple aura around Mei, wind blowing from nowhere.\nShot 4 (8-11s): Inside the glass. Both metal claws drop like meteors, leaving trails of light, and grip their chick plush.\nShot 5 (11-14s): The claws rise slowly, shaking. Extreme close-up of Kai's eye, one drop of sweat, then Mei gritting her teeth.\nShot 6 (14-17s): Kai's claw opens and his chick falls back on the pile. He drops to his knees under a spotlight. Mei's chick falls into the chute and she raises it high in her right hand as confetti of light explodes.\nShot 7 (17-20s): Quiet, normal light. Mei crouches next to Kai and holds out the chick plush to him with both hands. She says: \"Best of three?\" He blushes and nods.\nAudio: epic choir and electric guitar, coin clinks, whooshes, then everything stops for normal arcade hum in the last shot. Only one spoken line.\nKeep: one chick plush per machine. No text, no subtitles, no logos, no watermark.",
+   "alt": "Two plush chicks in glowing claws, over-the-top sports anime",
+   "duration": 20,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391173934143299584.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-18-hamster-bakery.webp",
+   "aspect": "16:9",
+   "prompt": "Polished 3D animated family feature, soft fur, warm cinematic lighting like a tiny action movie, 16:9, 10 seconds, 5 shots.\nCharacter (same in every shot): General Biscuit, one chubby golden hamster with a red bandana around his head and a serious face, carrying a piping bag of whipped cream on his right shoulder like a cannon, held with both paws.\nEnemies: an army of small gingerbread men with simple white icing faces.\nSet: the counter of a small bakery at night with stacks of bread and flour floating in the air.\nShot 1 (0-2s): Low angle. Dozens of gingerbread men march across the counter out of the darkness, tiny feet drumming.\nShot 2 (2-4s): Close-up. Biscuit steps out from behind a baguette, narrows his eyes and lifts the piping bag.\nShot 3 (4-6.5s): Slow motion side view. He squeezes and a thick jet of whipped cream blasts across the counter, sweeping the front row off its feet into soft white foam.\nShot 4 (6.5-8s): He slides behind a cupcake. The bag is empty: he squeezes it and only a tiny puff comes out. He gulps. The shadows of the army fall over him.\nShot 5 (8-10s): The gingerbread men stand in front of him in silence. The smallest one steps forward, wipes cream from its own cheek, tastes it and smiles. The whole army cheers and lifts Biscuit up.\nAudio: marching drums, heroic brass, a whoosh of cream, a tiny pfft, silence, then happy cheering. No dialogue.\nKeep: one hamster, one piping bag. No text, no subtitles, no logos, no watermark.",
+   "alt": "A hamster defends a bakery with a piping bag, 3D animated feature style",
+   "duration": 10,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391174246333734912.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-19-style-shift-cafeteria.webp",
+   "aspect": "16:9",
+   "prompt": "One animated shot that changes its whole art style with every step, 16:9, 10 seconds, ONE continuous tracking shot from the front with no cuts.\nCharacter (the same person all the way through): Remi, 16, round glasses, short dark hair, yellow backpack, green jacket, white sneakers, holding one blue lunch tray with both hands.\nSet: a busy school cafeteria with long tables on both sides, students turning their heads to look.\nAction: Remi walks steadily toward the camera down the middle aisle. Every time a foot lands, a ripple spreads from the shoe across the whole picture and everything, Remi, students and room, changes into the next style while the pose and movement continue smoothly.\nStep 1 (0-2s): 1930s black-and-white rubber-hose cartoon. Step 2 (2-3.5s): bright flat modern TV cartoon with thick outlines. Step 3 (3.5-5s): clay stop motion. Step 4 (5-6.5s): pixel art video game. Step 5 (6.5-8s): watercolor storybook. Final step (8-10s): polished 3D animated feature. Remi stops, and a girl with red curly hair at the nearest table pulls out an empty chair. Remi's nervous face turns into a big smile.\nAudio: cafeteria noise and footsteps; the music changes instrument with every style: old piano, ukulele, kalimba, 8-bit beeps, harp, full orchestra. No dialogue.\nKeep: Remi's glasses, yellow backpack, green jacket and blue tray stay recognizable in every style. No text, no subtitles, no logos, no watermark.",
+   "alt": "A student walks through a cafeteria drawn as a watercolor storybook",
+   "duration": 10,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391174251589197824.mp4",
+   "poster": "/prototypes/site/models/kling-4-5/lp-20-harbor-diver.webp",
+   "aspect": "16:9",
+   "prompt": "Cinematic animated mecha action film, detailed hand-drawn look with 3D depth, storm light, heavy sense of scale, 16:9, 10 seconds, 5 shots.\nHero (same in every shot): one giant rusty-orange robot shaped like an old deep-sea diver, round brass helmet with one glowing yellow porthole, thick arms, two legs. It holds one huge ship's anchor on a chain in its RIGHT hand.\nMonster: one enormous dark-blue crab-like sea creature with glowing green eyes and two claws.\nSet: a harbor at dusk with cranes and stacked containers, big waves and rain.\nShot 1 (0-2s): Ground-level shot from the pier. The robot rises out of the sea, water pouring off the helmet, taller than the cranes. The porthole lights up.\nShot 2 (2-4s): The creature bursts out of the waves and slams a claw down. The robot blocks it with its left forearm. Sparks and spray.\nShot 3 (4-6.5s): The camera circles the robot as it swings the anchor overhead on its chain, faster and faster, the rain spinning into a ring.\nShot 4 (6.5-8.5s): The anchor flies and hits the creature square on the shell. Slow-motion shockwave, every window of water stops in the air, and the creature is thrown back into the sea.\nShot 5 (8.5-10s): Calm. The robot stands waist-deep in the harbor at sunset, rain stopping. A small seagull lands on its helmet. The robot tilts its head very carefully so it will not disturb it.\nAudio: deep metal groans, thunder, a heavy brass hit, huge impact, then water dripping and one gull call. No dialogue.\nKeep: one robot, one anchor, one creature. No people hurt. No text, no subtitles, no logos, no watermark.",
+   "alt": "A diver-shaped robot swings a ship's anchor in a storm, mecha animation",
+   "duration": 10,
+   "uploaded": "2026-12-15",
+   "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
+  }
  ]
 }

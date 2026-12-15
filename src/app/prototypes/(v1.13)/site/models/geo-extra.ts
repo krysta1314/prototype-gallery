@@ -68,6 +68,37 @@ export const MODEL_GEO: Record<string, ModelGeo> = {
       },
     ],
   },
+  "kling-4-5": {
+    /* 2026-12-15 按 Google 联想词改:kling 4.5 anime / ai animation / preview / vs happywan / release date / prompt guide / is kling 4.5 out */
+    metaTitle: "Kling 4.5 AI Video Generator for Anime | BuzzVideo",
+    metaDescription: "Make anime and AI animation up to 45 seconds with Kling 4.5. See real prompts, sound and dialogue, first and last frames, and 480p drafts on BuzzVideo.",
+    faq: [
+      {
+        q: "Kling 4.5 vs Kling 4.0: what's the difference?",
+        a: "Kling 4.5 makes clips of up to 45 seconds and can turn a 480p draft into the same video at 1080p. Kling 4.0 makes clips of up to 30 seconds and takes up to 10 reference images and 5 reference videos, which Kling 4.5 does not. Pick Kling 4.5 for longer stories and animation, and Kling 4.0 when a real product or person has to match your reference photos.",
+      },
+      {
+        q: "Kling 4.5 vs HappyWan: what's the difference?",
+        a: "Both make clips of up to 45 seconds at up to 1080p. HappyWan also takes up to 50 reference images, 10 reference videos and 10 audio clips, and can edit part of a finished video. Kling 4.5 works from text or a first and last frame, and turns a 480p draft into the same video at 1080p. Pick Kling 4.5 for anime and story scenes written as a prompt, and HappyWan when real products or people have to match your files.",
+      },
+      {
+        q: "Is Kling 4.5 out yet?",
+        a: "Kuaishou opened Kling 4.5 as a preview on December 14, 2026, and has not given a date for the full release. The preview already makes 45-second videos, 480p drafts and 1080p finals with sound.",
+      },
+      {
+        q: "Is Kling 4.5 good for anime and animation?",
+        a: "Yes. Most of the videos on this page are animation made with Kling 4.5: 2D anime, pencil drawing, clay stop motion, TV cartoon and 3D characters. Name the style in the first line of your prompt and describe each character once, then refer to them by name in every shot.",
+      },
+      {
+        q: "Can Kling 4.5 turn an image into a video?",
+        a: "Yes. Upload an image as the first frame, the last frame, or one of each. With both, Kling 4.5 starts on the first image, plays out the action you describe and ends on the second.",
+      },
+      {
+        q: "How does the Kling 4.5 draft mode work?",
+        a: "Generate the video at 480p first. If you like it, render that draft at 1080p and the story, timing and camera stay the same in sharper detail. If you don't, change the prompt and make another draft before you pay for 1080p.",
+      },
+    ],
+  },
   /* HappyWan(2026-12-07):问题照 OpenArt / Topview / Dreamina 三家落地页 FAQ 里共同出现的搜索说法挑 —— 和 HappyHorse / Wan 的关系、vs Wan 3.0、局部编辑(商用问题模板已自动带) */
   happywan: {
     metaTitle: "HappyWan AI Video Generator: 45s Videos, 70 References | BuzzVideo",

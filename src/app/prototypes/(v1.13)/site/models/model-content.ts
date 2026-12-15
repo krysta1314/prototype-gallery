@@ -274,6 +274,25 @@ function withGeoFaq(slug: string, faq: { q: string; a: string; low?: number }[])
 
 /* 个别模型的「Best uses」手写版(2026-12-07 Monica:HappyWan 照 openart.ai/ai-model/happy-wan 的 Built for Full Scenes and Short Dramas 四条去做去写;文案自己写，不照抄) */
 const GOOD_FOR: Record<string, { title: string; body: string }[]> = {
+  /* Kling 4.5(2026-12-15):四条按动画类型分，照 Higgsfield 的 Kling 4.5 页全动画方向;例子就是旁边那条成片 */
+  "kling-4-5": [
+    {
+      title: "Anime series and fight scenes",
+      body: "Anime runs on big poses, speed lines and one ridiculous idea taken seriously. Here, two rivals fight over a claw machine as if it were a championship final, and the action stays easy to follow from the first drop to the last line. Write the scene shot by shot with a time for each, and turn a manga page or a web novel chapter into a clip for YouTube or TikTok.",
+    },
+    {
+      title: "3D characters and mascots",
+      body: "A brand mascot needs to act, not just wave. Give Kling 4.5 a hamster baker with a piping bag and a gingerbread army, and you get a small action movie with soft fur, warm light and a joke at the end. Describe the character once with two or three details people will remember, then repeat the name in every shot to keep the look.",
+    },
+    {
+      title: "Cartoon shorts in any style",
+      body: "Kling 4.5 is not tied to one look. In this clip a new student crosses the cafeteria and the whole world changes with each step: old black-and-white cartoon, flat TV animation, clay, pixel art, watercolor and 3D. Use it to try a story in several styles before you commit, or make the style change itself the hook of a music video or a social post.",
+    },
+    {
+      title: "Action and mecha scenes",
+      body: "Giant robots only work when they feel heavy. Spell out the weight in the prompt, such as water pouring off the helmet or a swing that starts slowly, and Kling 4.5 times the impact and the sound together. That suits game trailers, pitch videos and concept tests, where a team needs to see the scene move before building it.",
+    },
+  ],
   /* Nano Banana 3(2026-12-09):四条从 Google DeepMind 模型页的能力里挑和广告 / 品牌团队最相关的(品牌一致、多语言、局部编辑、透明素材) */
   "nano-banana-3": [
     {
@@ -336,7 +355,7 @@ export function modelPageData(slug: string): ModelPageData | undefined {
   const topRes = f?.resolutions?.length && !qualityLevels ? fmtRes(f.resolutions[f.resolutions.length - 1]) : undefined;
   const capability =
     m.type === "video"
-      ? `that turns text${refBits.length ? ` and up to ${andList(refBits)}` : f?.notes?.some((n) => /keyframes to video/i.test(n)) ? ", a first frame or keyframes" : ""} into ${f?.durations ? `${f.durations[0]}–${f.durations[1]} second clips` : "video clips"}${topRes ? ` at up to ${topRes}` : ""}${f ? (f.soundOff ? " with optional native audio" : " with native audio") : ""}`
+      ? `that turns text${refBits.length ? ` and up to ${andList(refBits)}` : f?.notes?.some((n) => /keyframes to video/i.test(n)) ? ", a first frame or keyframes" : m.slug === "kling-4-5" ? " or a first and last frame" : ""} into ${f?.durations ? `${f.durations[0]}–${f.durations[1]} second clips` : "video clips"}${topRes ? ` at up to ${topRes}` : ""}${f ? (f.soundOff ? " with optional native audio" : " with native audio") : ""}`
       : m.type === "image"
         ? `that creates and edits images from text${refBits.length ? ` and ${r0?.images === 1 ? "" : "up to "}${andList(refBits)}` : ""}${topRes ? `, up to ${topRes}` : qualityLevels ? `, with ${f!.resolutions!.length} quality levels from ${f!.resolutions![0]} to ${f!.resolutions![f!.resolutions!.length - 1]}` : ""}`
         : "";
@@ -410,10 +429,10 @@ export function modelPageData(slug: string): ModelPageData | undefined {
     q: `Where can I use ${m.name}?`,
     a: isNew
       ? `${m.name} is coming to BuzzVideo in the next release, where it will sit alongside ${TOTAL_MODELS - 1} other AI video, image and audio models on one account.`
-      : `You can use ${m.name} on BuzzVideo, alongside ${TOTAL_MODELS - 1} other AI video, image and audio models on one account and one credit balance. Open ${m.name} in the ${m.type} generator, write a prompt and generate.`,
+      : `You can use ${m.name} on BuzzVideo, alongside ${slug === "kling-4-5" ? "the other leading" : `${TOTAL_MODELS - 1} other`} AI video, image and audio models on one account and one credit balance. Open ${m.name} in the ${m.type} generator, write a prompt and generate.`,
   });
   if (from) faq.push({ q: `How much does ${m.name} cost?`, a: `On BuzzVideo, ${single ? `${tierPhrase(fromLabel ?? "")} with ${m.name} costs ${from} credits` : `${m.name} starts at ${from} credits${fromLabel ? ` for ${tierPhrase(fromLabel)}` : ""}`}. ${prices.length > 1 ? `The full price list by ${m.type === "video" ? "length and resolution" : "setting"} is on this page.` : ""}`.trim() });
-  faq.push({ q: `How do I use ${m.name}?`, a: `${howTo[0].body} ${howTo[1].body}` });
+  faq.push({ q: `How do I use ${m.name}?`, a: `${slug === "kling-4-5" ? howTo[0].body.replace("the Marketing Agent", "Super Agent") : howTo[0].body} ${howTo[1].body}` });
   if (vs) faq.push({ q: `${m.name} vs ${vs.name}: which should I use?`, a: vsRule(m, vs) });
   /* 只有 MCP list_models 里查到的模型才说能在 ChatGPT / Claude 里用 */
   if (!isNew && f?.source === "list_models") faq.push({ q: `Can I use ${m.name} in ChatGPT or Claude?`, a: `Yes. Connect BuzzVideo MCP to ChatGPT or Claude and ask for ${m.name} by name in the chat. It runs on your BuzzVideo credits and needs the same plan as in the web app (${plans}).` });
@@ -524,7 +543,7 @@ export function modelPageData(slug: string): ModelPageData | undefined {
     fromSingle: single ? fromLabel : undefined,
     plans,
     promptTips: slug === "happywan" ? promptTips.map((t) => t.replace(/up to 50 reference images/, "up to 70 references")) : promptTips,
-    howTo: slug === "happywan" ? howTo.map((h) => ({ ...h, body: h.body.replace("up to 50 reference images", "up to 70 references") })) : howTo,
+    howTo: slug === "happywan" ? howTo.map((h) => ({ ...h, body: h.body.replace("up to 50 reference images", "up to 70 references") })) : slug === "kling-4-5" ? howTo.map((h) => ({ ...h, body: h.body.replace("the Marketing Agent", "Super Agent") })) : howTo,
     faq: withGeoFaq(m.slug, isNew ? faq : [...faq, { q: `Can I use ${m.name} outputs commercially?`, a: `Yes. Everything you generate on BuzzVideo, including with ${m.name}, can be used commercially on every plan.` }]),
     compare,
     related,

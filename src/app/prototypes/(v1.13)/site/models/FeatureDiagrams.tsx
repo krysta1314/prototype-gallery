@@ -54,6 +54,11 @@ export function diagramFor(keyOrTitle: string, m: ModelEntry, f?: ModelFacts): D
     "One ad, localized for each market": "text",
     "Fast edits on approved visuals": "result",
     "Stickers, cutouts and design assets": "cutout",
+    /* Kling 4.5 手写段落(2026-12-15):都有成片，这里只是兜底 */
+    frames: "longTake",
+    draft: "drafts",
+    camera: "res",
+    dialogue: "soundBuilt",
     /* HappyWan 手写段落(2026-12-07):成片生成前先用最接近的示意图 */
     edit: "result",
     cinematic: "res",
