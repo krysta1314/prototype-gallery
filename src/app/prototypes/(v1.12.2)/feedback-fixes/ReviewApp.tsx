@@ -24,7 +24,9 @@ function tint(hex: string, a: number) {
 export default function ReviewApp() {
   const params = useSearchParams();
   const router = useRouter();
-  const j = ITEM_BY_ID.has(params.get("j") ?? "") ? (params.get("j") as string) : ITEMS[0].id;
+  // 模型选择指引从 #33 拆到 #122 后,旧链接 ?j=33&s=hover… 仍打开同一个画面
+  const jParam = params.get("j") === "33" && params.get("s")?.startsWith("hover") ? "122" : (params.get("j") ?? "");
+  const j = ITEM_BY_ID.has(jParam) ? jParam : ITEMS[0].id;
   const bare = params.get("bare") === "1";
   const mod = SCREENS[j];
   const states = mod.spec.states;
@@ -178,7 +180,7 @@ function Nav({ current, go, onCollapse }: { current: string; go: (id: string) =>
             <PanelLeftClose size={16} />
           </button>
         </div>
-        <p className="mt-1 text-[12px] leading-[18px] text-[#5f6070]">52 条反馈的改后方案，编号对应 Notion「Web端需求列表」。画面可以直接点。</p>
+        <p className="mt-1 text-[12px] leading-[18px] text-[#5f6070]">53 条反馈的改后方案，编号对应 Notion「Web端需求列表」。画面可以直接点。</p>
         <button
           type="button"
           onClick={() => setOpen(allOpen ? new Set(curMod ? [curMod] : []) : new Set(MODULES.map((m) => m.key)))}
@@ -220,7 +222,7 @@ function Nav({ current, go, onCollapse }: { current: string; go: (id: string) =>
                           className={`flex w-full items-start gap-1.5 rounded-lg py-[6px] pr-2 pl-2 text-left text-[13px] leading-[18px] transition-colors ${on ? "bg-white font-semibold text-[#1a1a2e] shadow-[0_1px_2px_rgba(26,26,46,0.08)]" : "text-[#3a3b45] hover:bg-white/60"}`}
                         >
                           <span className="flex h-[18px] w-[13px] shrink-0 items-center justify-center">{on ? <span className="size-1.5 rounded-full" style={{ backgroundColor: m.color }} /> : null}</span>
-                          <span className="w-6 shrink-0 text-[12px] text-[#8a8b98] tabular-nums">{it.id}</span>
+                          <span className="w-7 shrink-0 text-[12px] text-[#8a8b98] tabular-nums">{it.id}</span>
                           <span className="line-clamp-2">{it.title}</span>
                         </button>
                       </li>

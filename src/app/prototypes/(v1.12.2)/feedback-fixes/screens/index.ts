@@ -33,6 +33,7 @@ import * as s30 from "./s30";
 import * as s31 from "./s31";
 import * as s32 from "./s32";
 import * as s33 from "./s33";
+import * as s122 from "./s122";
 import * as s34 from "./s34";
 import * as s35 from "./s35";
 import * as s36 from "./s36";
@@ -106,4 +107,5 @@ export const SCREENS: Record<string, ScreenModule> = {
   "50": s50 as unknown as ScreenModule,
   "51": s51 as unknown as ScreenModule,
   "52": s52 as unknown as ScreenModule,
+  "122": s122 as unknown as ScreenModule,
 };

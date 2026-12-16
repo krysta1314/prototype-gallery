@@ -1,5 +1,5 @@
 /**
- * v1.12.2 反馈修复 · 52 条需求的菜单数据。
+ * v1.12.2 反馈修复 · 53 条需求的菜单数据(#122 从 #33 拆出)。
  * 一条需求 = Notion「Web端需求列表」里的一页,id 就是编号,title 与 Notion 需求名称一致(去掉「#NN 【类型】」前缀),Notion 改名时这里同步改。
  * 菜单按产品模块分组(一级 = 模块，带模块色;叶子 = 需求)。
  * 每条需求的界面在 screens/sNN.tsx,说明文案(功能说明 / 异常情况)和演示状态也写在那个文件的 spec 里。
@@ -43,7 +43,8 @@ export const ITEMS: Item[] = [
   { id: "11", title: "跨镜头一致性：人物 / 宠物 / 产品锁定为可复用元素，同一项目共享声音和色调", module: "quality" },
   { id: "30", title: "视频生成：参考图要能标明「首帧」还是「产品参考」（Kling 片尾变回白底产品图）", module: "quality" },
   { id: "32", title: "视频局部修改：框选不满意的位置加修改指令，不用整段重出", module: "quality" },
-  { id: "33", title: "模型选择指引：标明每个模型适合什么，配 2 分钟新手教程", module: "quality" },
+  { id: "33", title: "新手引导视频：画布顶栏加 Tutorial 入口，2 分钟分步教程", module: "quality" },
+  { id: "122", title: "模型选择指引：标明每个模型适合什么，显示每秒积分", module: "quality" },
   { id: "35", title: "真人肖像防护：prompt 写名人名字 + 上传人像，Wan 3.0 Prime 照常出片（后台已核实）", module: "quality" },
 
   { id: "14", title: "配音：逐字读音修正、单句重新生成、语速 / 重音 / 停顿控制", module: "audio" },

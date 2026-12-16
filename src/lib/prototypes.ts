@@ -140,8 +140,8 @@ export const PROTOTYPES: Prototype[] = [
   },
   {
     slug: "feedback-fixes",
-    title: "v1.12.2 反馈修复 · 52 条需求的改后方案",
-    desc: "Notion「Web端需求列表」v1.12.2 的 52 条反馈(Ryan、销售、Academy 培训、设计评审)逐条做成改后的产品界面，按模块分组:Marketing Agent、Canvas 基础操作、Canvas 节点与模板、生成质量与模型、声音与配音、工作区 · MCP · 其他。每条有演示状态和 PM 式功能说明 / 异常情况，网址 ?j=编号 直接打开某一条，&bare=1 只看界面。",
+    title: "v1.12.2 反馈修复 · 53 条需求的改后方案",
+    desc: "Notion「Web端需求列表」v1.12.2 的 53 条反馈(Ryan、销售、Academy 培训、设计评审)逐条做成改后的产品界面，按模块分组:Marketing Agent、Canvas 基础操作、Canvas 节点与模板、生成质量与模型、声音与配音、工作区 · MCP · 其他。每条有演示状态和 PM 式功能说明 / 异常情况，网址 ?j=编号 直接打开某一条，&bare=1 只看界面。",
     date: "2026-12-03",
     href: "/prototypes/feedback-fixes",
     version: "v1.12.2",
@@ -150,8 +150,8 @@ export const PROTOTYPES: Prototype[] = [
   },
   {
     slug: "model-guide",
-    title: "#33 模型选择指引 · 全部模型卡片",
-    desc: "后台启用的 51 个生成模型（视频 20、图片 18、音频 13）每个一张模型卡：一句大白话、能做什么、最佳使用场景、积分、标签、示例。和画布模型下拉里悬停弹出的卡片同一份数据，开发和运营照这页配置。",
+    title: "#122 模型选择指引 · 全部模型配置表",
+    desc: "后台启用的 51 个生成模型（视频 20、图片 18、音频 13）全部字段做成一张表：示例素材（视频 / 图片 / 音频可直接看和播）、下拉里的一句话、积分、能做什么、最佳使用场景、标签、模式、时长、清晰度、比例、参考素材上限。默认显示模型卡，可切换成表格。和画布模型下拉同一份数据，开发和运营照这页配置。",
     date: "2026-12-11",
     href: "/prototypes/model-guide",
     version: "v1.12.2",

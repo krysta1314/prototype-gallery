@@ -752,7 +752,7 @@ function ModelMenu({ kind, draft, onPick, maxH, up }: { kind: Kind; draft: Draft
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[14px] leading-5 font-medium text-[#250B03]">{x.name}</span>
-                    <span className="mt-0.5 block truncate text-[12px] leading-4 text-[#6F6C6C]">{x.desc}</span>
+                    <span className="mt-0.5 line-clamp-2 text-[12px] leading-4 text-[#6F6C6C]">{x.desc}</span>
                   </span>
                   {on ? <Check size={17} className="shrink-0 text-[#250B03]" aria-label="Current model" /> : null}
                   {n !== undefined ? (
@@ -768,8 +768,9 @@ function ModelMenu({ kind, draft, onPick, maxH, up }: { kind: Kind; draft: Draft
         ))}
         {hit.length ? null : <p className="px-3 py-8 text-center text-[13px] text-[#6F6C6C]">No models match “{q}”.</p>}
       </div>
+      {/* 间隙用 padding 不用 margin:鼠标从列表移到卡上时不会断开,卡里的声音开关才点得到 */}
       {hover?.guide ? (
-        <div ref={card} className={`pointer-events-none absolute w-[300px] ${flip ? "right-full mr-2" : "left-full ml-2"} ${up ? "bottom-0" : "top-0"}`}>
+        <div ref={card} className={`absolute w-[308px] ${flip ? "right-full pr-2" : "left-full pl-2"} ${up ? "bottom-0" : "top-0"}`}>
           <ModelCard m={hover.guide} credits={rateLine(switchModel(draft, hover.id).draft)} className="shadow-[0_4px_12px_rgb(37_11_3/0.08)]" />
         </div>
       ) : null}

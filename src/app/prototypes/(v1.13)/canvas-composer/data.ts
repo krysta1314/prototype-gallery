@@ -80,6 +80,7 @@ const build = (kind: Kind, m: Partial<Model> & Pick<Model, "name" | "desc" | "co
     guide: g,
     ...m,
     company: g ? companyOf(g) : m.company,
+    desc: g?.desc ?? m.desc, // 一句话说明以模型卡为准,只维护一处
   };
 };
 const v = (m: V) => build("video", m);
@@ -97,7 +98,7 @@ export const MODELS: Model[] = [
   v({ name: "Wan 3.0", company: "Alibaba", desc: "30s single takes with native audio", refs: [10, 5, 5], ratios: A7, res: ["480p", "720p", "1080p"], defaultRes: "720p", secs: [2, 30, 5], autoSecs: true, soundOff: true, modes: ["omni", "frames"] }),
   v({ name: "HappyWan", company: "Alibaba", desc: "45s native video with up to 70 references", refs: [50, 10, 10], ratios: A7, res: ["480p", "720p", "1080p"], defaultRes: "720p", secs: [2, 45, 5], autoSecs: true, soundOff: true, modes: OFEX }),
   v({ name: "HappyWan Prime", company: "Alibaba", desc: "Faster HappyWan with the same 45s length", refs: [50, 10, 10], ratios: A7, res: ["480p", "720p", "1080p"], defaultRes: "720p", secs: [2, 45, 5], autoSecs: true, soundOff: true, modes: OFEX }),
-  v({ name: "Kling 4.0", company: "Kuaishou", desc: "Up to 30s with dialogue, ambience and effects", refs: [10, 5, 0], ratios: ["Auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"], res: ["720p", "1080p", "4K"], defaultRes: "720p", secs: [3, 30, 5], modes: ["omni", "keyframes", "edit"] }),
+  v({ name: "Kling 4.0", company: "Kuaishou", desc: "Up to 30s with dialogue, ambience and effects", refs: [10, 5, 3], ratios: ["Auto", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"], res: ["720p", "1080p", "4K"], defaultRes: "720p", secs: [3, 30, 5], modes: ["omni", "keyframes", "edit"] }),
   v({ name: "Kling 3.0", company: "Kuaishou", desc: "Multi-shot scenes with dialogue at up to 4K", refs: [5, 1, 0], ratios: K3, res: ["720p", "1080p", "4K"], secs: [3, 15, 5], soundOff: true, modes: ["frames"] }),
   v({ name: "Kling 3.0 Omni", company: "Kuaishou", desc: "Keeps products and characters consistent", refs: [7, 0, 0], ratios: K3, res: ["720p", "1080p", "4K"], secs: [3, 15, 5], soundOff: true, modes: ["omni", "frames", "edit"] }),
   v({ name: "MiniMax H3", company: "MiniMax", desc: "Native audio, lip sync and consistent characters", refs: [9, 3, 3], ratios: S6, res: ["480P", "768P", "2K", "4K"], defaultRes: "768P", secs: [5, 15, 5], modes: ["omni", "frames"] }),
