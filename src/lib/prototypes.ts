@@ -172,7 +172,7 @@ export const PROTOTYPES: Prototype[] = [
     desc: "字节长视频模型 Seedance 3.0 的官网落地页(/seedance-3-0),按已发布写，等官方发布后再上线。内容照微信百科词条:10 分钟以上、导演级运镜、叙事记忆链、四语对白、内置调色、多模态输入;四个用途、提示词写法、和 2.6 / 2.5 对比、参数表、FAQ。参数官方还没公布，上线前逐条核对;片子是早期 Seedance 做的，页面写明了。",
     date: "2026-12-16",
     href: "/prototypes/site/seedance-3-0",
-    version: "v1.14",
+    version: "v1.13",
   },
   {
     slug: "model-seedance-2-6",
@@ -180,7 +180,7 @@ export const PROTOTYPES: Prototype[] = [
     desc: "字节 12 月 16 日发布的 Seedance 2.6 官网落地页(/seedance-2-6),参考 Dreamina 的 2.6 页，按已上线写。首屏、示例提示词、三步用法、五条能力(30 秒一镜到底 / 50 个参考 / 高速动作 / 局部编辑 / 续写)、四个用途、和 2.5 / Kling 4.5 对比、参数表、FAQ。时长、分辨率、参考数量来自第三方，上线前按后台再核;片子是早期 Seedance 做的，页面写明了。",
     date: "2026-12-16",
     href: "/prototypes/site/seedance-2-6",
-    version: "v1.14",
+    version: "v1.13",
   },
   {
     slug: "model-kling-4-5",
