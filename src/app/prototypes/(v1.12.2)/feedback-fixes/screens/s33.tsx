@@ -7,9 +7,9 @@ import { useState } from "react";
 
 import { ArrowRight, ArrowUpRight, Check, ChevronDown, GraduationCap, Play, Settings2 } from "lucide-react";
 import type { ScreenProps, ScreenSpec } from "../types";
-import { Btn, MEDIA, Media, Modal } from "../kit";
+import { Btn, CreditIcon, MEDIA, Media, Modal } from "../kit";
 import { Board, EmptyBody, Node, NODE_ICON, Wire } from "./_canvas";
-import { guideByCompany, guideOf, type GuideKind } from "./_model-guide";
+import { creditsLine, creditsShort, guideByCompany, guideOf, type GuideKind } from "./_model-guide";
 import { GuideLogo, ModelCard } from "./_model-card";
 
 export const spec: ScreenSpec = {
@@ -17,7 +17,7 @@ export const spec: ScreenSpec = {
     {
       id: "hover",
       label:
-        "模型说明改成大白话；鼠标移到模型上，下拉右边弹出模型卡：示例视频铺满顶部（画面上不压字），下面是模型名、能做什么、最佳使用场景（带例子），最下面是标签。备注：做了 Canvas Agent 之后画布体验会更好，Agent 会自动选择合适的模型",
+        "模型说明改成大白话，每行右侧直接显示每秒多少积分；鼠标移到模型上，下拉右边弹出模型卡：示例视频铺满顶部（画面上不压字），下面是模型名、每秒积分单价、能做什么、最佳使用场景（带例子），最下面是标签。备注：做了 Canvas Agent 之后画布体验会更好，Agent 会自动选择合适的模型",
       problem:
         "① 不知道该用哪个模型：Renee「although there're descriptions, but dont know when to use which AI model」；同事反映各模型积分差很多（Kling 3.0 1080p 每 4 秒 108 credits，Seedance 2.5 要 683）",
     },
@@ -68,7 +68,8 @@ export const spec: ScreenSpec = {
     "① 模型下面的说明文字改成一句大白话，鼠标移上去再弹示例卡，用户对比着选。",
     "① 备注：做了 Canvas Agent 之后画布体验会更好，Agent 会自动选择合适的模型，用户不用自己挑。",
     "说明文字：每个模型下面的灰字从技术描述改成一句大白话，写清用它能做什么（照即梦的写法）。",
-    "悬停模型卡：鼠标移到某个模型上，下拉右边弹出卡片——示例（视频 / 图片 / 可点播的音频）铺满顶部，画面上不压字 → 模型名 → 积分（视频统一写「5 秒 720p 要多少」，图片写每张，方便横向比）→ What it can do 能做什么 → Best for 最佳使用场景，每条带一个具体例子 → 最下面是标签（小圆角：快 / 适合打草稿绿色，画质紫色，其余灰色；成本档 Low / Mid / High cost 由积分自动算，绿 / 琥珀 / 橙；模式标签 Text to Video / Omni Reference / First & Last Frame / Keyframes / Edit Video / Extend Video 用蓝色）。",
+    "下拉显示积分：每个模型名字右侧直接写积分，视频写每秒多少（如「46.4 / s」），图片写每张；和模型卡里是同一个数，切换清晰度时一起变。查不到价的不显示。",
+    "悬停模型卡：鼠标移到某个模型上，下拉右边弹出卡片——示例（视频 / 图片 / 可点播的音频）铺满顶部，画面上不压字 → 模型名 → 积分（视频写每秒单价，如「46.4 credits / s at 720p」，按当前选中的清晰度显示；图片写每张）→ What it can do 能做什么 → Best for 最佳使用场景，每条带一个具体例子 → 最下面是标签（小圆角：快 / 适合打草稿绿色，画质紫色，其余灰色；成本档 Low / Mid / High cost 由积分自动算，绿 / 琥珀 / 橙；模式标签 Text to Video / Omni Reference / First & Last Frame / Keyframes / Edit Video / Extend Video 用蓝色）。",
     "覆盖范围：后台（dev）现在启用的全部 51 个生成模型都配了卡片——视频 20、图片 18、音频 13（配音 8、音乐 4、音效 1）。视频、图片、音频节点的模型下拉用同一套；下拉按公司分组（ByteDance / Kling / Alibaba / MiniMax / Google…），组头写公司名和模型数、滚动时吸顶；音频也按公司分组，模型名后标 Voiceover / Music / Sound effects。全部卡片的对照页：/prototypes/model-guide（开发和运营照这页配置）。",
     "内容来源：模式、时长、分辨率、参考素材上限取自后台模型配置；积分取自线上定价接口（线上还没有的模型用 dev 报价，对照页上标了 dev）；示例用官网模型页里该模型真实生成的成片。这套字段以后也喂给 Canvas Agent，用来推荐最合适的模型。",
     "② 不单独做：常用动作 prompt 范本并到 #06「AI 帮写 / 优化 prompt」一起做。",
@@ -521,7 +522,7 @@ function ModelScene({ state }: { state: string }) {
           <ChevronDown size={16} className="ml-auto text-[#6F6C6C]" />
         </div>
 
-        {/* 模型多了以后列表在下拉里滚动;按公司分组,组头吸顶。音频每行右侧标 配音 / 音乐 / 音效 */}
+        {/* 模型多了以后列表在下拉里滚动;按公司分组,组头吸顶。音频的说明文字前面标 配音 / 音乐 / 音效 */}
         <div className="mt-1.5 max-h-[540px] overflow-y-auto rounded-lg border border-[#E8E8E8] px-1 pb-1">
           {guideByCompany(kind).map((g) => (
             <div key={g.company}>
@@ -543,11 +544,21 @@ function ModelScene({ state }: { state: string }) {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 text-[14px] font-semibold text-[#250B03]">
                         {m.name}
-                        {m.sub ? <span className="shrink-0 text-[11px] font-medium whitespace-nowrap text-[#9E9E9E]">{m.sub}</span> : null}
+                        {/* 积分放在名字这一行,说明文字用满整行不被挤断 */}
+                        {creditsShort(m) ? (
+                          <span aria-label={creditsLine(m)} className="ml-auto flex shrink-0 items-center gap-1 text-[12px] font-medium whitespace-nowrap text-[#6F6C6C] tabular-nums">
+                            <CreditIcon size={11} />
+                            {creditsShort(m)}
+                          </span>
+                        ) : null}
+                        {/* 勾固定占位,选中与否积分都对齐 */}
+                        <span className={`w-[15px] shrink-0 ${creditsShort(m) ? "" : "ml-auto"}`}>{on ? <Check size={15} className="text-[#FF5E1A]" /> : null}</span>
                       </div>
-                      <div className="line-clamp-2 text-[12px] leading-[18px] text-[#6F6C6C]">{m.desc}</div>
+                      <div className="line-clamp-2 text-[12px] leading-[18px] text-[#6F6C6C]">
+                        {m.sub ? <span className="font-semibold">{m.sub} · </span> : null}
+                        {m.desc}
+                      </div>
                     </div>
-                    {on ? <Check size={15} className="mt-1 text-[#FF5E1A]" /> : null}
                   </div>
                 );
               })}

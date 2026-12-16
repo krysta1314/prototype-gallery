@@ -1000,9 +1000,25 @@ export function costTier(m: GuideModel): CostTier | undefined {
   if (m.kind === "image") return n <= 8 ? "Low cost" : n <= 20 ? "Mid cost" : "High cost";
   return undefined;
 }
+/** 按时长计费的模型换算成每秒单价(和 v1.13 画布输入框同一写法);不按时长计费的返回 undefined */
+function perSecond(m: GuideModel): { n: number; at?: string } | undefined {
+  if (!m.credits) return undefined;
+  if (m.credits.per === "per second") return { n: m.credits.n };
+  const hit = /^for (\d+)s(?: at (.+))?$/.exec(m.credits.per);
+  return hit ? { n: Math.max(0.1, Math.round((m.credits.n / Number(hit[1])) * 10) / 10), at: hit[2] } : undefined;
+}
+/** 下拉每行右侧的积分,和模型卡同一个数:视频写每秒,图片写每张最低价 */
+export function creditsShort(m: GuideModel): string | undefined {
+  if (!m.credits) return undefined;
+  const r = perSecond(m);
+  return r ? `${r.n} / s` : `${m.credits.from ? "From " : ""}${m.credits.n}`;
+}
+/** 模型卡名字下面那行积分 */
 export function creditsLine(m: GuideModel): string | undefined {
   if (!m.credits) return undefined;
   const { n, per, from } = m.credits;
+  const r = perSecond(m);
+  if (r) return `${r.n} ${r.n === 1 ? "credit" : "credits"} / s${r.at ? ` at ${r.at}` : ""}`;
   return `${from ? "From " : ""}${n} ${n === 1 ? "credit" : "credits"} ${per}`;
 }
 

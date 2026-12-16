@@ -45,7 +45,7 @@ export default function Guide() {
 
         <ul className="mt-5 grid gap-x-8 gap-y-1.5 text-[13px] leading-5 text-[#5f6070] md:grid-cols-2">
           <li>模型清单、模式、时长、分辨率、参考素材上限：dev 后台启用的模型（2026-12-11）。</li>
-          <li>积分：线上定价接口（2026-12-11）。视频统一取「5 秒、720p」，图片取最低一档。</li>
+          <li>积分：线上定价接口（2026-12-11）。视频写每秒单价（720p），图片取最低一档。</li>
           <li>{devPriced} 个模型线上还没有定价，用的是 dev 报价，卡片下方标了「dev 报价」，上线前再核。</li>
           <li>{noSample} 个模型还没有示例成片（卡片没有示例区）；{noPrice} 个查不到价（多为按字数计费的配音模型）。</li>
         </ul>
