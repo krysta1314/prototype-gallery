@@ -2,7 +2,7 @@
 // 规则：只放 BuzzVideo 真实生成过的成片;知道是哪个模型做的就标模型名，不知道就只写「Made on BuzzVideo」,不张冠李戴。
 
 import { MODELS, type ModelType } from "../../site-nav/models-catalog";
-import { mediaOf, type Sample } from "../models/model-media";
+import { EARLIER, mediaOf, type Sample } from "../models/model-media";
 import { modelHref } from "../models/model-content";
 
 export type Pic = Sample & {
@@ -16,7 +16,7 @@ export type Pic = Sample & {
 /** 某一类(图片 / 视频 / 音频)的全部真实成片，带模型名 */
 export function picsOf(type: ModelType): Pic[] {
   const out: Pic[] = [];
-  for (const m of MODELS.filter((x) => x.type === type)) for (const s of mediaOf(m.slug)) if (s.kind === type) out.push({ ...s, model: m.name, modelSlug: m.slug });
+  for (const m of MODELS.filter((x) => x.type === type && !EARLIER[x.slug])) for (const s of mediaOf(m.slug)) if (s.kind === type) out.push({ ...s, model: m.name, modelSlug: m.slug });
   if (type === "video") out.push(...SKILL_VIDEOS);
   return out;
 }

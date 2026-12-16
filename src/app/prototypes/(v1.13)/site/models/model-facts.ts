@@ -34,6 +34,9 @@ export const FACTS: ModelFacts[] = [
   V("seedance-2-5", [4, 30], ["480p", "720p", "1080p"], ["1:1", "3:4", "4:3", "9:16", "16:9", "21:9"], { images: 30, videos: 10, audios: 10 }, true),
   V("seedance-2-5-flash", [4, 30], ["480p", "720p"], ["Adaptive", "21:9", "16:9", "4:3", "1:1", "3:4", "9:16"], { images: 10, videos: 5, audios: 5 }, true),
   V("seedance-2-0", [4, 15], ["480p", "720p", "1080p", "4K"], ["1:1", "3:4", "4:3", "9:16", "16:9", "21:9"], { images: 9, videos: 3, audios: 3 }, true),
+  /* Seedance 2.6(2026-12-16):官方只公布了能力(参考、编辑、延长、长镜头),没公布时长 / 分辨率 / 参考数量;下面的数字来自第三方 Evolink,比例没人写所以留空。接入后按 dev 后台改。
+     Seedance 3.0 官方没有任何参数，不在这里写，页面上的数字照微信百科词条，在 model-content.ts 的 HANDWRITTEN */
+  V("seedance-2-6", [4, 30], ["720p", "1080p", "4K"], [], { images: 30, videos: 10, audios: 10 }, true, ["Text to video, image to video with a first and last frame, reference to video, video editing and video extension."], "notion-v1.13"),
   V("seedance-2-0-fast", [4, 15], ["480p", "720p"], ["1:1", "3:4", "4:3", "9:16", "16:9", "21:9"], { images: 9, videos: 3, audios: 3 }, true),
   V("seedance-2-0-mini", [4, 15], ["480p", "720p"], ["1:1", "3:4", "4:3", "9:16", "16:9", "21:9"], { images: 9, videos: 3, audios: 3 }, true),
   V("kling-4-0", [3, 30], ["720p", "1080p"], ["Auto", "16:9", "9:16", "1:1", "21:9"], { images: 10, videos: 5 }, false),

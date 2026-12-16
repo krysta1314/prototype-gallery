@@ -27,7 +27,7 @@ const UAT_QUOTES: Record<string, { label: string; credits: number }[]> = {
 };
 /* 套餐(pricing 页 + 2026-11-10 博客 BRIEF):Free 只能用 Seedream 4.5 / 5.0 lite 出图;Seedance 2.5 / 2.0 要 Pro 起 */
 const FREE_OK = new Set(["seedream-4-5", "seedream-5-0-lite", "seed-audio-1-0"]);
-const PRO_ONLY = new Set(["seedance-2-5", "seedance-2-0"]);
+const PRO_ONLY = new Set(["seedance-2-5", "seedance-2-0", "seedance-2-6" /* 2026-12-16 先跟 2.5 一样，上线时确认 */]);
 
 export type PriceRow = { label: string; credits: number };
 export type ModelPageData = {
@@ -237,6 +237,7 @@ const maxRes = (f?: ModelFacts) => (f?.resolutions?.length ? fmtRes(f.resolution
 const hasAlpha = (f?: ModelFacts) => !!f?.notes?.some((n) => /transparent/i.test(n));
 
 function matchupRow(x: ModelEntry): Record<string, string> {
+  if (HANDWRITTEN[x.slug]) return HANDWRITTEN[x.slug].matchup;
   const f = factsOf(x.slug);
   const from = fromOf(x);
   const row: Record<string, string> = { Developer: x.vendor, "Best for": x.desc };
@@ -248,7 +249,7 @@ function matchupRow(x: ModelEntry): Record<string, string> {
   if (x.type === "image") row["Max quality"] = maxRes(f) ?? "—";
   if (x.type !== "audio") row["Reference images"] = f?.refs?.images ? String(f.refs.images) : "—";
   if (x.type === "image") row["Transparent background"] = f ? (hasAlpha(f) ? "Yes" : "No") : "—";
-  row["Price on BuzzVideo"] = x.release === "v1.13" ? "At launch" : from ? `From ${from} credits` : "—";
+  row["Price on BuzzVideo"] = x.release === "v1.13" ? "At launch" : from ? `From ${from} credits` : x.slug === "seedance-2-6" ? "Shown before you create" : "—";
   return row;
 }
 
@@ -272,8 +273,49 @@ function withGeoFaq(slug: string, faq: { q: string; a: string; low?: number }[])
   return [...gen, ...geo].map(({ q, a }) => ({ q, a }));
 }
 
+/** 2026-12-15 起新写的页面：产品名用 Super Agent,不写「N other models」 */
+const NEW_COPY = new Set(["kling-4-5", "seedance-2-6", "seedance-3-0"]);
+
 /* 个别模型的「Best uses」手写版(2026-12-07 Monica:HappyWan 照 openart.ai/ai-model/happy-wan 的 Built for Full Scenes and Short Dramas 四条去做去写;文案自己写，不照抄) */
 const GOOD_FOR: Record<string, { title: string; body: string }[]> = {
+  /* Seedance 2.6(2026-12-16):四条照 Dreamina 2.6 页的用途(一镜短片、产品特写、时尚)+ 我们客户最常做的 UGC 广告 */
+  "seedance-2-6": [
+    {
+      title: "Short dramas and story scenes",
+      body: "An old man gets the last haircut of the day, tells a joke, and shakes the barber's hand a little too long. A small story like this needs the same two faces in every shot. Give each character a name, one outfit and a reference image, then write the scene shot by shot with the spoken lines in quotes. Thirty seconds is enough for the setup, the moment and the goodbye.",
+    },
+    {
+      title: "Food and product close-ups",
+      body: "Close-ups sell food: the patty hitting the griddle, the cheese going soft, the burger handed through the window. List the shots in order and name one texture to notice in each, such as crisp edges or steam. For a packaged product, add photos of the front, back and label so the print stays right when the camera gets close.",
+    },
+    {
+      title: "Fashion and campaign films",
+      body: "One strong image can carry a whole campaign. Here it is a blue silk cape that runs across the dunes like a river. Describe how the fabric moves, how the light hits it and where the camera ends up. Upload the garment from a few angles, and render the final cut at 4K when it goes on a landing page or a store screen.",
+    },
+    {
+      title: "Creator-style ads",
+      body: "A creator holding a bag up to her phone feels like a tip from a friend. Ask for an arm's-length selfie shot, natural daylight and a little camera shake, and write the line the way people talk. Keep the same person and bag as references, and you can make a new opening line for every ad test.",
+    },
+  ],
+  /* Seedance 3.0(2026-12-16):照微信百科词条的用途(短剧 / 广告 / 游戏过场 / 微课和产品介绍) */
+  "seedance-3-0": [
+    {
+      title: "Full short drama episodes",
+      body: "A micro-drama episode runs one to three minutes, which used to mean stitching many short clips. With ten minutes or more in one generation, a full episode comes out in one pass, with the same barista, the same cafe and the same rain from the first line to the cliffhanger.",
+    },
+    {
+      title: "Ads with every cutdown",
+      body: "Make the long brand film once, then take the 30, 15 and 6 second versions from it. Every cut shares the same runner, street and light, because they come from the same video and not from separate generations.",
+    },
+    {
+      title: "Game cutscenes and trailers",
+      body: "A cutscene needs a hero who looks the same in every shot and a camera that follows the storyboard. Writing the moves as directions and keeping the character design locked lets a small team test a full scene before building it in the engine.",
+    },
+    {
+      title: "Lessons and product tours",
+      body: "Tutorials, property tours and product walkthroughs need time to explain. A longer video with narration built in covers the whole tour in one piece, and the same script can be voiced again in another supported language.",
+    },
+  ],
   /* Kling 4.5(2026-12-15):四条按动画类型分，照 Higgsfield 的 Kling 4.5 页全动画方向;例子就是旁边那条成片 */
   "kling-4-5": [
     {
@@ -332,6 +374,52 @@ const GOOD_FOR: Record<string, { title: string; body: string }[]> = {
   ],
 };
 
+/* ── 没有官方参数、整页手写的模型(2026-12-16 Seedance 3.0)──
+   Monica 同日定:「就当成已经发布在做」,照已上线写，不写 expected / reported,首屏用普通提示词框。
+   内容照她给的微信百科词条，词条是孤证、官方还没公布参数 —— 这一页要等官方发布后再上线，上线前逐条核对时长、分辨率、语言和输入。
+   词条里的「内部测试 18 分钟」、「9 图 3 视频 3 音频」没写进页面(前者没法核实，后者比 2.5 的 30 图还少);Netflix / IMAX 是别家商标，写成 film、wide-screen、streaming drama。
+   有了真实参数后:删掉这一条，在 model-facts.ts 补 V(...)。 */
+type Handwritten = { definition: string; facts: [string, string][]; note: string; howTo: { title: string; body: string }[]; promptTips: string[]; faq: { q: string; a: string }[]; matchup: Record<string, string> };
+const HANDWRITTEN: Record<string, Handwritten> = {
+  "seedance-3-0": {
+    definition:
+      "Seedance 3.0 is an AI video model from ByteDance, the company behind Seedance 2.6. It makes videos of 10 minutes or more at up to 4K, with camera control in plain language and dialogue in four languages. It is available on BuzzVideo now.",
+    facts: [
+      ["Developer", "ByteDance Seed"],
+      ["Type", "Video model"],
+      ["Video length", "10 minutes or more"],
+      ["Resolution", "Up to 4K"],
+      ["Inputs", "Text, images, video and audio"],
+      ["Sound", "Dialogue, effects and music"],
+      ["Spoken languages", "English, Chinese, Japanese, Korean"],
+    ],
+    note: "Longer videos use more credits. The generator shows the exact price before you create.",
+    howTo: [
+      { title: "Choose Seedance 3.0", body: "Open the video generator, pick Seedance 3.0 and add your photos, clips or audio if you have them." },
+      { title: "Write your scene as a shot list", body: "Give each shot a time, an action and a camera move. Describe each character once, then use the name in every shot." },
+      { title: "Create, then refine", body: "Watch the full scene, change the line or camera move that needs work, and download the final video." },
+    ],
+    promptTips: [
+      "Split the story into scenes, then number the shots in each scene",
+      "Write camera moves as directions: push in, pan left, over her shoulder",
+      "Describe each character once, then use the name in every shot",
+      "Put spoken lines in quotes and say which language they are in",
+    ],
+    faq: [
+      { q: "What is Seedance 3.0?", a: "Seedance 3.0 is an AI video model from ByteDance's Seed team, following Seedance 2.6. It makes videos of 10 minutes or more, follows camera directions written in plain language, keeps characters consistent through a long story and creates dialogue in four languages." },
+      { q: "Is Seedance 3.0 out?", a: "Yes. You can use Seedance 3.0 online on BuzzVideo, in the same account as Seedance 2.6 and other leading video models." },
+      { q: "What features does Seedance 3.0 have?", a: "Videos of 10 minutes or more, camera direction in plain language, a memory that keeps characters and places the same through a long story, dialogue with lip sync, built-in color looks, output at up to 4K, and text, photo, video and audio inputs." },
+      { q: "How long can a Seedance 3.0 video be?", a: "Seedance 3.0 makes videos of 10 minutes or more in one generation. For comparison, Seedance 2.6 makes clips of up to 30 seconds." },
+      { q: "Which languages can Seedance 3.0 characters speak?", a: "English, Chinese, Japanese and Korean, with lip sync for each language. Put the spoken line in quotes in your prompt and name the language." },
+      { q: "Seedance 3.0 vs Seedance 2.6: what's the difference?", a: "Seedance 3.0 makes full scenes or episodes of 10 minutes or more in one generation. Seedance 2.6 makes clips of up to 30 seconds and is the quicker choice for a single ad or social video. Both work from text, images, video and audio at up to 4K." },
+      { q: "Seedance 3.0 vs Seedance 2.5: what's the difference?", a: "Seedance 2.5 makes clips of 4 to 30 seconds at up to 1080p with up to 30 reference images. Seedance 3.0 makes videos of 10 minutes or more at up to 4K, so it suits complete stories instead of single clips." },
+      { q: "Is Seedance 3.0 free?", a: "Seedance 3.0 uses credits from your BuzzVideo plan. The price depends on the length and resolution you choose, and the generator shows it before you create." },
+      { q: "Can I use Seedance 3.0 outputs commercially?", a: "Yes. Everything you generate on BuzzVideo, including with Seedance 3.0, can be used commercially on every plan." },
+    ],
+    matchup: { Developer: "ByteDance", "Best for": "Long-form stories directed in plain language", "Clip length": "10 min or more", "Max resolution": "4K", "Native audio": "Yes", "Reference images": "—", "Price on BuzzVideo": "Shown before you create" },
+  },
+};
+
 export function modelPageData(slug: string): ModelPageData | undefined {
   const m = MODELS.find((x) => x.slug === slug);
   if (!m) return undefined;
@@ -341,7 +429,8 @@ export function modelPageData(slug: string): ModelPageData | undefined {
   const fromLabel = prices.find((p) => p.credits === from)?.label;
   /* 2026-11-19 审核：只有一档报价(如 UAT 单档 10 s · 720p)时不是真正的起价，不说 from,直接写这一档 */
   const single = prices.length === 1;
-  const isNew = m.release === "v1.13";
+  const isNew = m.release !== "live";
+  const pre = HANDWRITTEN[slug];
   const plans = FREE_OK.has(slug) ? "Free, Starter, Pro and Ultra" : PRO_ONLY.has(slug) ? "Pro and Ultra" : "Starter, Pro and Ultra";
   const h1 = h1Of(m, f);
   const kind = f?.audioKind;
@@ -429,10 +518,10 @@ export function modelPageData(slug: string): ModelPageData | undefined {
     q: `Where can I use ${m.name}?`,
     a: isNew
       ? `${m.name} is coming to BuzzVideo in the next release, where it will sit alongside ${TOTAL_MODELS - 1} other AI video, image and audio models on one account.`
-      : `You can use ${m.name} on BuzzVideo, alongside ${slug === "kling-4-5" ? "the other leading" : `${TOTAL_MODELS - 1} other`} AI video, image and audio models on one account and one credit balance. Open ${m.name} in the ${m.type} generator, write a prompt and generate.`,
+      : `You can use ${m.name} on BuzzVideo, alongside ${NEW_COPY.has(slug) ? "the other leading" : `${TOTAL_MODELS - 1} other`} AI video, image and audio models on one account and one credit balance. Open ${m.name} in the ${m.type} generator, write a prompt and generate.`,
   });
   if (from) faq.push({ q: `How much does ${m.name} cost?`, a: `On BuzzVideo, ${single ? `${tierPhrase(fromLabel ?? "")} with ${m.name} costs ${from} credits` : `${m.name} starts at ${from} credits${fromLabel ? ` for ${tierPhrase(fromLabel)}` : ""}`}. ${prices.length > 1 ? `The full price list by ${m.type === "video" ? "length and resolution" : "setting"} is on this page.` : ""}`.trim() });
-  faq.push({ q: `How do I use ${m.name}?`, a: `${slug === "kling-4-5" ? howTo[0].body.replace("the Marketing Agent", "Super Agent") : howTo[0].body} ${howTo[1].body}` });
+  faq.push({ q: `How do I use ${m.name}?`, a: `${NEW_COPY.has(slug) ? howTo[0].body.replace("the Marketing Agent", "Super Agent") : howTo[0].body} ${howTo[1].body}` });
   if (vs) faq.push({ q: `${m.name} vs ${vs.name}: which should I use?`, a: vsRule(m, vs) });
   /* 只有 MCP list_models 里查到的模型才说能在 ChatGPT / Claude 里用 */
   if (!isNew && f?.source === "list_models") faq.push({ q: `Can I use ${m.name} in ChatGPT or Claude?`, a: `Yes. Connect BuzzVideo MCP to ChatGPT or Claude and ask for ${m.name} by name in the chat. It runs on your BuzzVideo credits and needs the same plan as in the web app (${plans}).` });
@@ -521,9 +610,9 @@ export function modelPageData(slug: string): ModelPageData | undefined {
   return {
     m,
     f,
-    h1,
+    h1: pre ? m.name : h1,
     typeWord: TYPE_WORD[m.type],
-    definition,
+    definition: pre?.definition ?? definition,
     /* ≤60 字符、品牌后缀一定在：按候选依次取第一个放得下的 */
     metaTitle: MODEL_GEO[m.slug]?.metaTitle ?? (META_TITLE[m.slug] ? [META_TITLE[m.slug]] : isNew ? [`${h1}: Specs & Release | BuzzVideo`, `${h1} | BuzzVideo`] : prices.length ? [`${h1}: Price, Specs & Prompts | BuzzVideo`, `${h1}: Price & Specs | BuzzVideo`, `${h1} | BuzzVideo`] : /* 2026-11-26 审核：页面没有价格表的，标题不写 Price */ [`${h1}: Specs & FAQ | BuzzVideo`, `${h1} | BuzzVideo`]).concat(`${m.name} | BuzzVideo`).find((x) => x.length <= 60) ?? `${m.name} | BuzzVideo`,
     /* 按整句拼，超长就去掉后面的句子，不在半句处截断(2026-11-19 审核) */
@@ -536,15 +625,15 @@ export function modelPageData(slug: string): ModelPageData | undefined {
       /* 2026-11-25 SEO:描述太短(<120 字符)的再补一句，放得下才加 */
       `Compare it with other AI ${m.type} models on one account.`,
     ].reduce((acc, x) => (acc.length + x.length + 1 <= 160 ? `${acc} ${x}`.trim() : acc), ""),
-    facts,
+    facts: pre?.facts ?? facts,
     prices,
-    priceNote,
+    priceNote: pre?.note ?? priceNote,
     fromCredits: from,
     fromSingle: single ? fromLabel : undefined,
     plans,
-    promptTips: slug === "happywan" ? promptTips.map((t) => t.replace(/up to 50 reference images/, "up to 70 references")) : promptTips,
-    howTo: slug === "happywan" ? howTo.map((h) => ({ ...h, body: h.body.replace("up to 50 reference images", "up to 70 references") })) : slug === "kling-4-5" ? howTo.map((h) => ({ ...h, body: h.body.replace("the Marketing Agent", "Super Agent") })) : howTo,
-    faq: withGeoFaq(m.slug, isNew ? faq : [...faq, { q: `Can I use ${m.name} outputs commercially?`, a: `Yes. Everything you generate on BuzzVideo, including with ${m.name}, can be used commercially on every plan.` }]),
+    promptTips: slug === "happywan" ? promptTips.map((t) => t.replace(/up to 50 reference images/, "up to 70 references")) : pre?.promptTips ?? promptTips,
+    howTo: slug === "happywan" ? howTo.map((h) => ({ ...h, body: h.body.replace("up to 50 reference images", "up to 70 references") })) : pre ? pre.howTo : NEW_COPY.has(slug) ? howTo.map((h) => ({ ...h, body: h.body.replace("the Marketing Agent", "Super Agent").replace("up to 30 reference images", slug === "seedance-2-6" ? "up to 50 reference files" : "up to 30 reference images") })) : howTo,
+    faq: pre ? pre.faq : withGeoFaq(m.slug, isNew ? faq : [...faq, { q: `Can I use ${m.name} outputs commercially?`, a: `Yes. Everything you generate on BuzzVideo, including with ${m.name}, can be used commercially on every plan.` }]),
     compare,
     related,
     sources,

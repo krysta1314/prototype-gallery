@@ -22,6 +22,10 @@ export const HERO_LEADS: Record<string, string> = {
     "Seedance 2.0 Fast is ByteDance's quick AI video generator for product and scenery clips, built on Seedance 2.0. On BuzzVideo, turn text and up to 9 reference images, 3 videos and 3 audio clips into 4 to 15 second product showcases, travel scenes and social ads at up to 720p, with optional native audio.",
   "seedance-2-0-mini":
     "Seedance 2.0 Mini is ByteDance's compact AI video generator for affordable short clips. On BuzzVideo, make 4 to 15 second social videos, ad tests and product teasers at up to 720p from text and up to 9 reference images, in six aspect ratios, with native audio you can keep or turn off.",
+  "seedance-2-6":
+    "Seedance 2.6 is ByteDance's AI video generator for longer single takes, multi-reference scenes and video editing. On BuzzVideo, turn text, images, video and audio into 4 to 30 second clips at up to 4K, keep the same character and product with up to 50 references, then change one detail or extend the shot.",
+  "seedance-3-0":
+    "Seedance 3.0 is ByteDance's AI video generator for long-form stories, making videos of 10 minutes or more. On BuzzVideo, direct the camera in plain language, keep the same characters from scene to scene, and create dialogue in four languages from text, images, video or audio.",
   "kling-4-5":
     "Kling 4.5 is Kuaishou's AI video generator for animation, action and story ads, making clips of up to 45 seconds from text or a first and last frame. On BuzzVideo, create anime scenes, 3D characters, cartoon shorts and social ads with dialogue, music and sound effects, check the idea as a 480p draft, then render the same video at 1080p.",
   "kling-3-0":

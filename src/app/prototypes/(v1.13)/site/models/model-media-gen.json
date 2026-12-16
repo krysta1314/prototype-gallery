@@ -3800,5 +3800,372 @@
    "uploaded": "2026-12-15",
    "source": "fal kling/v4.5-preview 2026-12-15 · 1080p 原片"
   }
+ ],
+ "seedance-2-6": [
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-2-6/sd26-cloaks.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-cloaks.webp",
+   "aspect": "16:9",
+   "prompt": "Fantasy film, cold blue night, 35mm. Figures in deep red cloaks stand in a snow field between giant carved stone faces, looking at one glowing white tree. Close-up: two of them turn to face each other. Crane up and back until they are tiny in the snow. A white horse circles the trunk. Final reveal: the scene is playing on a curved screen in a white sleep lab. Low choir, wind, then a soft machine hum.",
+   "alt": "Figures in red cloaks gather around a glowing white tree between giant stone faces",
+   "duration": 13,
+   "uploaded": "2026-12-16",
+   "source": "Dreamina 2.6 / 2.5 页官方示例(早期 Seedance 生成；上线前确认授权)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-2-6/sd26-opera.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-opera.webp",
+   "aspect": "16:9",
+   "prompt": "Live-action stage film, one continuous camera move. Start close on a painted-face warrior in black and gold armor with flags on his back. He spins, and his sleeve wipes the frame to a performer in yellow silk throwing a long white sleeve. Keep circling as a third performer in blue steps in. Pull back to the full red stage as all three hit one final pose together. Gongs, drums and fiddle hit on every turn.",
+   "alt": "Three Peking opera performers strike a pose on a red stage",
+   "duration": 20,
+   "uploaded": "2026-12-16",
+   "source": "Dreamina 2.6 / 2.5 页官方示例(早期 Seedance 生成；上线前确认授权)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-2-6/sd26-barbershop.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-barbershop.webp",
+   "aspect": "16:9",
+   "prompt": "Quiet indie short film, warm tungsten light, 35mm. An old barbershop after dark, family photos around the mirror. A barber in a black apron trims the neck of a man in his eighties. Close-up on the razor. The old man tells a joke and both laugh. He stands, they shake hands for a little too long, and he walks to the door. Natural talk, clippers, a ceiling fan, no music.",
+   "alt": "An old man laughs in the barber chair of a small-town barbershop",
+   "duration": 21,
+   "uploaded": "2026-12-16",
+   "source": "Dreamina 2.6 / 2.5 页官方示例(早期 Seedance 生成；上线前确认授权)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-2-6/sd26-soda.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-soda.webp",
+   "aspect": "16:9",
+   "prompt": "Looping product ad, locked camera. A clear glass bottle of cloudy lemon soda stands in the center on a warm yellow background, fine bubbles rising, cold drops on the glass. Two lemon wedges and two lemon slices float around it and turn slowly. The words \"SUMMER SALE\" stay above the bottle, sharp and unchanged. Soft fizz and one bright chime.",
+   "alt": "A citrus soda bottle with lemon slices turning under the words SUMMER SALE",
+   "duration": 4,
+   "uploaded": "2026-12-16",
+   "source": "Dreamina 2.6 / 2.5 页官方示例(早期 Seedance 生成；上线前确认授权)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-2-6/sd26-concert.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-concert.webp",
+   "aspect": "16:9",
+   "prompt": "Use the reference images for the hall, the pianist, the singer and the players. Concert film: wide shot of the gold hall, hands on the piano, the singer in a navy gown, cello bow, choir, flute, the audience listening. End wide with everyone on stage.",
+   "alt": "An orchestra, a choir and a singer in a gold concert hall, built from a stack of reference images",
+   "duration": 30,
+   "uploaded": "2026-12-16",
+   "source": "Dreamina 2.6 / 2.5 页官方示例(早期 Seedance 生成；上线前确认授权)"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-26/f918b585-8ca3-42e2-be90-f65e78e8f7ac.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-burger.webp",
+   "aspect": "16:9",
+   "prompt": "Fast multi-shot food truck ad at dusk. Shot 1, macro: a ball of beef is smashed flat on a hot griddle, edges crisping, steam bursting. Shot 2, close-up: a slice of cheddar melts over the patty under a steel dome. Shot 3, medium: a cook with tattooed forearms stacks the burger on a toasted bun and hands it out of the truck window toward the camera under string lights. Sound: loud sizzle, spatula scrape, a paper wrapper crinkle, evening crowd murmur. No subtitles, no captions, no on-screen text, no watermark.",
+   "alt": "A cook hands a cheeseburger out of a food truck window at dusk",
+   "duration": 8,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 素材库(Seedance 2.0 / 2.5 生成)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-2-6/sd26-desert-silk.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-desert-silk.webp",
+   "aspect": "16:9",
+   "prompt": "A 15-second high-fashion campaign film with a surreal reveal, photorealistic live-action look, shot on a cinema camera with anamorphic lenses, golden late-afternoon desert light, rich colour: luminous aqua water-blue silk against warm golden sand and a pale warm hazy sky. No text on screen.\n\nShot 1 (0-4s): extreme macro close-up of one woman's hazel-green eye filling the frame, real skin texture and eyelashes. Reflected clearly in the iris is a miniature scene: golden sand dunes and a small figure of a woman in a flowing aqua-blue gown walking along a dune crest. The camera pushes in smoothly and continuously, straight toward the reflection in the iris; the reflected scene grows larger and larger until it fills the entire frame, and without any cut the reflection becomes the real scene of Shot 2. One seamless zoom-through transition, no flash, no fade.\n\nShot 2 (4-7.5s): continuing the same forward motion, the camera settles into a low-angle tracking shot alongside a tall fashion model with dark hair pulled back, walking confidently from left to right across the crest of a golden sand dune. She wears a flowing aqua water-blue silk gown with long sleeves; the wind lifts the fabric. Behind her the gown's train drags across the sand and is clearly far too long, running back out of frame. Her feet leave footprints. Exactly two arms and two legs.\n\nShot 3 (7.5-12s): a smooth aerial drone shot starting just above and behind her and rising and pulling back higher and higher while she keeps walking in the same direction. The reveal: her aqua-blue train is kilometres long, a continuous ribbon of shimmering blue silk winding like a river through the valleys between the dunes all the way to the horizon, rippling gently in the wind and catching the light like water. She becomes a tiny figure at the head of the blue river.\n\nShot 4 (12-15s): from behind and slightly above, a small group of tourists in casual travel clothes stand on a dune ridge in the foreground holding up their phones to film; beyond them the vast desert with the blue silk river winding into the distance and the tiny model at its head. One tourist lowers her phone and stares in amazement. Slow push-in.\n\nStyle: elegant, cinematic, realistic physics of fabric and sand, natural motion, the gown stays the same aqua-blue in every shot, no morphing of the body, no extra limbs, no logos, no captions, no watermark",
+   "alt": "A woman in a long blue silk cape walks across desert dunes",
+   "duration": 15,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 素材库(Seedance 2.0 / 2.5 生成)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-2-6/sd26-bag-selfie.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-bag-selfie.webp",
+   "aspect": "16:9",
+   "prompt": "Landscape 16:9 UGC-style selfie video shot on a phone's ultra-wide 0.5x front camera held at full arm's length, one continuous 10-second take, natural daylight, authentic and unpolished like a real creator clip, slight natural camera shake, realistic skin.\n\nFraming, constant for the whole video: the woman is seen from the waist up, in the right half of the wide frame, with clear empty space above her head at all times — her whole head, hair and face are always fully inside the frame, never cropped. The left half of the frame shows the sunny street stretching away: brick townhouses, trees, empty pavement.\n\nShe is a pretty young woman in her early twenties with long dark-brown hair, light natural makeup, wired white earphones in her ears. Outfit: oversized black leather jacket over a plain white t-shirt, light-wash straight jeans. On her right shoulder hangs one small half-moon (crescent-shaped) burgundy leather shoulder bag with ONE single short flat strap. The bag keeps exactly this same shape, size and single strap in every frame; it is completely plain: no logo, no lettering, no stamp, no metal hardware.\n\nHer left arm holds the phone (out of frame, never visible). With her free right hand only:\n0-3s: she walks toward the camera smiling and talking excitedly to the lens, bag on her shoulder.\n3-7s: she takes the bag off her shoulder by its single strap and holds it up at chest height beside her, between her and the left side of the frame, not covering her face, turning it slightly so the leather catches the light, still talking.\n7-10s: she hooks the same bag back on her right shoulder, pats it once, laughs and nods to the camera while still walking.\nOnly one bag in the whole video. Only her right hand ever appears, five natural fingers. She speaks in a casual American accent: \"Okay, I have to show you guys my new everyday bag. It fits literally everything, and the colour? Obsessed.\"\n\nNo on-screen text, no captions, no subtitles, no logos, no brand names, no readable signs, no other person looking at the camera.",
+   "alt": "A creator holds a burgundy handbag up to her phone camera on a city street",
+   "duration": 10,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 素材库(Seedance 2.0 / 2.5 生成)"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-26/8c2414e6-b676-4b90-b5fb-b9da0badb2f5.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-surf.webp",
+   "aspect": "16:9",
+   "prompt": "Three shots, sunrise surf session, golden backlight. Shot 1, wide: a lone surfer in a black wetsuit paddles over glassy water toward an orange horizon. Shot 2, tracking from the side: she pops up and drops into a clean green wave, spray trailing. Shot 3, close from inside the barrel: she crouches, trails her fingertips along the wall of water and grins as the wave curls over her. Sound: rolling surf, the hiss of the board, wind, a single joyful whoop. No subtitles, no captions, no on-screen text, no watermark.",
+   "alt": "A surfer crouches inside a green wave at sunrise",
+   "duration": 8,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 素材库(Seedance 2.0 / 2.5 生成)"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-12-16/6f88a52a-47d1-4083-867f-07119dc434e1.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-pool.webp",
+   "aspect": "16:9",
+   "prompt": "Photorealistic aerial hotel commercial, one continuous drone shot, no cuts. 0-3 s: the camera looks straight down at a turquoise infinity pool, filling the frame like an abstract blue painting; one tiny swimmer in a red swimsuit glides slowly across it, leaving a soft wake. 3-6 s: the drone tilts up smoothly and drifts forward over the pool's edge, revealing that the pool sits on the rim of a white limestone cliff high above the sea. 6-8 s: the whole coastline opens up, golden late-afternoon sun, small white waves at the foot of the cliff, terraces with cream umbrellas on the left. Steady smooth flight, natural colours, no people near the camera. Sound: gentle water, then wind and distant waves as the sea is revealed. No subtitles, no captions, no on-screen text, no watermark, no real brand logos.",
+   "alt": "A drone rises from a blue hotel pool to a cliff coastline",
+   "duration": 8,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 素材库(Seedance 2.0 / 2.5 生成)"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-12-16/b6b48be4-85bf-46dc-bf20-3ce791fd93f7.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-balloons.webp",
+   "aspect": "16:9",
+   "prompt": "Photorealistic travel clip, one continuous slow aerial shot moving gently forward. Dawn over endless rows of purple lavender. About twelve hot air balloons in bright solid colours, red, yellow, orange, turquoise and striped, float at different heights, all drifting very slowly to the right. Low mist lies between the lavender rows, and the sun rises over soft hills, lighting the balloons from behind so they glow. One large red-and-yellow striped balloon passes close by on the left side of the frame. All balloons keep their shape and colour. Sound: soft wind, one burner roar, gentle uplifting strings. No subtitles, no captions, no on-screen text, no watermark, no logos.",
+   "alt": "Hot air balloons drift over lavender fields at dawn",
+   "duration": 6,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 素材库(Seedance 2.0 / 2.5 生成)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-2-6/sd26-bamboo-duel.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-bamboo-duel.webp",
+   "aspect": "16:9",
+   "prompt": "Wuxia film, misty bamboo forest in the rain, cold green light. Close-up on a wet blade in a white sleeve, with a swordsman in a straw hat and cape waiting behind it. Reverse: the dark sword in front, the man in white behind. Wide shot: they wait, then both charge, boots sliding in the mud. The blades meet in the middle and rain bursts into a ring around them. Slow motion as bamboo leaves drift down. Final close-up: they kneel back to back, and the straw hat splits open. Rain, wind, one ring of steel.",
+   "alt": "Two swordsmen clash in a rainy bamboo forest and water bursts around their blades",
+   "duration": 15,
+   "uploaded": "2026-12-16",
+   "source": "字节 Seed 官方 Seedance 2.0 发布文示例(上线前确认授权)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-2-6/sd26-edit-sofa.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-edit-sofa.webp",
+   "aspect": "16:9",
+   "prompt": "Edit this video. Replace only the grey sofa with a deep emerald-green velvet three-seat sofa of the same size, in the same position. Keep everything else exactly as it is: the same room, walls, floor, rug, coffee table, vase, floor lamp, cushions, curtains and their motion, the same light, the same locked-off camera and framing.",
+   "alt": "A selection box on a grey sofa with the prompt Make the sofa pink boucle, before the sofa changes color",
+   "duration": 13,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 自家成片(Seedance 2.5 编辑 + 后期界面，MCP 落地页 edit-video-v2)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-2-6/sd26-cafe-extend.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-cafe-extend.webp",
+   "aspect": "16:9",
+   "prompt": "Continue the shot seamlessly: she sits down at the cafe table, a waiter sets down a latte with heart latte art, and the camera pushes in on the cup as she lifts it toward the lens. Same street, same light, no cuts.",
+   "alt": "A woman at a Paris cafe table as a waiter brings her coffee, with a bar that marks the added part of the clip",
+   "duration": 10,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 自家成片(Seedance 2.5 续写，原片 + 续写拼接)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-2-6/sd26-skaters.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-skaters.webp",
+   "aspect": "16:9",
+   "prompt": "Live sports film, pairs figure skating in a packed arena, cool white light. Macro on a white skate cutting the ice. Close-up on the woman's eyes, then the pair push off together. Circle them as he lifts her overhead. Overhead shot of a spin, then side by side jumps, both land clean. They walk off the ice toward the camera, out of breath. Blades on ice, crowd, a rising cello.",
+   "alt": "A pair of figure skaters in a lift in front of a full arena",
+   "duration": 15,
+   "uploaded": "2026-12-16",
+   "source": "字节 Seed 官方 Seedance 2.0 发布文示例(上线前确认授权)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-2-6/sd26-eyeshadow.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-eyeshadow.webp",
+   "aspect": "16:9",
+   "prompt": "Luxury makeup ad for a red eyeshadow palette, deep red studio, glossy light. Three models in wine satin dresses walk to camera. Portrait of the lead with copper-red eyes. Macro: a brush presses into the orange pan, then sweeps the shade over her closed lid. The open palette stands on crushed pigment. She spins and the dress flares. End on her holding the palette next to her face. Slow, heavy beat.",
+   "alt": "A woman with long black hair and red eye makeup against a deep red background",
+   "duration": 9,
+   "uploaded": "2026-12-16",
+   "source": "Dreamina 官方示例(早期 Seedance 生成；上线前确认授权)"
+  }
+ ],
+ "seedance-3-0": [
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-3-0/sd30-previs.mp4",
+   "poster": "/prototypes/site/models/seedance-3-0/sd30-previs.webp",
+   "aspect": "16:9",
+   "prompt": "Use the grey-box video for camera path and timing only. Replace the blocks with a 3D animated film: a little girl with black pigtails flies a toy plane over the sea, dives into a glowing reef, then floats through space as an astronaut. End on her asleep beside the toys. Keep every camera move from the block-out.",
+   "alt": "A grey-box animatic next to the finished 3D animation of a girl flying a small plane",
+   "duration": 24,
+   "uploaded": "2026-12-16",
+   "source": "Dreamina 2.6 / 2.5 页官方示例(早期 Seedance 生成；上线前确认授权)"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-26/219b5ca5-cc3b-4955-b9b3-420f909dafed.mp4",
+   "poster": "/prototypes/site/models/seedance-3-0/sd30-kitchen.webp",
+   "aspect": "16:9",
+   "prompt": "Three shots in a warm apartment kitchen at night. Shot 1, wide: a couple in their thirties, she in a mustard sweater, he in a grey tee with a dish towel on his shoulder, slow-dance between the counter and the stove. Shot 2, close-up: their socked feet turning on the tiled floor. Shot 3, medium: behind them the pasta pot quietly foams over; they notice, burst out laughing and he lunges for the stove. Soft practical light. Sound: a crackly old jazz waltz from a small speaker, bubbling water, laughter. No subtitles, no captions, no on-screen text, no watermark.",
+   "alt": "A couple laugh by the stove in their kitchen at night",
+   "duration": 8,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 素材库(Seedance 2.0 / 2.5 生成)"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-27/5cc99be1-7230-4a00-ae77-54d7128186ed.mp4",
+   "poster": "/prototypes/site/models/seedance-3-0/sd30-podcast.webp",
+   "aspect": "16:9",
+   "prompt": "A natural video podcast moment. The man says to her with a grin, in a friendly American voice: \"Okay, be honest. Did an AI really write this episode?\" She laughs, leans toward her microphone and answers in a warm American voice: \"The script, yes. The jokes are still mine.\" Both laugh. Static camera, gentle studio ambience, no music, no subtitles.",
+   "alt": "Two podcast hosts laugh across a wooden table",
+   "duration": 8,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 素材库(Seedance 2.0 / 2.5 生成)"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-26/7879616c-e537-45b8-9d2f-3157687cf46c.mp4",
+   "poster": "/prototypes/site/models/seedance-3-0/sd30-jazz-club.webp",
+   "aspect": "16:9",
+   "prompt": "A 1920s jazz club in warm tungsten light, art-deco walls. A dancer in a beaded champagne flapper dress and a partner in a waistcoat dance a fast Charleston on a checkered floor, feet kicking in perfect rhythm, while a five-piece band plays behind them. One high kick knocks the drummer's hat clean off; he catches it without missing a beat and the crowd at the tables cheers. Camera tracks sideways with the dancers. Sound: lively hot jazz, shoes tapping, applause. No subtitles, no captions, no on-screen text, no watermark.",
+   "alt": "Two dancers in a gold 1920s jazz club",
+   "duration": 10,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 素材库(Seedance 2.0 / 2.5 生成)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-3-0/sd30-yellow-dress.mp4",
+   "poster": "/prototypes/site/models/seedance-3-0/sd30-yellow-dress.webp",
+   "aspect": "16:9",
+   "prompt": "A 15-second luxury fashion campaign film, landscape 16:9, shot on 35mm film, natural soft daylight, gentle sea wind, realistic. It starts exactly from the first-frame image and keeps the same woman, the same butter-yellow sleeveless trapeze mini dress with the black bow at the back, the same black flat shoes, the same single bunch of butter-yellow balloons on thin strings exactly as in the first frame (the number of balloons never changes during the whole film, none are added, none split or merge), the same clifftop grass and the same white chalk cliffs and sea behind her. No gloves. Smooth continuous camera, no hard cuts until the final tilt.\n\n0-2s: She runs joyfully across the clifftop grass, laughing, hair and dress flying, the bunch of balloons trailing behind her from the strings held in her one trailing hand. The camera tracks alongside her.\n\n2-6s: Still running but slowing, she turns her head to look straight into the camera with a bright, happy smile. The camera slowly pushes in toward her until she is framed from the waist up, the white cliffs soft behind her.\n\n6-10s: She comes to a stop, breathless and smiling, raises the hand holding the strings above her head, opens her fingers and lets the whole bunch of balloons go together. She tilts her face up and watches them, laughing. Her other hand hangs relaxed at her side. Exactly two hands, five fingers each.\n\n10-15s: The camera tilts up and rises, following the bunch of yellow balloons as they float upward together, leaving her and the white cliffs at the bottom of the frame and then out of frame. The last three seconds show only the small bunch of yellow balloons drifting up in the upper third of a wide, clean, pale blue sky with a few soft clouds.\n\nNo text, no logos, no captions, no watermarks. No extra people. No extra balloons appear. Soft ambient sound of wind, sea and her laughter.",
+   "alt": "A woman in a yellow dress runs along a sea cliff with yellow balloons",
+   "duration": 15,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 素材库(Seedance 2.0 / 2.5 生成)"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-25/af46e167-c00f-4414-bbff-4429464faee9.mp4",
+   "poster": "/prototypes/site/models/seedance-3-0/sd30-cafe-note.webp",
+   "aspect": "4:3",
+   "prompt": "Cinematic micro-drama shot, 4:3, a small cafe at closing time on a rainy night. Rain streaks down the big front window, warm pendant lights, chairs already stacked on tables. A young Latina barista in her mid-20s with warm medium-brown skin, dark wavy hair in a low ponytail and a black apron is wiping the counter when she lifts an empty paper cup and finds a small folded note stuck underneath. She unfolds it, reads it, her expression shifts to surprise, and she slowly looks up toward the door. The camera slowly pushes in on her face. Moody, suspenseful, film grain. Sound: rain on glass, a soft hum of the fridge, paper rustling. No dialogue, no readable writing on the note.",
+   "alt": "A barista reads a note she found in a paper cup on a rainy night",
+   "duration": 6,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 素材库(Seedance 2.0 / 2.5 生成)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-3-0/sd30-sneakers.mp4",
+   "poster": "/prototypes/site/models/seedance-3-0/sd30-sneakers.webp",
+   "aspect": "16:9",
+   "prompt": "A stylish product ad for white running sneakers: quick rhythmic cuts timed to the beat, a runner's feet hitting a wet city street at dawn, a close-up of the laces, a slow-motion splash, the runner smiling as the sun comes up. Music: an upbeat original electronic background track with no vocals, no voiceover. Original song, no real artists. No subtitles, no captions, no on-screen text, no watermark.",
+   "alt": "A white running shoe splashes through a puddle at sunrise",
+   "duration": 8,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 素材库(Seedance 2.0 / 2.5 生成)"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-26/90f25f4a-cde2-421a-a875-b1f392bc337d.mp4",
+   "poster": "/prototypes/site/models/seedance-3-0/sd30-mecha.webp",
+   "aspect": "16:9",
+   "prompt": "Use the image as the exact first frame. The mecha's eyes light up, it slowly rises to full height as steam blasts out and the hangar doors open to daylight, low angle camera tilt up. Sound: hydraulic hiss, heavy metal footsteps. Keep the same anime art style, line art, colors and characters as the first frame throughout. No subtitles, no captions, no on-screen text, no watermark.",
+   "alt": "A white and orange robot stands up as hangar doors open",
+   "duration": 5,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 素材库(Seedance 2.0 / 2.5 生成)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-3-0/sd30-home-tour.mp4",
+   "poster": "/prototypes/site/models/seedance-3-0/sd30-home-tour.webp",
+   "aspect": "16:9",
+   "prompt": "Real estate listing video, one slow, steady gimbal shot: the camera glides from a bright entry hall into a sunlit open-plan living room with a cream sofa, oak floors, a stone fireplace and tall windows looking onto a garden, then continues toward a dining table set with a vase of flowers. Warm natural afternoon light, wide 24mm lens, calm and inviting, no people. No on-screen text. Sound: quiet room tone only, no music. No subtitles, no captions, no watermark.",
+   "alt": "A camera glides into a sunlit living room with a cream sofa",
+   "duration": 8,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 素材库(Seedance 2.0 / 2.5 生成)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-3-0/sd30-umbrella.mp4",
+   "poster": "/prototypes/site/models/seedance-3-0/sd30-umbrella.webp",
+   "aspect": "16:9",
+   "prompt": "Stylized 3D animated short, one continuous wide shot, locked camera. A young woman with a short dark bob and a beige trench coat stands alone on a cobblestone seafront under heavy grey clouds, holding a closed red umbrella upright in both hands. 0-2 s: she looks up at the sky. 2-3 s: she pushes the umbrella open above her head, and pink cherry blossom petals burst out from under it. 3-6 s: warm sunbeams break through the clouds, petals drift down around her, and she lowers the umbrella to one side, smiling, with her other hand open. One person, one umbrella. Sound: wind, a crisp umbrella snap, a light happy melody. No on-screen text.",
+   "alt": "A woman in a trench coat opens a red umbrella as petals burst out",
+   "duration": 6,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 素材库(早期 Seedance 生成)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-3-0/sd30-knight.mp4",
+   "poster": "/prototypes/site/models/seedance-3-0/sd30-knight.webp",
+   "aspect": "16:9",
+   "prompt": "Dark fantasy film, blue moonlight, giant glowing mushrooms. Wide shot: a small knight walks into the forest with a shining sword. Cut to a woman in a black gown sitting in a field of white glowing flowers. Push in on her face as branches of light grow from her hair and her eyes turn white. The knight lifts his arm to shield himself. She rises as a forest queen. Pull up and away until the whole forest glows. Low strings, breath, wood creaking.",
+   "alt": "A woman in a dark gown cries as glowing branches grow from her hair",
+   "duration": 12,
+   "uploaded": "2026-12-16",
+   "source": "Dreamina 官方示例(早期 Seedance 生成；上线前确认授权)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-2-6/sd26-cloaks.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-cloaks.webp",
+   "aspect": "16:9",
+   "prompt": "Fantasy film, cold blue night, 35mm. Figures in deep red cloaks stand in a snow field between giant carved stone faces, looking at one glowing white tree. Close-up: two of them turn to face each other. Crane up and back until they are tiny in the snow. A white horse circles the trunk. Final reveal: the scene is playing on a curved screen in a white sleep lab. Low choir, wind, then a soft machine hum.",
+   "alt": "Figures in red cloaks gather around a glowing white tree between giant stone faces",
+   "duration": 13,
+   "uploaded": "2026-12-16",
+   "source": "Dreamina 2.6 / 2.5 页官方示例(早期 Seedance 生成；上线前确认授权)"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-26/8c2414e6-b676-4b90-b5fb-b9da0badb2f5.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-surf.webp",
+   "aspect": "16:9",
+   "prompt": "Three shots, sunrise surf session, golden backlight. Shot 1, wide: a lone surfer in a black wetsuit paddles over glassy water toward an orange horizon. Shot 2, tracking from the side: she pops up and drops into a clean green wave, spray trailing. Shot 3, close from inside the barrel: she crouches, trails her fingertips along the wall of water and grins as the wave curls over her. Sound: rolling surf, the hiss of the board, wind, a single joyful whoop. No subtitles, no captions, no on-screen text, no watermark.",
+   "alt": "A surfer crouches inside a green wave at sunrise",
+   "duration": 8,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 素材库(Seedance 2.0 / 2.5 生成)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-2-6/sd26-skaters.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-skaters.webp",
+   "aspect": "16:9",
+   "prompt": "Live sports film, pairs figure skating in a packed arena, cool white light. Macro on a white skate cutting the ice. Close-up on the woman's eyes, then the pair push off together. Circle them as he lifts her overhead. Overhead shot of a spin, then side by side jumps, both land clean. They walk off the ice toward the camera, out of breath. Blades on ice, crowd, a rising cello.",
+   "alt": "A pair of figure skaters in a lift in front of a full arena",
+   "duration": 15,
+   "uploaded": "2026-12-16",
+   "source": "字节 Seed 官方 Seedance 2.0 发布文示例(上线前确认授权)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-2-6/sd26-eyeshadow.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-eyeshadow.webp",
+   "aspect": "16:9",
+   "prompt": "Luxury makeup ad for a red eyeshadow palette, deep red studio, glossy light. Three models in wine satin dresses walk to camera. Portrait of the lead with copper-red eyes. Macro: a brush presses into the orange pan, then sweeps the shade over her closed lid. The open palette stands on crushed pigment. She spins and the dress flares. End on her holding the palette next to her face. Slow, heavy beat.",
+   "alt": "A woman with long black hair and red eye makeup against a deep red background",
+   "duration": 9,
+   "uploaded": "2026-12-16",
+   "source": "Dreamina 官方示例(早期 Seedance 生成；上线前确认授权)"
+  },
+  {
+   "kind": "video",
+   "src": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-12-16/6f88a52a-47d1-4083-867f-07119dc434e1.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-pool.webp",
+   "aspect": "16:9",
+   "prompt": "Photorealistic aerial hotel commercial, one continuous drone shot, no cuts. 0-3 s: the camera looks straight down at a turquoise infinity pool, filling the frame like an abstract blue painting; one tiny swimmer in a red swimsuit glides slowly across it, leaving a soft wake. 3-6 s: the drone tilts up smoothly and drifts forward over the pool's edge, revealing that the pool sits on the rim of a white limestone cliff high above the sea. 6-8 s: the whole coastline opens up, golden late-afternoon sun, small white waves at the foot of the cliff, terraces with cream umbrellas on the left. Steady smooth flight, natural colours, no people near the camera. Sound: gentle water, then wind and distant waves as the sea is revealed. No subtitles, no captions, no on-screen text, no watermark, no real brand logos.",
+   "alt": "A drone rises from a blue hotel pool to a cliff coastline",
+   "duration": 8,
+   "uploaded": "2026-12-16",
+   "source": "BuzzVideo 素材库(Seedance 2.0 / 2.5 生成)"
+  },
+  {
+   "kind": "video",
+   "src": "/prototypes/site/models/seedance-2-6/sd26-soda.mp4",
+   "poster": "/prototypes/site/models/seedance-2-6/sd26-soda.webp",
+   "aspect": "16:9",
+   "prompt": "Looping product ad, locked camera. A clear glass bottle of cloudy lemon soda stands in the center on a warm yellow background, fine bubbles rising, cold drops on the glass. Two lemon wedges and two lemon slices float around it and turn slowly. The words \"SUMMER SALE\" stay above the bottle, sharp and unchanged. Soft fizz and one bright chime.",
+   "alt": "A citrus soda bottle with lemon slices turning under the words SUMMER SALE",
+   "duration": 4,
+   "uploaded": "2026-12-16",
+   "source": "Dreamina 2.6 / 2.5 页官方示例(早期 Seedance 生成；上线前确认授权)"
+  }
  ]
 }

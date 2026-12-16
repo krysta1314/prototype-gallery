@@ -68,6 +68,39 @@ export const MODEL_GEO: Record<string, ModelGeo> = {
       },
     ],
   },
+  /* Seedance 2.6(2026-12-16):Google 联想词 seedance 2.6 release date / free / vs 2.5 / vs kling 4.5 / dreamina / higgsfield */
+  "seedance-2-6": {
+    metaTitle: "Seedance 2.6 AI Video Generator: 30s, 4K | BuzzVideo",
+    metaDescription: "Create with Seedance 2.6: single takes up to 30 seconds, up to 50 references, video editing and extension. See specs, prompts and how it compares with 2.5.",
+    faq: [
+      {
+        q: "When was Seedance 2.6 released?",
+        a: "ByteDance announced Seedance 2.6 on December 16, 2026, in two versions: the flagship model and a faster Flash version.",
+      },
+      {
+        q: "Seedance 2.6 vs Seedance 2.5: what's the difference?",
+        a: "Both make clips of 4 to 30 seconds. Seedance 2.6 goes up to 4K, while Seedance 2.5 stops at 1080p. ByteDance says 2.6 is steadier in fast motion, holds one look better across long shots, follows prompts more closely and is stronger at video editing and extension. Pick Seedance 2.6 for action, long takes and edits.",
+      },
+      {
+        q: "Seedance 2.6 vs Kling 4.5: what's the difference?",
+        a: "Kling 4.5 makes longer clips, up to 45 seconds, from text or a first and last frame. Seedance 2.6 makes clips of up to 30 seconds, goes up to 4K and takes up to 50 reference images, videos and audio clips. Pick Seedance 2.6 when a real product or person has to match your files, and Kling 4.5 for a longer story written as a prompt.",
+      },
+      {
+        q: "Can Seedance 2.6 edit an existing video?",
+        a: "Yes. Upload the video and say what should change, such as the sofa, the jacket or the background, then say what must stay the same. Seedance 2.6 can also extend a clip past its last frame.",
+      },
+      {
+        q: "What is Seedance 2.6 Flash?",
+        a: "Seedance 2.6 Flash is the faster version ByteDance announced together with the flagship Seedance 2.6. The flagship is the one for final, high-detail videos.",
+      },
+    ],
+  },
+  /* Seedance 3.0(2026-12-16):整页 FAQ 在 model-content.ts 的 HANDWRITTEN;这里只放标题和描述 */
+  "seedance-3-0": {
+    metaTitle: "Seedance 3.0 AI Video Generator: 10 Min+, 4K | BuzzVideo",
+    metaDescription: "Create with Seedance 3.0: videos of 10 minutes or more, plain-language camera direction and dialogue in four languages. See features, prompts and 3.0 vs 2.6.",
+    faq: [],
+  },
   "kling-4-5": {
     /* 2026-12-15 按 Google 联想词改:kling 4.5 anime / ai animation / preview / vs happywan / release date / prompt guide / is kling 4.5 out */
     metaTitle: "Kling 4.5 AI Video Generator for Anime | BuzzVideo",

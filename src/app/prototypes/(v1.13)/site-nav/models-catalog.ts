@@ -27,6 +27,9 @@ const M = (name: string, slug: string, type: ModelType, vendor: string, release:
 
 export const MODELS: ModelEntry[] = [
   /* ── 视频 20 ── */
+  /* 2026-12-16 Monica:Seedance 2.6 按「已上线」写(参数是第三方 Evolink 公布的，上线前按 dev 后台再核);Seedance 3.0 同日也定「就当成已经发布在做」,内容照微信百科词条;官方还没发布，这一页等官方发布后再上线 */
+  M("Seedance 2.6", "seedance-2-6", "video", "ByteDance", "live", "Long takes in up to 4K, with editing and extension", { featured: true, badge: "New" }),
+  M("Seedance 3.0", "seedance-3-0", "video", "ByteDance", "live", "Long-form stories directed in plain language", { featured: true, badge: "New" }),
   M("Seedance 2.5", "seedance-2-5", "video", "ByteDance", "live", "Flagship quality for long, premium ads up to 30s", { featured: true, badge: "Hot" }),
   M("Kling 4.0", "kling-4-0", "video", "Kuaishou", "live", "Continuous videos up to 30s with sound", { featured: true }),
   /* 2026-12-07 Monica:HappyWan 模型落地页(阿里 HappyHorse + Wan 合并团队的新模型;参数按 OpenArt / Topview 落地页,Monica 定「当成已上线、参数直接写」,上线后按 dev 后台再核一次) */

@@ -81,3 +81,7 @@ const PRICED = /\$\s?\d/;
 
 export const mediaOf = (slug: string): Sample[] =>
   [...(MEDIA[slug] ?? []), ...(GENERATED[slug] ?? []).map((x) => ({ ...x, poster: x.poster ?? undefined }))].filter((x) => !FLAWED.has(x.src) && !PRICED.test(`${x.alt ?? ""} ${x.prompt ?? ""}`)).map((x) => ({ ...x, prompt: cleanPrompt(x.prompt) }));
+
+/** 页面上的片子是同系列早期模型做的(2026-12-16 Seedance 2.6 / 3.0 还没有公开成片):角标只写「Seedance」,说明和结构化数据都写清楚;
+    公共素材池(oa/pool、工具页、教程)也不取它们，免得别的页把早期片子标成新模型生成的。有了真成片就删掉对应项 */
+export const EARLIER: Record<string, string> = { "seedance-2-6": "Seedance", "seedance-3-0": "Seedance" };

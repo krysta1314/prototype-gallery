@@ -2,7 +2,7 @@
 // 问答页 / 数据页 / 对比页的配图 = 从主题相关的落地页(工具页、方案页、模型页)现有素材里取，不生成新素材。
 // 来源顺序：本页手工指定(TOPIC)→ 页面 CTA 指向的落地页 → related 里的落地页。每个来源轮流取一条，视频优先，同一文件只用一次。
 import { MODELS } from "../../site-nav/models-catalog";
-import { mediaOf } from "../models/model-media";
+import { EARLIER, mediaOf } from "../models/model-media";
 import { PAGE_MEDIA } from "../page-media";
 import { isTextHeavy, type Pic } from "../oa/pool";
 
@@ -62,7 +62,7 @@ function mediaOfPage(slug: string): Pic[] {
   const own = PAGE_MEDIA[slug];
   if (own?.length) return own;
   const name = MODEL_NAME.get(slug);
-  return name ? mediaOf(slug).map((p) => ({ ...p, model: name, modelSlug: slug })) : [];
+  return name ? mediaOf(slug).map((p) => ({ ...p, model: EARLIER[slug] ?? name, modelSlug: slug })) : [];
 }
 
 /* 说明图(三步示意、对比拼图)和字多的图不适合当示例;音频只在本来就是讲声音的页里用 */

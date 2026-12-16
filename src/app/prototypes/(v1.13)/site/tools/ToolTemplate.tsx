@@ -14,7 +14,7 @@ import { appOf, go, openWithPrompt, type OnLink } from "../../site-nav/SiteNavHe
 import { HEADER, statusOf, TOOLS_HUB_GROUPS } from "../../site-nav/nav-data";
 import { MODELS, type ModelType } from "../../site-nav/models-catalog";
 import { modelHref } from "../models/model-content";
-import { mediaOf } from "../models/model-media";
+import { EARLIER, mediaOf } from "../models/model-media";
 import { StepChatReply, StepConnect, StepPickModel, StepPrompt, StepResult } from "../models/ModelVisuals";
 import { OA_CTA, OABlog, OAChips, OACta, OADrench, OAExamples, OAFaq, OAFeatureRows, OAHero, OAPromptBox, OASteps, PicView, type OACard, type OARow, OACompare } from "../oa/kit";
 import { heroPics, isTextHeavy, pageLedger, picsOf, postsFor, promptFor, spreadSubjects, subjectOf, type Pic } from "../oa/pool";
@@ -371,7 +371,7 @@ export function ToolTemplate({ t, onLink }: { t: ToolEntry; onLink: OnLink }) {
     if (t.media) out.push({ kind: t.media.kind, src: t.media.src, poster: t.media.poster, aspect: t.media.aspect, alt: t.media.alt, prompt: t.prompt.replace(/\[|\]/g, ""), source: t.media.source });
     for (const s of t.models) {
       const m = modelEntry(s);
-      for (const x of mediaOf(s)) if (x.kind === type) out.push({ ...x, model: m?.name, modelSlug: s });
+      for (const x of mediaOf(s)) if (x.kind === type) out.push({ ...x, model: EARLIER[s] ?? m?.name, modelSlug: s });
     }
     out.push(...heroFill(t.slug).filter((x) => x.kind === type)); /* 2026-11-26 首屏补主体 */
     const pairs = (TOOL_HERO_PAIRS[t.slug]?.() ?? []).filter((x): x is Pic => !!x);

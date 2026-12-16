@@ -230,7 +230,7 @@ const AA_ELO: Record<string, number> = { "GPT Image 2.6 Sunburst": 1263, "GPT Im
 /* 人工置顶(2026-11-24 Monica 定):Image 默认露出的前五个由她指定 —— 纯按榜单排的话首屏五个全是 OpenAI 的模型，
    所以前五改成每家一个代表:OpenAI 两档 + Google + xAI + 字节。置顶之后的仍按榜单 Elo 排。 */
 /* 2026-12-10 Monica 在截图上标:Image 的 Models 第一行放 Nano Banana 3(首屏五个因此变成香蕉 3 + 原来的前四，Seedream 5.5 收进 More)。 */
-const MODEL_PIN: string[] = [/* 2026-12-10 Monica:Video 的 Models 第一、二行放 HappyWan、HappyWan Prime */ "HappyWan", "HappyWan Prime", /* 2026-12-15 新模型跟在后面 */ "Kling 4.5", "Nano Banana 3", "GPT Image 2.6 Sunburst", "GPT Image 2.6 Flare", "Nano Banana 2.1", "Grok Imagine Image 2.0", "Seedream 5.5",
+const MODEL_PIN: string[] = [/* 2026-12-10 Monica:Video 的 Models 第一、二行放 HappyWan、HappyWan Prime */ "HappyWan", "HappyWan Prime", /* 2026-12-15 新模型跟在后面 */ "Seedance 2.6", "Kling 4.5", "Seedance 3.0", "Nano Banana 3", "GPT Image 2.6 Sunburst", "GPT Image 2.6 Flare", "Nano Banana 2.1", "Grok Imagine Image 2.0", "Seedream 5.5",
   /* 2026-11-24 Monica 在截图上标的 Video 前 10 个顺序，之后仍按榜单 Elo */
   "Seedance 2.5", "Wan 3.0", "MiniMax H3 Max", "Gemini Omni 1.2 Flash", "MiniMax H3", "FLUX 3 Max Video", "HeyGen Video", "MiniMax H3 Max Turbo", "FLUX 3 Video", "Seedance 2.0"];
 const byModelHeat = (links: NavLink[]) =>
@@ -561,7 +561,7 @@ export const HEADER: TopItem[] = [
         title: "Models",
         href: "/models",
         /* 2026-12-10 Monica:第一行 HappyWan、第二行 HappyWan Prime,都带 NEW。Prime 还没有自己的落地页，先指到 HappyWan 页。 */
-        links: byModelHeat([...modelLinks("video", false, false), L("HappyWan Prime", "/happywan", "new")]).map((l) => (l.label === "HappyWan" || l.label === "HappyWan Prime" || l.label === "Kling 4.5" ? { ...l, tag: "new" as const } : l)),
+        links: byModelHeat([...modelLinks("video", false, false), L("HappyWan Prime", "/happywan", "new")]).map((l) => (l.label === "HappyWan" || l.label === "HappyWan Prime" || l.label === "Kling 4.5" || l.label === "Seedance 2.6" || l.label === "Seedance 3.0" ? { ...l, tag: "new" as const } : l)),
         more: 5,
         footer: ALL_VIDEO,
       },
@@ -1203,7 +1203,7 @@ const FOOTER_CURATED: [string, string[]][] = [
   ["Video Models", ["/models/seedance", "/seedance-2-0", "/minimax-h3",
     /* 2026-11-27 Monica 标注:HeyGen Video 拿掉;Wan 3.0 Prime 挪到 Wan 3.0 后面 */
     "/wan-3-0" /* T2V #1 */, "/wan-3-0-prime" /* 不在榜，跟着 Wan 3.0 */, "/flux-3-max-video" /* #8 */, "/minimax-h3-max" /* #10 */, "/kling-4-0" /* #11 */, "/flux-3-video" /* #12 */,
-    "/gemini-omni-flash" /* #16(1.1) */, "/grok-imagine-video-1-5" /* #20 */, "/kling-3-0" /* #27 */, "/happywan" /* 2026-12-07 Monica 在 Footer 截图上标在最后新增 */, "/kling-4-5" /* 2026-12-15 新模型 */]],
+    "/gemini-omni-flash" /* #16(1.1) */, "/grok-imagine-video-1-5" /* #20 */, "/kling-3-0" /* #27 */, "/happywan" /* 2026-12-07 Monica 在 Footer 截图上标在最后新增 */, "/kling-4-5" /* 2026-12-15 新模型 */, "/seedance-2-6", "/seedance-3-0" /* 2026-12-16 */]],
   ["Image Models", ["/gpt-image-2-6-sunburst" /* T2I #1 */, "/gpt-image-2-5-sunburst" /* #2 */, "/gpt-image-2-6-flare" /* #3 */, "/gpt-image-2-5-flare" /* #5 */, "/gpt-image-2" /* #6 */,
     "/nano-banana-2-1" /* #8 */, "/grok-imagine-2-0" /* #9 */, "/nano-banana-2" /* #13 */, "/seedream-5-5" /* #14 */, "/muse-image" /* #15 */, "/nano-banana-pro" /* #18 */,
     "/mai-image-2-5" /* #19 */, "/nano-banana-3" /* 2026-12-09 Monica 在 Footer 截图上标在最后新增 */ /* 2026-11-27 Monica 标注拿掉 FLUX 3 Image、Qwen Image 3.0、Seedream 4.5、Nano Banana */]],

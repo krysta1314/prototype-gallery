@@ -266,14 +266,14 @@ export function OAExamples({ title, sub, tabs, onUse }: { title: string; sub: st
       </div>
       <div ref={row} className="mt-8 flex snap-x gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:px-6 lg:px-[max(24px,calc((100vw-1240px)/2+24px))]">
         {pics.map((p) => (
-          <figure key={p.src} className="group relative h-[420px] shrink-0 snap-start overflow-hidden rounded-[20px] bg-[#111] md:h-[480px]" style={{ aspectRatio: p.kind === "audio" ? "4 / 5" : `${Math.min(1.4, Math.max(0.56, ratio(p.aspect)))}` }}>
+          <figure key={p.src} tabIndex={p.prompt && p.kind !== "audio" ? 0 : undefined} /* 触屏没有悬停：点一下卡片聚焦，提示词就露出来 */ className="group relative h-[420px] outline-none focus-visible:ring-2 focus-visible:ring-[#FF744D] shrink-0 snap-start overflow-hidden rounded-[20px] bg-[#111] md:h-[480px]" style={{ aspectRatio: p.kind === "audio" ? "4 / 5" : `${Math.min(1.4, Math.max(0.56, ratio(p.aspect)))}` }}>
             <PicView p={p} />
             <div className="absolute left-3 top-3">
               <ModelChip p={p} />
             </div>
             {p.prompt && p.kind !== "audio" && (
-              <figcaption className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-4 pt-16 opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                <p className="line-clamp-4 text-[13.5px] leading-relaxed text-white/90">{p.prompt}</p>
+              <figcaption className="absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-4 pt-16 opacity-0 transition duration-300 pointer-events-none group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                <p className="line-clamp-4 max-w-[calc(100vw-64px)] text-[13.5px] leading-relaxed text-white/90">{p.prompt}</p>
                 <div className="mt-3 flex gap-2">
                   {onUse && (
                     <button type="button" onClick={() => onUse(p.prompt)} className="rounded-lg bg-white px-3 py-2 text-[12.5px] font-bold text-[#240A03] transition hover:bg-[#FFF3EC]">

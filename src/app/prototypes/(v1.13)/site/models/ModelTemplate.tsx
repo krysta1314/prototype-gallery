@@ -23,7 +23,7 @@ import { appOf, go, openWithPrompt, type OnLink } from "../../site-nav/SiteNavHe
 import { statusOf } from "../../site-nav/nav-data";
 import { HERO_LEADS } from "./hero-leads";
 import { modelHref, type ModelPageData } from "./model-content";
-import { mediaOf, type Sample } from "./model-media";
+import { EARLIER, mediaOf, type Sample } from "./model-media";
 import { FeatureDiagram, diagramFor } from "./FeatureDiagrams";
 import { SpecTile, StepPickModel, StepPrompt, StepResult, tilesOf } from "./ModelVisuals";
 import { CopyBtn, OA_CTA, OABlog, OAChips, OACta, OADrench, OAExamples, OAFaq, OAFeatureRows, OAHero, OAPanel, OAPromptBox, OASteps, PicView, type OACard, type OARow } from "../oa/kit";
@@ -205,7 +205,16 @@ function heroShort(raw: string): string {
 }
 
 /** 首屏图的短提示词(≤240 字符),键是文件名(不带扩展名)。没配的模型沿用原始提示词 */
+const SEEDANCE_HERO_PROMPTS: Record<string, string> = {
+  "sd26-cloaks": "Figures in red cloaks stand in the snow around one glowing white tree, between giant stone faces. Crane back until they are tiny, then reveal it is all playing on a screen.",
+  "sd26-surf": "Sunrise surf session in three shots. A surfer paddles out, drops into a green wave, then crouches inside the barrel with one hand on the water.",
+  "sd26-skaters": "Pairs figure skating in a packed arena. Macro on a blade cutting the ice, then circle the couple as he lifts her overhead. Blades, crowd and a rising cello.",
+  "sd26-eyeshadow": "Luxury makeup ad in a deep red studio. A brush presses into the orange pan, sweeps over a closed lid, and the model holds the palette beside her face.",
+  "sd26-pool": "One continuous drone shot. Start straight down on a blue hotel pool with one tiny swimmer, then tilt up and fly forward until the cliffs and the sea fill the frame.",
+};
 const HERO_SHORT_PROMPTS: Record<string, Record<string, string>> = {
+  "seedance-2-6": SEEDANCE_HERO_PROMPTS,
+  "seedance-3-0": SEEDANCE_HERO_PROMPTS,
   "kling-4-5": {
     "lp-07-runaway-letter": "Pencil animation on warm white paper. The wind takes a girl's red letter, and she chases it through a hill town down to the sea. Only the letter has color.",
     "lp-08-locker-party": "Live-action headphone ad, 35mm. A girl walks down a dull school hallway, puts on white headphones, and the whole hallway turns into a dance party around her.",
@@ -241,8 +250,54 @@ const HERO_SEQ: Record<string, string[]> = {
     功能行 / 用途行按 key(功能 key 或用途标题)对号入座，不走顺序分配 */
 /** 成片不是在 BuzzVideo 上生成的模型(BuzzVideo 还没接入，直接用厂商 / fal 接口出的片):文案不写「on BuzzVideo」。接入后删掉对应项 */
 const OFFSITE = new Set(["kling-4-5"]);
+/** 模型卡不放的片子：2.6 页的后台长镜头、雨巷打斗 2026-12-16 Monica 圈出要换，底部模型卡也不再放同一段画面 */
+const CARD_SKIP: Record<string, string[]> = { "seedance-2-6": ["lp-one-take", "lp-rain-duel"], "seedance-3-0": ["sd26-cloaks", "sd26-surf", "sd26-skaters", "sd26-eyeshadow", "sd26-pool", "sd26-soda"] /* 首屏和示例已经用了 */ };
+/** 「How to write a prompt」旁边的示例：要照左边的要点写 */
+const PROMPT_EXAMPLES: Record<string, string[]> = {
+  "seedance-2-6": [
+    "A pastry chef in a white apron lifts a glass dome off a chocolate tart, and steam rolls across the marble counter. The camera pushes in slowly from waist height to a close-up of the glossy top. Warm morning window light, calm and quiet. 8 s, 16:9. Sound: a soft clink of glass, no music.",
+    "The woman in image 1 walks out of a hotel lobby with the bag in image 2 on her shoulder. One continuous tracking shot beside her, then the camera circles to the front as she stops and smiles. Late afternoon sun, light wind in her hair. 12 s, 16:9. Keep her face and the bag logo exactly as in the images.",
+  ],
+  "seedance-3-0": [
+    "Scene 1, a small bakery before sunrise. MAYA: early thirties, curly black hair, flour on a blue apron.\nShot 1, 0-4 s: wide, Maya pulls a tray from the oven. Slow push in.\nShot 2, 4-8 s: over her shoulder, a man knocks on the glass door.\nShot 3, 8-12 s: close-up. Maya, in English: \"We open at seven.\"",
+    "Scene 2, the same bakery, noon. Maya wears the same blue apron.\nShot 1, 0-5 s: pan left along a line of customers to the counter.\nShot 2, 5-9 s: the man from the morning, in Japanese: \"\u7d04\u675f\u901a\u308a\u3001\u6765\u307e\u3057\u305f\u3002\"\nShot 3, 9-12 s: push in on Maya as she laughs.",
+  ],
+};
 type Pinned = { hero: string[]; examples: string[]; step: string; rows: Record<string, string> };
 const PINNED: Record<string, Pinned> = {
+  "seedance-2-6": { /* 2026-12-16:官方片来自 Dreamina 的 2.6 / 2.5 页和字节 Seed 的 2.0 发布文，其余是素材库里 Seedance 2.0 / 2.5 的成片;没有一条是 2.6 生成的，页面上写明了。接入后换成 2.6 的成片 */
+    hero: ["sd26-cloaks", "sd26-surf", "sd26-skaters", "sd26-eyeshadow", "sd26-pool"] /* 汽水片的大字在最右会被切掉，只放示例 */,
+    examples: ["sd26-skaters", "sd26-eyeshadow", "sd26-soda", "sd26-cloaks", "sd26-surf", "sd26-pool"],
+    step: "sd26-balloons",
+    rows: {
+      duration: "sd26-opera",
+      refs: "sd26-concert",
+      motion: "sd26-bamboo-duel",
+      edit: "sd26-edit-sofa" /* Monica 同日:用之前后期做好的那条(选框 + 提示词) */,
+      extend: "sd26-cafe-extend" /* 原片 + 续写拼在一起，左上角标出哪段是加的 */,
+      "Short dramas and story scenes": "sd26-barbershop",
+      "Food and product close-ups": "sd26-burger",
+      "Fashion and campaign films": "sd26-desert-silk",
+      "Creator-style ads": "sd26-bag-selfie",
+    },
+  },
+  "seedance-3-0": {
+    hero: ["sd26-cloaks", "sd26-surf", "sd26-skaters", "sd26-eyeshadow", "sd26-pool"] /* 2026-12-16 Monica:首屏和 2.6 用一样的五条 */,
+    examples: ["sd26-skaters", "sd26-eyeshadow", "sd26-soda", "sd26-cloaks", "sd26-surf", "sd26-pool"] /* 同日:示例也和 2.6 一样 */,
+    step: "sd30-yellow-dress",
+    rows: {
+      length: "sd30-knight",
+      control: "sd30-previs",
+      memory: "sd30-kitchen",
+      speech: "sd30-podcast",
+      look: "sd30-jazz-club",
+      inputs: "sd30-umbrella" /* 同日:和第 3 步的片子对调 */,
+      "Full short drama episodes": "sd30-cafe-note",
+      "Ads with every cutdown": "sd30-sneakers",
+      "Game cutscenes and trailers": "sd30-mecha",
+      "Lessons and product tours": "sd30-home-tour",
+    },
+  },
   "kling-4-5": { /* 2026-12-15:成片直接用 1080p 原片(Monica「不用压」),文件在 assets.presslogic.com,所以按封面文件名对号;
        辣椒油广告只出现在 draft 那条(480p 草稿 / 1080p 成片左右对照),首屏不再放，避免同页重复 */
     hero: ["lp-07-runaway-letter", "lp-08-locker-party", "lp-01-storm-courier", "lp-03-skater-knight", "lp-10-ramen-rollers"],
@@ -300,11 +355,85 @@ const HERO_ORDER: Record<string, number[]> = { "minimax-h3": [4, 0, 1, 2, 3], "m
 /* 个别模型的能力段手写文案(参数之外的卖点来自该模型公开资料) */
 /* 个别模型的能力段整段手写(2026-12-07 Monica:HappyWan 的 Key features 照 openart.ai/ai-model/happy-wan 的五条做，一模一样;文案自己写，不照抄) */
 const FEATURE_SUB: Record<string, string> = {
+  "seedance-2-6": "Seedance 2.6 improves motion, long shots, reference matching and editing. The clips below show each idea with earlier Seedance models.",
+  "seedance-3-0": "Seedance 3.0 is built for long stories: scenes of 10 minutes or more, camera moves in plain language and the same cast throughout. The clips below show each idea with earlier Seedance models.",
   "kling-4-5": "Kling 4.5 is built for stories with movement: longer clips, a first and last frame you choose, and a draft you can check before the 1080p render.",
   "nano-banana-3": "Nano Banana 3 is Google's image model for precise work: it edits one part of an image, splits it into layers and keeps your brand colors, text and subjects consistent at up to 8K.",
   happywan: "HappyWan brings Alibaba's HappyHorse and Wan teams together in one video model, with 45-second generation, 70 references and precise video editing.",
 };
 const FEATURE_LIST: Record<string, Feature[]> = {
+  /* Seedance 2.6(2026-12-16):五条照官方公布的提升方向(长镜头、参考、高动态、编辑、延长);数字来自第三方，见 model-facts.ts */
+  "seedance-2-6": [
+    {
+      key: "duration",
+      top: "Stay in one shot",
+      accent: "for up to 30 seconds.",
+      body: "Seedance 2.6 makes clips from 4 to 30 seconds, so a scene can play out without a cut. Here one camera move circles three opera performers for 20 seconds: a sleeve wipes the frame, the next performer appears, and it ends wide on the full stage. Write the route in order, name what the camera passes, and add \"one continuous take, no cuts\".",
+    },
+    {
+      key: "refs",
+      top: "Bring your own cast,",
+      accent: "set and sound.",
+      body: "Add up to 50 references to one video: 30 images, 10 videos and 10 audio clips. This concert began as a stack of pictures, with one for the hall and one for each performer. Tell the model what each file is for, such as \"image 1 is the hall, image 2 is the singer\", and keep the same set for the next video.",
+    },
+    {
+      key: "motion",
+      top: "Fast action",
+      accent: "that stays readable.",
+      body: "ByteDance names high-speed motion as one of the main improvements in Seedance 2.6. This duel works because each shot has one clear move: the wait, the charge, the clash. Say where the weight goes and how the move ends, then hold a beat of stillness, like the rain hanging around the blades, so viewers can follow.",
+    },
+    {
+      key: "edit",
+      top: "Change one thing,",
+      accent: "keep the rest.",
+      body: "The grey sofa turns pink, then cognac, then emerald. The cushions change, then the whole room becomes a garden. The camera and the furniture layout stay where they were. Upload a finished video, name the one thing to replace and list what must not move. It saves a reshoot when a client asks for another color, product or background.",
+    },
+    {
+      key: "extend",
+      top: "Keep the scene going",
+      accent: "after the last frame.",
+      body: "Upload a clip and describe what happens next. The first five seconds end as she pulls out a chair at the cafe. The added five bring the waiter, the latte and a slow push toward the cup, in the same street and the same light. Use it to give an ad a proper ending, or to build a longer scene one step at a time.",
+    },
+  ],
+  /* Seedance 3.0(2026-12-16):六条照微信百科词条(超长单次生成 / 导演级运镜 / 叙事记忆链 / 四语口型 / 内置调色 + 4K / 多模态输入);Monica 同日定「就当成已经发布在做」,不写 reported;官方还没公布，上线前逐条核对 */
+  "seedance-3-0": [
+    {
+      key: "length",
+      top: "From a clip",
+      accent: "to a whole episode.",
+      body: "Seedance 3.0 generates more than 10 minutes of video in one go, where Seedance 2.6 stops at 30 seconds. This 12-second fantasy already has a setup, a turn and an ending: a knight crosses the forest, finds the woman he came for, and watches her change. With 3.0 it can grow into the full episode, with no clips to stitch together.",
+    },
+    {
+      key: "control",
+      top: "Direct with words",
+      accent: "or a rough block-out.",
+      body: "Write \"push in slowly\", \"pan left\" or \"over her shoulder, then cut to him\", and the model follows it like a camera crew. It also reads a storyboard. In this clip, plain blocks set the camera path first, and the finished animation follows the same route.",
+    },
+    {
+      key: "memory",
+      top: "The same people",
+      accent: "from start to finish.",
+      body: "Long stories fall apart when a sweater changes color halfway through. Seedance 3.0 uses a narrative memory chain, which keeps track of faces, clothes and rooms from scene to scene. Two people dancing in their kitchen are still the same two people ten minutes later.",
+    },
+    {
+      key: "speech",
+      top: "Dialogue in",
+      accent: "four languages.",
+      body: "Voices, sound effects and music come with the picture. Characters speak English, Chinese, Japanese and Korean, with lip sync matched to each speech sound, plus laughter, crying and breaths between the lines. One script can run in several markets with the same cast.",
+    },
+    {
+      key: "look",
+      top: "Pick a film look",
+      accent: "before you render.",
+      body: "Color grading is usually the last step. Seedance 3.0 has built-in looks, such as classic film stock, wide-screen cinema and streaming drama, with output at up to 4K. Choose the mood of the gold jazz club first, and every shot comes out in that light.",
+    },
+    {
+      key: "inputs",
+      top: "Start from a photo,",
+      accent: "a clip or a song.",
+      body: "Text, images, video and audio all work as inputs. Take this short: a picture of the woman sets the trench coat and the red umbrella, and a piece of music sets when the umbrella snaps open and the petals fly. Add a rough video if you want to lock the movement, then describe how the pieces fit together.",
+    },
+  ],
   "kling-4-5": [
     {
       key: "duration",
@@ -482,9 +611,10 @@ function featuresOf(d: ModelPageData): Feature[] {
 
 export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink }) {
   const { m, f } = d;
-  const isNew = m.release === "v1.13";
+  const isNew = m.release !== "live";
+  const clipModel = EARLIER[m.slug] ?? m.name;
   const samples = mediaOf(m.slug);
-  const own: Pic[] = useMemo(() => [...pageMedia(m.slug), ...samples.map((s) => ({ ...s, model: m.name, modelSlug: m.slug }))], [m.slug, m.name, samples]); /* 2026-11-25 本页专属配图排最前 */
+  const own: Pic[] = useMemo(() => [...pageMedia(m.slug), ...samples.map((s) => ({ ...s, model: clipModel, modelSlug: m.slug }))], [m.slug, clipModel, samples]); /* 2026-11-25 本页专属配图排最前 */
   const visual = own.filter((s) => s.kind !== "audio");
   /* 2026-11-26 Monica:「同一个落地页里面不要出现一样的素材」—— 本模型自己的素材按顺序各用一次，不借别的模型的素材:
      首屏 5 → 示例轮播 6 → 使用步骤 1 → Key features / Best uses;用完的位置放参数图形卡(SpecTile)。每个模型补到 12 条就能放满 */
@@ -618,8 +748,15 @@ export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink 
     return p ? <div className="aspect-video"><PicView p={p} /></div> : tile(i, topic);
   };
 
-  const rows: OARow[] = features.map((ft, i) => ({ key: ft.key, title: `${ft.top} ${ft.accent}`, body: ft.body, media: pic(i, ft.key), cta: { label: isNew ? "Start free" : "Try it now", link: toTool } }));
-  const uses: OARow[] = d.goodFor.map((g, i) => ({ key: g.title, title: g.title, body: g.body || m.desc, media: pic(features.length + i, g.title), cta: { label: isNew ? "Start free" : i === 0 ? `Try ${m.name}` : "Create with this model", link: toTool } })) /* 2026-11-26 SEO 审核：模型名重复过多，用途行只有第一行按钮带模型名 */;
+  /* 抢词页里 2.6 现在就能做的功能行才带去 2.6,其余(超长、记忆、四语、调色)引导留邮箱 */
+  /* 按钮带上旁边那条片子自己的提示词，不再统一预填首屏那条 */
+  const withOwnPrompt = (key: string) => {
+    const f0 = PINNED[m.slug]?.rows[key];
+    const p = f0 ? own.find((x) => x.src.includes(`/${f0}.`) || x.poster?.includes(`/${f0}.`))?.prompt : undefined;
+    return p ? { href: modelHref(m.slug), onClick: (e: React.MouseEvent) => (e.preventDefault(), openWithPrompt(modelHref(m.slug), p, m.name, onLink)) } : toTool;
+  };
+  const rows: OARow[] = features.map((ft, i) => ({ key: ft.key, title: `${ft.top} ${ft.accent}`, body: ft.body, media: pic(i, ft.key), cta: { label: isNew ? "Start free" : "Try it now", link: EARLIER[m.slug] ? withOwnPrompt(ft.key) : toTool } }));
+  const uses: OARow[] = d.goodFor.map((g, i) => ({ key: g.title, title: g.title, body: g.body || m.desc, media: pic(features.length + i, g.title), cta: { label: isNew ? "Start free" : i === 0 ? `Try ${m.name}` : "Create with this model", link: EARLIER[m.slug] ? withOwnPrompt(g.title) : toTool } })) /* 2026-11-26 SEO 审核：模型名重复过多，用途行只有第一行按钮带模型名 */;
 
   const typeTools = TOOLS_CONTENT.filter((t) => (m.type === "audio" ? t.group === "Audio" : m.type === "image" ? t.group === "Image" : t.group === "Video" || t.group === "Ads"));
   const toolPool = picker(m.type === "audio" ? picsOf("image") : picsOf(m.type));
@@ -659,12 +796,12 @@ export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink 
     if (modelCards.length >= 3) break;
     if (MERGED[x.slug] || isRemoved(x.slug)) continue;
     /* 和上面工具卡同一块，主体也不重复(比如工具卡已有 LUMEA 广告，Seedance 2.5 卡就别再放 LUMEA 口播) */
-    const cands = mediaOf(x.slug).filter((y) => y.kind !== "audio" && !usedSrc.has(y.src));
+    const cands = mediaOf(x.slug).filter((y) => y.kind !== "audio" && !usedSrc.has(y.src) && !(CARD_SKIP[m.slug] ?? []).some((k) => y.src.includes(k)));
     const s = cands.find((y) => !rowSeen.has(subjectOf(y))) ?? cands[0];
     if (!s) continue;
     usedSrc.add(s.src);
     rowSeen.add(subjectOf(s));
-    modelCards.push({ key: x.slug, title: x.name, tag: x.vendor, desc: x.desc, meta: x.release === "v1.13" ? "Next release" : undefined /* 2026-11-26 Monica 划掉模型卡上的「From X credits」 */, pic: { ...s, model: x.name }, link: a(x.name, modelHref(x.slug)) });
+    modelCards.push({ key: x.slug, title: x.name, tag: x.vendor, desc: EARLIER[x.slug] ? `${x.desc}. Clip from an earlier Seedance model` : x.desc, meta: x.release === "v1.13" ? "Next release" : undefined /* 2026-11-26 Monica 划掉模型卡上的「From X credits」 */, pic: { ...s, model: EARLIER[x.slug] ?? x.name }, link: a(x.name, modelHref(x.slug)) });
   }
 
   const steps = d.howTo.slice(0, 3).map((s, i) => ({
@@ -675,7 +812,7 @@ export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink 
       ) : i === 1 ? (
         <StepPrompt prompt={alloc.step ? promptFor(alloc.step, placeholder) : withPrompts[0]?.prompt ?? placeholder} chips={chips.slice(1).map((c) => (alloc.step?.aspect && c === samples[0]?.aspect ? alloc.step.aspect : c))} /> /* 2026-11-27 第 2 步提示词跟第 3 步成片走 */
       ) : alloc.step ? (
-        <StepResult sample={alloc.step} m={m} from={d.fromCredits} />
+        <StepResult sample={alloc.step} m={EARLIER[m.slug] ? { ...m, name: EARLIER[m.slug] } : m} from={d.fromCredits} />
       ) : (
         /* 2026-11-26 Monica:「好像没显示完整」—— 这张卡是深色样式，放在浅色区里白字白图标看不见;补上深色底，音乐模型用音乐卡，并接上样曲 */
         /* 2026-11-26 Monica:「不仅高度对齐，宽度也要对齐的」—— 和前两张步骤卡同一个外框(4:3)、同一个内框(90% × 92%);
@@ -763,8 +900,8 @@ export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink 
       {/* ── 示例与提示词(吃「X prompt / prompt examples」);没有成片就只放写法要点 + 模板 ── */}
       {!audioKind && alloc.examples.length > 0 && (
         <OAExamples
-          title={`Explore ${m.name} examples and prompts`}
-          sub={`Every example below was generated with ${m.name}${OFFSITE.has(m.slug) ? "" : " on BuzzVideo"}. Hover to read the prompt, then try it or write your own.`}
+          title={EARLIER[m.slug] ? `${m.name} prompts to try` : `Explore ${m.name} examples and prompts`}
+          sub={EARLIER[m.slug] ? `These clips were made with earlier Seedance models. Open one to see a prompt you can copy or use in ${m.name}.` : `Every example below was generated with ${m.name}${OFFSITE.has(m.slug) ? "" : " on BuzzVideo"}. Hover to read the prompt, then try it or write your own.`}
           tabs={[{ label: m.name, pics: alloc.examples }]}
           onUse={(p) => openWithPrompt(modelHref(m.slug), p, m.name, onLink)}
         />
@@ -786,9 +923,9 @@ export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink 
             ))}
           </ol>
           <div className="space-y-3">
-            {(withPrompts.length ? withPrompts.slice(0, 2) : []).map((s) => (
+            {(PROMPT_EXAMPLES[m.slug]?.map((t) => ({ src: t, prompt: t })) ?? withPrompts.slice(0, 2)).map((s) => (
               <div key={s.src} className="rounded-[20px] bg-white/[0.05] p-5 ring-1 ring-white/[0.08]">
-                <p className="line-clamp-5 whitespace-pre-line text-[14.5px] leading-relaxed text-[#E8E8E8]">{s.prompt}</p>
+                <p className={`${PROMPT_EXAMPLES[m.slug] ? "" : "line-clamp-5"} whitespace-pre-line text-[14.5px] leading-relaxed text-[#E8E8E8]`}>{s.prompt}</p>
                 <div className="mt-4 flex justify-end">
                   <CopyBtn text={s.prompt} />
                 </div>
@@ -938,7 +1075,7 @@ export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink 
               dateModified: CONTENT_UPDATED,
               publisher: { "@type": "Organization", name: "BuzzVideo AI", url: "https://buzzvideo.ai" },
               /* 价格挂在套餐上(Starter 起 $14 / 月),不输出 credits 折算出来的零点几美分 */
-              ...(!isNew ? { offers: { "@type": "Offer", url: "https://buzzvideo.ai/pricing", priceCurrency: "USD", price: "14.00", description: `BuzzVideo Starter plan; ${m.name} uses credits${d.fromCredits !== undefined ? `, from ${d.fromCredits} per generation` : ""}` } } : {}),
+              ...(!isNew && !(EARLIER[m.slug]) /* 2.6 要 Pro 起，不挂 Starter 的价 */ ? { offers: { "@type": "Offer", url: "https://buzzvideo.ai/pricing", priceCurrency: "USD", price: "14.00", description: `BuzzVideo Starter plan; ${m.name} uses credits${d.fromCredits !== undefined ? `, from ${d.fromCredits} per generation` : ""}` } } : {}),
             },
             {
               "@context": "https://schema.org",
@@ -963,10 +1100,10 @@ export function ModelTemplate({ d, onLink }: { d: ModelPageData; onLink: OnLink 
                 "@context": "https://schema.org",
                 "@type": s.kind === "video" ? "VideoObject" : "ImageObject",
                 name: s.alt,
-                description: `Made with ${m.name}${OFFSITE.has(m.slug) ? "" : " on BuzzVideo"}.${s.prompt ? ` Prompt: ${sentenceCut(s.prompt.replace(/\s+/g, " "), 300)}` : ""}`,
+                description: `Made with ${EARLIER[m.slug] ? "an earlier Seedance model" : m.name}${OFFSITE.has(m.slug) || EARLIER[m.slug] ? "" : " on BuzzVideo"}.${s.prompt ? ` Prompt: ${sentenceCut(s.prompt.replace(/\s+/g, " "), 300)}` : ""}`,
                 contentUrl: s.src.startsWith("http") ? s.src : `https://buzzvideo.ai${s.src}`,
                 ...(s.kind === "video" ? { thumbnailUrl: s.poster ? (s.poster.startsWith("http") ? s.poster : `https://buzzvideo.ai${s.poster}`) : undefined, uploadDate: s.uploaded ?? s.src.match(/20\d\d-\d\d-\d\d/)?.[0] ?? "2026-11-19", ...(s.duration ? { duration: `PT${s.duration}S` } : {}) } : {}),
-                creator: { "@type": "Organization", name: "BuzzVideo AI" },
+                ...(EARLIER[m.slug] ? {} : { creator: { "@type": "Organization", name: "BuzzVideo AI" } }) /* 早期模型的片子有一部分不是我们做的 */,
               })),
           ]),
         }}
