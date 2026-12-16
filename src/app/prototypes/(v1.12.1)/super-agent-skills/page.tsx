@@ -1,6 +1,6 @@
 import SkillsApp from "./App";
 
-export const metadata = { title: "v1.12.1 Super Agent · Skills · BuzzVideo" };
+export const metadata = { title: "v1.13 Super Agent · Skills · BuzzVideo" };
 
 export default function Page() {
   return (

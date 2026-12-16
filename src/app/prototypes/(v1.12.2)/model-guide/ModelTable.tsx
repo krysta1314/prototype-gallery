@@ -186,7 +186,7 @@ const COLS: Col[] = [
   },
   {
     h: "粤语",
-    hint: "能用的打标签，适合的写进 Best for",
+    hint: "适合的才打标签，并写进 Best for",
     w: 150,
     only: ["audio"],
     cell: (m) => {

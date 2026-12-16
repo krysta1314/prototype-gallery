@@ -52,7 +52,7 @@ export const spec: ScreenSpec = {
   feature: [
     "选声音弹窗整体重做，照 ElevenLabs Text to Speech 的声音库：左栏是筛选，右栏是一行一个声音的列表（原来是 4 列卡片网格）。Canvas Voice 节点、Marketing Agent 的 Audio Gen → Voice、数字人选声音都打开这一个弹窗。",
     "左栏从上到下：Language（可搜索的下拉）、Categories（Conversational / Narration / Characters / Social Media / Advertisement / News / Entertainment / Educational，可多选）、Gender（Male / Female）、Age（Young / Middle aged / Old），最下面 Reset all filters（没有任何筛选时置灰）。各项筛选同时生效。",
-    "Language 下拉：顶部是搜索框，每个语言前有国旗，不显示数量；本期只支持英文搜索（输入 Cant / Cantonese 定位到 Cantonese）；中文 / 繁体（粵、广东话）要等 v1.13 语言国际化之后才支持。选中后触发器显示「国旗 + 语言名 + ×」，点 × 清除语言。不做口音（Accent）筛选，后台声音字段里没有口音。",
+    "Language 下拉：顶部是搜索框，每个语言前有国旗，不显示数量；本期只支持英文搜索（输入 Cant / Cantonese 定位到 Cantonese）；中文 / 繁体（粵、广东话）要等 v1.14 语言国际化之后才支持。选中后触发器显示「国旗 + 语言名 + ×」，点 × 清除语言。不做口音（Accent）筛选，后台声音字段里没有口音。",
     "右栏顶部：Preset voices / My voices 分段，右边是搜索框和排序按钮（Recommended / Newest / Name A–Z）。搜索匹配名字、描述、类别和英文语言名（本期不支持中文，v1.13 国际化后再加），搜「Cantonese」列出全部粤语声线，结果上方写「Matches Cantonese」。列表上方和各下拉里都不显示声音数量。搜索框是真输入框，可以直接试。",
     "列表每行：头像（点了试听，播放时头像变暂停键）、「名字 - 描述」、国旗 + 语言（如 🇭🇰 Cantonese），不显示口音，不显示类别；悬停整行变灰底并出现 Use 按钮。点整行 = 试听：这一行保持灰底、Use 按钮常显，底栏左侧出现播放器（照 ElevenLabs）：头像外圈是进度环、中间播放 / 暂停键，右边「名字 - 描述」和「0:03 / 0:07」；再点同一行或播放器暂停。行上不打勾——试听不等于选择。只有点行上的 Use，或底栏 Use voice（用正在试听的那个），才算选好：弹窗自动收起，Voice 节点改用所选声音（节点上不显示「声音名 · 语言」那行文字），Agent 的 Voice 标签换成声音名；之后点节点可重新打开弹窗换声音。Cancel 和右上角 × 直接收起，不改原来的声音。",
     "My voices：列表上方是通栏长条 CTA「+ Clone a voice · Turn a short recording into your own AI voice」（和列表同宽、高 48、圆角 12，内容左对齐、加号和下面头像左边对齐，白底 + 1.5px 品牌渐变 #FFA73C → #FF5255 描边，橙色加号，悬停底色 #FFF6F0；不是列表行；不写时长和积分）；下面是自己克隆的声音，同样能搜索。原来弹窗顶部的大号 Clone voice 按钮移到标题栏右侧，做成渐变描边按钮（白底、1.5px 品牌渐变 #FFA73C → #FF5255 描边、橙色图标，悬停底色 #FFF6F0），比普通次要按钮显眼，但不抢底部 Use voice。",
@@ -76,7 +76,7 @@ export const spec: ScreenSpec = {
     },
     {
       name: "ElevenLabs Text to Speech · Language",
-      how: "Language 下拉顶部有搜索框，每个语言前有国旗。我们照做；中文别名（粵 / 广东话）等 v1.13 语言国际化后再支持。",
+      how: "Language 下拉顶部有搜索框，每个语言前有国旗。我们照做；中文别名（粵 / 广东话）等 v1.14 语言国际化后再支持。",
       url: "https://elevenlabs.io/app/speech-synthesis/text-to-speech",
       shot: "37-elevenlabs-tts-language.png",
     },
@@ -134,7 +134,7 @@ const CLONED: VoiceItem[] = [
   { id: "monica", name: "Brand voice", gender: "Female", lang: "English", desc: "Cloned Nov 18", color: "#9B7BF4", style: "Premium" },
 ];
 
-/** 本期只支持英文搜索；中文 / 繁体要等 v1.13 语言国际化之后 */
+/** 本期只支持英文搜索；中文 / 繁体要等 v1.14 语言国际化之后 */
 const isEn = (q: string) => /^[\x00-\x7F]*$/.test(q);
 /** 搜索：名字 / 描述 / 风格 / 英文语言名，再匹配类别名 */
 const match = (v: VoiceItem, q: string) => !isEn(q) ? false : matchVoice(v, q) || (q.trim().length >= 2 && catOf(v).toLowerCase().includes(q.trim().toLowerCase()));

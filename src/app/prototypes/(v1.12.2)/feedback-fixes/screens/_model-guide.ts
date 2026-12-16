@@ -874,7 +874,7 @@ const AUDIO: GuideModel[] = [
       { title: "Your own brand voice", example: "Clone the founder's voice for every ad" },
       { title: "Dialogue scenes", example: "Two people chatting in a cafe" },
     ],
-    tags: ["English", "Cantonese", "Voice cloning", "20+ languages", "All-in-one"],
+    tags: ["English", "Voice cloning", "20+ languages", "All-in-one"],
     sample: { kind: "audio", src: "/prototypes/model-guide/voice-seed-audio.mp3", yue: "/prototypes/model-guide/yue-seed-audio-1-0.mp3" },
     credits: live(0.5, "per second"),
   },

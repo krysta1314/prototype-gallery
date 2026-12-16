@@ -175,7 +175,7 @@ function Nav({ current, go, onCollapse }: { current: string; go: (id: string) =>
     <nav className="flex w-[280px] shrink-0 flex-col border-r border-black/[0.06] bg-[#f4f4f6]">
       <header className="px-5 pt-5 pb-3">
         <div className="flex items-center justify-between gap-2">
-          <h1 className="text-[15px] font-semibold">v1.12.2 反馈修复 · 评审</h1>
+          <h1 className="text-[15px] font-semibold">反馈修复 · 评审</h1>
           <button type="button" onClick={onCollapse} title="收起菜单" className="-mr-1.5 rounded-md p-1 text-[#5f6070] hover:bg-white hover:text-[#1a1a2e]">
             <PanelLeftClose size={16} />
           </button>

@@ -11,11 +11,11 @@ export type Version =
   | "v1.10"
   | "v1.11"
   | "v1.12"
-  | "v1.12.1"
-  | "v1.12.2"
   | "v1.13"
-  | "v1.13.1"
   | "v1.14"
+  | "v1.14.1"
+  | "v1.14.4"
+  | "v1.14.8"
   | "v1.15"
   | "v1.16"
   | "邮件"
@@ -36,11 +36,11 @@ export const VERSIONS: Version[] = [
   "v1.10",
   "v1.11",
   "v1.12",
-  "v1.12.1",
-  "v1.12.2",
   "v1.13",
-  "v1.13.1",
   "v1.14",
+  "v1.14.1",
+  "v1.14.4",
+  "v1.14.8",
   "v1.15",
   "v1.16",
   "邮件",
@@ -53,9 +53,11 @@ export const VERSIONS: Version[] = [
 
 /**
  * 已上线:v1.2–v1.12 这几版已经发布(v1.7–v1.9 于 2026-10-21、v1.11 于 2026-11-24、v1.12 于 2026-12-15 收进来),收进一个二级分组,
- * 一级筛选栏只留在做的版本(v1.12.1+)、专题与归档,不然横排会越来越长。
+ * 一级筛选栏只留在做的版本(v1.13+)、专题与归档,不然横排会越来越长。
  * 注意这里不改各原型的 `version` 字段 —— 版本号本身还要用来定位需求,
  * 只是在画廊上多加一层归拢。
+ * 2026-12-16 版本号随 Notion「Web端需求列表」整体顺移(v1.12.1→v1.13、v1.13→v1.14、v1.13.x→v1.14.x)。
+ * 路由组文件夹名没有跟着改:(v1.12.1)(v1.12.2)(v1.13)(v1.13.1) 等仍是旧编号,以这里的 `version` 为准。
  */
 export const SHIPPED_VERSIONS: Version[] = ["v1.2", "v1.3", "v1.4", "v1.5", "v1.6", "v1.7", "v1.8", "v1.9", "v1.10", "v1.11", "v1.12"];
 
@@ -109,7 +111,7 @@ export const PROTOTYPES: Prototype[] = [
     desc: "四条需求合成一个原型：首页 Studios 和自动分流（#104）、Marketing Studio（#107）、Motion Studio（#108）、Hybrid Reel 剪辑模板（#109）。都是先看方案和价格，批准后才扣积分，任何方案可以打开成 Canvas。",
     date: "2026-12-15",
     href: "/prototypes/super-agent-studios",
-    version: "v1.13.1",
+    version: "v1.14.1",
     review: true,
   },
   {
@@ -118,7 +120,7 @@ export const PROTOTYPES: Prototype[] = [
     desc: "以 UAT 现有输入框为底，照即梦改参数区：去掉 Model Settings 大弹层，模型、模式、比例和清晰度、时长、声音各一个按钮，各开各的小弹层；输入框固定在节点下方，放不下时画布自动上移。视频、图片、音频节点共用一套，模型和参数用 UAT 现有的 51 个。含参考超限、积分不够、换模型自动调整等异常，附 UAT 与即梦对照。整屏可操作版在 /prototypes/canvas-composer/app。",
     date: "2026-12-15",
     href: "/prototypes/canvas-composer",
-    version: "v1.13",
+    version: "v1.14",
     review: true,
   },
   {
@@ -127,7 +129,7 @@ export const PROTOTYPES: Prototype[] = [
     desc: "照即梦「探索 › 技能」做的技能广场：9 个分类(按 Dreamina / Higgsfield / OpenArt 竞品调研定)、All / Team 切换、卡片、详情弹窗(需要提供什么 / 怎么做 / 规则)。收录 128 个可配置的 Skill，来自三个来源：同事在 Notion「Skill 收集」和 Google Doc 里交的 17 个(Ruby、Tinnie、Fox、Brenda，已去掉客户品牌)、即梦技能广场 690 个里改编给美英市场的 82 个、GitHub 热门开源 skill 29 个。右下角演示面板可按来源筛选，详情里有来源和配置状态。",
     date: "2026-12-15",
     href: "/prototypes/super-agent-skills",
-    version: "v1.12.1",
+    version: "v1.13",
   },
   {
     slug: "super-agent-brand-kit",
@@ -135,16 +137,16 @@ export const PROTOTYPES: Prototype[] = [
     desc: "一套 Kit = 一个品牌 / 客户：品牌身份、品牌知识与受众、产品与人物(锁定参考图)、声音、视频风格与模板、版本。从网站导入(复用 onboarding Brand DNA)/ 参考视频 / 空白新建；Enterprise 可锁定给客户，锁定后只有 Admin 能改。Super Agent 输入框选 Kit、对话里显示正在用的 Kit、没 Logo 先追问(#20)、锁定时拒绝改品牌(#62)。附 Higgsfield、即梦、HeyGen、Canva 竞品依据。",
     date: "2026-12-14",
     href: "/prototypes/super-agent-brand-kit",
-    version: "v1.12.1",
+    version: "v1.13",
     review: true,
   },
   {
     slug: "feedback-fixes",
-    title: "v1.12.2 反馈修复 · 53 条需求的改后方案",
-    desc: "Notion「Web端需求列表」v1.12.2 的 53 条反馈(Ryan、销售、Academy 培训、设计评审)逐条做成改后的产品界面，按模块分组:Marketing Agent、Canvas 基础操作、Canvas 节点与模板、生成质量与模型、声音与配音、工作区 · MCP · 其他。每条有演示状态和 PM 式功能说明 / 异常情况，网址 ?j=编号 直接打开某一条，&bare=1 只看界面。",
+    title: "反馈修复 · 53 条需求的改后方案",
+    desc: "Notion「Web端需求列表」的 53 条反馈(最多的在 v1.14.4，其余分在各版本)(Ryan、销售、Academy 培训、设计评审)逐条做成改后的产品界面，按模块分组:Marketing Agent、Canvas 基础操作、Canvas 节点与模板、生成质量与模型、声音与配音、工作区 · MCP · 其他。每条有演示状态和 PM 式功能说明 / 异常情况，网址 ?j=编号 直接打开某一条，&bare=1 只看界面。",
     date: "2026-12-03",
     href: "/prototypes/feedback-fixes",
-    version: "v1.12.2",
+    version: "v1.14.4",
     review: true,
     accent: "violet",
   },
@@ -154,7 +156,7 @@ export const PROTOTYPES: Prototype[] = [
     desc: "后台启用的 51 个生成模型（视频 20、图片 18、音频 13）全部字段做成一张表：示例素材（视频 / 图片 / 音频可直接看和播）、下拉里的一句话、积分、能做什么、最佳使用场景、标签、模式、时长、清晰度、比例、参考素材上限。默认显示模型卡，可切换成表格。和画布模型下拉同一份数据，开发和运营照这页配置。",
     date: "2026-12-11",
     href: "/prototypes/model-guide",
-    version: "v1.12.2",
+    version: "v1.13",
   },
   {
     slug: "material-library",
@@ -170,7 +172,7 @@ export const PROTOTYPES: Prototype[] = [
     desc: "快手新视频模型 Kling 4.5 的官网落地页(/kling-4-5),接在官网模型页模板里。照 Higgsfield 的 Kling 4.5 页做全动画方向，再加一组照真实在投广告写的 Gen Z 广告。首屏、示例、三步用法、五条能力(45 秒完整故事 / 首尾帧 / 480p 草稿转 1080p / 一镜到底运镜 / 角色对白带声音)、四种动画用途、参数表、FAQ 和 SEO / GEO 结构化数据。19 条视频都用 Kling 4.5 生成，直接放 1080p 原片。参数按 fal 的 Kling 4.5 Preview 接口写，上线后按 dev 后台再核一次。",
     date: "2026-12-15",
     href: "/prototypes/site/kling-4-5",
-    version: "v1.12.1",
+    version: "v1.14",
   },
   {
     slug: "model-nano-banana-3",
@@ -202,12 +204,12 @@ export const PROTOTYPES: Prototype[] = [
     desc: "官网的教程中心(buzzvideo.ai/tutorials),SEO / GEO 效果导向(2026-11-30 Monica:这里出现的视频都是 YouTube 会出现的，发布后替换链接)。首页是 YouTube 频道在官网上的镜像，结构参考 openart.ai/tutorials:标题 + 首段直答 + 搜索 + 分类标签 → 置顶预告片和「新手从这三条开始」→ 按目的分行的视频卡片(H2 用真实搜索说法)→ 每条教程里有什么 + 主持人 → FAQ。卡片点进去是站内教程页(YouTube 播放器 + 章节 + 分步文字 + FAQ),不直接跳走。结构化数据:ItemList + FAQPage,视频发布后自动输出 VideoObject(时长 / 发布日期 / 章节)。视频清单只有一份:`tutorials/videos.ts`,发布后把 youtubeId、发布日期、时长、章节填进去，首页卡片、教程页播放器、结构化数据一起生效;没填的显示 Coming soon。视觉：深色底、Space Grotesk 全大写标题、品牌橙(照 higgsfield.ai/academy 实测)。主持人是 UAT 画布定稿的 3D 卡通形象。第一期视频方案见 `docs/research/2026-11-30-youtube-phase1-plan.md`。",
     date: "2026-11-26",
     href: "/prototypes/site/tutorials",
-    version: "v1.14",
+    version: "v1.14.8",
   },
   {
     slug: "landing-pages-list",
     title: "落地页清单 · 第一批(模型页 + 工具页)",
-    desc: "v1.13 上线的第一批落地页:模型落地页和工具落地页(2026-11-26 Monica:一次上新太多，分两个版本)。每页列出主关键词、美国月搜索量(估算)、竞品覆盖、对应的 AI 搜索问题、状态和链接。第二批见 v1.14 的清单。纯静态页面，源文件在 `public/landing-pages.html`。",
+    desc: "v1.12 上线的第一批落地页:模型落地页和工具落地页(2026-11-26 Monica:一次上新太多，分两个版本)。每页列出主关键词、美国月搜索量(估算)、竞品覆盖、对应的 AI 搜索问题、状态和链接。第二批见 v1.14.8 的清单。纯静态页面，源文件在 `public/landing-pages.html`。",
     date: "2026-11-25",
     href: "/landing-pages.html",
     version: "v1.12",
@@ -215,19 +217,19 @@ export const PROTOTYPES: Prototype[] = [
   },  {
     slug: "landing-pages-list-v114",
     title: "落地页清单 · 第二批(方案 / 榜单 / 问答 / 教程)",
-    desc: "v1.14 上线的第二批落地页(2026-11-26 Monica:一次上新太多，分两个版本):方案 / 行业 / 平台页、提示词指南、价格页、榜单，以及竞品对比、GEO 问答、原创数据、信任与政策、教程中心。原型都已做好。纯静态页面，源文件在 `public/landing-pages-v1.14.html`。",
+    desc: "v1.14.8 上线的第二批落地页(2026-11-26 Monica:一次上新太多，分两个版本):方案 / 行业 / 平台页、提示词指南、价格页、榜单，以及竞品对比、GEO 问答、原创数据、信任与政策、教程中心。原型都已做好。纯静态页面，源文件在 `public/landing-pages-v1.14.html`。",
     date: "2026-11-26",
     href: "/landing-pages-v1.14.html",
-    version: "v1.14",
+    version: "v1.14.8",
     external: true,
   },
   {
     slug: "site-footer-v114",
-    title: "官网 Footer · v1.14 版(第二批汇总页)",
+    title: "官网 Footer · 第二批汇总页",
     desc: "第二批落地页不是每页都进 Footer,只放各类汇总页:AI Video Solutions(/solutions)、AI Video Answers、Tutorials、AI Ad Research(/research)、Trust & Safety;竞品对比和榜单走第一批已有的 AI Video Tool Comparisons,模型指南 / 定价走顶栏的 /models。在 v1.13 Footer 基础上新增的链接用白字标出。任意官网原型页网址加 ?v=1.14 即可切到这一版。",
     date: "2026-11-27",
     href: "/prototypes/site/solutions?v=1.14#footer-sitemap",
-    version: "v1.14",
+    version: "v1.14.8",
   },
 
   {
@@ -467,7 +469,7 @@ export const PROTOTYPES: Prototype[] = [
     desc: "Agent 给出生成计划(Phase 1/2/3)后,用户常常只想手动调其中一条,而不是整份丢给 agent 跑。这一版给 **每条 Phase 各挂一个 Edit in canvas 入口**,点击后带着这条 phase 的 prompt / 模型 / 比例 / 参考图跳进 canvas 手动编排。入口**常驻不靠 hover**,默认摆在参数行(`GPT-image-2 | 4:5` + 参考图那一行)的最右端 —— 那一行本来就是「这条 phase 会怎么生成」的参数区,语义连贯;放标题行右上角会和积分数字挤在一起,原型里做了两种摆位切换可直接对比。**本轮只覆盖入口本身**:不改底部积分合计、不把该 phase 从计划里移除、不画 canvas 那一侧的落地页,点击只弹 toast 示意跳转。待定:移走后这条 phase 还算不算在 549 credits 里、要不要给 Undo、生成中与已完成状态下要不要也给这个入口。",
     date: "2026-09-18",
     href: "/prototypes/plan-edit-in-canvas",
-    version: "v1.15",
+    version: "v1.13",
   },
   {
     slug: "edit-text",
@@ -677,7 +679,7 @@ export const PROTOTYPES: Prototype[] = [
     desc: "Marketing Agent 生成结果后的升级 upsell 引导。用户在对话里确认 route → agent 用免费模型(Seedream 5.0 lite)生成 4 张 1:1 图 → 图片下方一句克制的灰色提示引导升级换更高质量模型:「Upgrade to generate higher quality and more accurate text rendering image.」+ 品牌橙色 Upgrade 文本链接。刻意去掉 sparkles / 渐变按钮 / 药丸卡等 AI 模板感,做成产品原生的安静 nudge。",
     date: "2026-07-03",
     href: "/prototypes/upgrade-model-guidance",
-    version: "v1.15",
+    version: "v1.14.8",
   },
   {
     slug: "seedance-2-5",
@@ -742,7 +744,7 @@ export const PROTOTYPES: Prototype[] = [
     desc: "图片/视频生成等待态的升级引导:4 张卡片跑生成动画,非 Ultra 档约 8s 后网格中央浮现升级卡(Fast Lane processing + up to 12 并发),Ultra 纯动画不打扰。含 Free/Starter/Pro/Ultra 套餐切换演示。",
     date: "2026-06-11",
     href: "/prototypes/generation-queue-upsell",
-    version: "v1.15",
+    version: "v1.14.8",
   },
   {
     slug: "credits-topup",

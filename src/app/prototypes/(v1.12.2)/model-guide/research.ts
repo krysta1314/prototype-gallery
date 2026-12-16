@@ -336,7 +336,7 @@ export const RESEARCH: Record<string, Research> = {
       { url: "https://seed.bytedance.com/en/blog/from-speech-to-audio-creation-introducing-the-seed-audio-1-0-audio-creation-model", official: true },
       { url: "https://fal.ai/seed-audio-1.0", official: false },
     ],
-    note: "粤语：官方文档没写，我们自己的成片用过它配粤语；要在稿子前写明「用香港廣東話讀」。Monica 试听粤语未列入推荐，只打标签。克隆音色：接口能用克隆好的声音，也能直接放最多 3 段录音。可选预设音色 51 个（dev 接口，2026-12-16）。",
+    note: "粤语：官方文档没写，我们自己的成片用过它配粤语；要在稿子前写明「用香港廣東話讀」。Monica 试听粤语未列入推荐，标签和 Best for 都不写粤语。克隆音色：接口能用克隆好的声音，也能直接放最多 3 段录音。可选预设音色 51 个（dev 接口，2026-12-16）。",
     proof: "素材库记录：seed-audio-1.0（9095ac45ad）",
   },
   "elevenlabs-v4": {

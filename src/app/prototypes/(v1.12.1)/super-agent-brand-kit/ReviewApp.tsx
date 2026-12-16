@@ -66,7 +66,7 @@ function Nav({ current, go }: { current: string; go: (id: string) => void }) {
   return (
     <nav className="flex w-[280px] shrink-0 flex-col border-r border-black/[0.06] bg-[#f4f4f6]">
       <header className="px-5 pt-5 pb-3">
-        <h1 className="text-[15px] font-semibold">v1.12.1 Super Agent · Brand Kit</h1>
+        <h1 className="text-[15px] font-semibold">v1.13 Super Agent · Brand Kit</h1>
         <p className="mt-1 text-[12px] leading-[18px] text-[#5f6070]">合并 Ryan 稿、onboarding Brand DNA 和 Notion v1.12.1–v1.12.4 里的 Brand Kit 需求。按用户旅程分三段，画面可以直接点。</p>
       </header>
       <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-4">
