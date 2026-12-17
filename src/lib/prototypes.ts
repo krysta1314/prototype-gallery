@@ -126,7 +126,7 @@ export const PROTOTYPES: Prototype[] = [
   {
     slug: "super-agent-skills",
     title: "Super Agent · Skills 技能广场",
-    desc: "照即梦「探索 › 技能」做的技能广场：9 个分类(按 Dreamina / Higgsfield / OpenArt 竞品调研定)、All / Team 切换、卡片、详情弹窗(需要提供什么 / 怎么做 / 规则)。收录 128 个可配置的 Skill，来自三个来源：同事在 Notion「Skill 收集」和 Google Doc 里交的 17 个(Ruby、Tinnie、Fox、Brenda，已去掉客户品牌)、即梦技能广场 690 个里改编给美英市场的 82 个、GitHub 热门开源 skill 29 个。右下角演示面板可按来源筛选，详情里有来源和配置状态。",
+    desc: "照即梦「探索 › 技能」做的技能广场：分类照即梦那一排(Trending、Short Films、E-commerce 等 12 个，一个技能可在几类里出现)、All / Team 切换、卡片、详情弹窗(需要提供什么 / 怎么做 / 规则 / 检查项)。只收热门的、常用的和同事的，共 41 个：同事交的 17 个(Ruby、Tinnie、Fox、Brenda，已去掉客户品牌)，即梦使用量 5000 次以上的 13 个，营销和各分类常用的 11 个。右下角演示面板可按来源筛选。",
     date: "2026-12-15",
     href: "/prototypes/super-agent-skills",
     version: "v1.13",

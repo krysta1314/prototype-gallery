@@ -7,6 +7,9 @@ import json, re, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from catalog_team import TEAM
 from catalog_market import MARKET
+from removed import KEEP, HOT, USES, cats_of
+from details import D, DESC
+from covers import COVER, POS
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 assets = json.load(open(os.path.join(ROOT, "src/app/prototypes/(video-library)/material-library/assets.json")))["assets"]
@@ -37,14 +40,6 @@ def pick(skill):
                 return {"type": a["type"], "url": a["url"], "id": a["id"], "prompt": (a.get("prompt") or "")[:120]}
     return None
 
-# 2026-12-15 按竞品(Dreamina Skills / Higgsfield / OpenArt)重定分类:取消 camera、audio 两个小类,逐条归位
-RECAT = {
-    "one-take": "film", "occlusion-transition": "film", "found-footage": "film", "room-tour": "film", "camera-moves": "film",
-    "voiceover": "film", "home-video-realism": "fun", "pop-surrealism": "fun", "paper-felt-miniature": "fun",
-    "character-voice": "character", "auto-captions": "social", "brand-voice": "social",
-    "viral-product-short": "social", "ecom-video-ideas": "social", "bundle-promo-post": "design",
-}
-
 # 已有封面默认沿用(素材库每天都在变，重新挑会把封面全打乱);要全部重挑加 --repick
 dst = os.path.join(ROOT, "src/app/prototypes/(v1.12.1)/super-agent-skills/skills.json")
 prev = {}
@@ -52,24 +47,30 @@ if os.path.exists(dst) and "--repick" not in sys.argv:
     prev = {x["id"]: x["cover"] for x in json.load(open(dst)) if x.get("cover")}
     for c in prev.values(): used.add(c["url"]); used_p.add(c["prompt"][:45])
 
+ALL = [s["id"] for s in TEAM + MARKET]
+assert KEEP <= set(ALL) and KEEP == set(D), KEEP ^ set(D)
 out = []
 for s in TEAM + MARKET:
+    if s["src"] != "team" and s["id"] not in KEEP: continue
     s = dict(s)
-    s["cat"] = RECAT.get(s["id"], s["cat"])
-    cid = s.pop("cover_id", None)  # 指定封面(素材库 id),不参与自动挑选
+    s["cats"] = cats_of(s["id"]); s["cat"] = s["cats"][0]
+    if s["id"] in USES: s["uses"], s["hot"] = USES[s["id"]], s["id"] in HOT
+    if s["id"] in D: s["about"], s["inputs"], s["steps"], s["rules"], s["checks"] = D[s["id"]]
+    s["desc"] = DESC.get(s["id"], s["desc"])
+    cid = COVER.get(s["id"]) or s.pop("cover_id", None); s.pop("cover_id", None)  # 指定封面(素材库 id),不参与自动挑选
     if cid:
         a = next(x for x in assets if x["id"] == cid)
         s["cover"] = {"type": a["type"], "url": a["url"], "id": a["id"], "prompt": (a.get("prompt") or "")[:120]}
     elif s["id"] in prev: s["cover"] = prev[s["id"]]
     else: s["cover"] = pick(s)
+    s["cover"].pop("pos", None)
+    if s["id"] in POS: s["cover"]["pos"] = POS[s["id"]]
     s["inputs"] = [{"label": l, "required": bool(r)} for l, r in s["inputs"]]
     s.pop("q", None)
     s.setdefault("rules", []); s.setdefault("checks", []); s.setdefault("uses", 0); s.setdefault("hot", False)
     out.append(s)
 
 ids = [s["id"] for s in out]
-assert set(RECAT) <= set(ids), set(RECAT) - set(ids)
-assert not [s["id"] for s in out if s["cat"] in ("camera", "audio")]
 dup = {i for i in ids if ids.count(i) > 1}
 assert not dup, dup
 # 视频封面：抽第 1 秒存成小图(按素材 id 命名，已有就跳过),页面先显示小图，悬停才加载视频

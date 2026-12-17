@@ -1,15 +1,15 @@
 "use client";
 
 /* v1.12.1 Super Agent · Skills 技能广场。
-   版式照即梦「探索 › 技能」:标题 Skills + All / Team 切换 → 9 个分类胶囊 → 5 列卡片(封面叠标题 + Use)→ 详情弹窗。
+   版式照即梦「探索 › 技能」:标题 Skills + All / Team 切换 → 分类胶囊(照即梦) → 横图卡片(封面叠标题 + Use)→ 详情弹窗。
    数据 skills.json 由 scripts/super-agent-skills/build.py 生成(同事 / 即梦改编 / GitHub 三个来源),封面全部取自素材库。
    产品画面文字一律英文;右下角「演示面板」和详情里的「来源 · 配置说明」是给评审看的，用中文。 */
 
 import { useEffect, useMemo, useState } from "react";
-import { Bookmark, Check, ChevronDown, Flame, Heart, Play, Search, Sparkles, Users, X } from "lucide-react";
+import { Bookmark, Check, ChevronDown, Flame, Heart, Search, Sparkles, Users, X } from "lucide-react";
 import { ProductSidebar } from "../../(v1.12)/ai-tools/app/components/ProductSidebar";
 import { ToolsTopBar } from "../../(v1.12)/ai-tools/app/components/ToolsTopBar";
-import { Btn, SHADOW_CARD, SHADOW_FLOAT, Toast } from "../../(v1.12.2)/feedback-fixes/kit";
+import { Btn, SHADOW_FLOAT, Toast } from "../../(v1.12.2)/feedback-fixes/kit";
 import { APPLE_FONT } from "../super-agent-brand-kit/ui";
 import RAW from "./skills.json";
 
@@ -18,6 +18,7 @@ type Skill = {
   id: string;
   name: string;
   cat: string;
+  cats: string[];
   kind: string;
   ratio: string;
   by: string;
@@ -33,24 +34,27 @@ type Skill = {
   checks: string[];
   uses: number;
   hot: boolean;
-  cover: { type: "image" | "video" | "audio"; url: string; poster?: string } | null;
+  cover: { type: "image" | "video" | "audio"; url: string; poster?: string; pos?: string } | null;
 };
 const SKILLS = RAW as unknown as Skill[];
 
 /* ---------- 分类 ---------- */
 
-/* 分类依据(2026-12-15 竞品调研):按用途分，营销类在前;"Made by your team" 是归属不是用途，改成 All / Team 切换;
-   Camera 并进 Film,Art Styles 并进 Effects,Audio 内容太少不单列。 */
+/* 分类照即梦「探索 › 技能」那一排(Monica 2026-12-16 定),顺序和它一致;一个技能可以在几类里同时出现。
+   只收非常热门的、常用的和同事的。即梦的「发现」= 其余全部，这里就是全部技能。 */
 const CATS: { key: string; label: string }[] = [
   { key: "trending", label: "Trending" },
-  { key: "ads", label: "Product Ads" },
-  { key: "social", label: "UGC & Social" },
+  { key: "film", label: "Short Films" },
   { key: "ecom", label: "E-commerce" },
-  { key: "design", label: "Design" },
-  { key: "drama", label: "Short Drama" },
-  { key: "film", label: "Film" },
-  { key: "character", label: "Characters" },
-  { key: "fun", label: "Effects & Styles" },
+  { key: "ads", label: "Commercial Ads" },
+  { key: "general", label: "General Creation" },
+  { key: "design", label: "Graphic Design" },
+  { key: "social", label: "Social Media" },
+  { key: "fun", label: "Entertainment" },
+  { key: "anime", label: "Anime & Games" },
+  { key: "master", label: "Master Styles" },
+  { key: "camera", label: "Camera Moves" },
+  { key: "discover", label: "Discover" },
 ];
 const SRC_LABEL: Record<Src, string> = { team: "同事", jimeng: "即梦改编", github: "GitHub" };
 const SRC_TONE: Record<Src, string> = { team: "bg-[#E7F6EC] text-[#0B7A2B]", jimeng: "bg-[#EEF0FF] text-[#4B54C9]", github: "bg-[#F2F2F2] text-[#250B03]" };
@@ -59,14 +63,12 @@ const CONFIG_LABEL = { ready: "可直接配置", filled: "可直接配置（部�
 /* ---------- 小工具 ---------- */
 
 const thumb = (u: string, w = 520) => u.replace("https://assets.presslogic.com/", `https://assets.presslogic.com/cdn-cgi/image/width=${w},quality=78,format=auto,fit=scale-down/`);
-/** 没有真实用量的(GitHub / 同事 / 官方)给一个稳定的演示数字，按 id 算，每次一样 */
 function hash(s: string) {
   let h = 7;
   for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return h;
 }
-const usesOf = (s: Skill) => (s.uses > 0 ? s.uses : 800 + (hash(s.id) % 9200));
-const likesOf = (s: Skill) => Math.round(usesOf(s) * (0.05 + (hash(s.id + "l") % 40) / 1000));
+const likesOf = (s: Skill) => Math.round(s.uses * (0.05 + (hash(s.id + "l") % 40) / 1000));
 const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "")}K` : String(n));
 const AV_COLORS = ["#5B6CF0", "#E36F4C", "#2E9C6A", "#C9707D", "#8A6CE0", "#D99A2B"];
 
@@ -90,10 +92,10 @@ function Cover({ s, playing, className = "" }: { s: Skill; playing?: boolean; cl
   /* 平时只放抽好的静态封面，悬停才加载视频(原片一条十几 MB) */
   if (c.type === "video")
     return playing || !c.poster ? (
-      <video src={c.url} poster={c.poster} autoPlay={playing} muted loop playsInline preload="metadata" className={`object-cover ${className}`} />
+      <video src={c.url} poster={c.poster} autoPlay={playing} muted loop playsInline preload="metadata" style={{ objectPosition: c.pos }} className={`object-cover ${className}`} />
     ) : (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={c.poster} alt="" loading="lazy" className={`object-cover ${className}`} />
+      <img src={c.poster} alt="" loading="lazy" style={{ objectPosition: c.pos }} className={`object-cover ${className}`} />
     );
   if (c.type === "audio")
     return (
@@ -106,48 +108,48 @@ function Cover({ s, playing, className = "" }: { s: Skill; playing?: boolean; cl
       </div>
     );
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={thumb(c.url)} alt="" loading="lazy" className={`object-cover ${className}`} />;
+  return <img src={thumb(c.url, 720)} alt="" loading="lazy" style={{ objectPosition: c.pos }} className={`object-cover ${className}`} />;
 }
 
 /* ---------- 卡片 ---------- */
 
+/* 卡片照即梦技能卡(Monica 2026-12-16 给的截图):整卡白底大圆角，上面 3:2 横图，名称压在图左下、右下白色 Use 按钮;
+   图下面一行作者 · 赞 · 使用次数，再两行介绍。没有使用数据的放 Official / Team 标签，不编数字。 */
 function SkillCard({ s, onOpen, onUse, showSrc }: { s: Skill; onOpen: () => void; onUse: () => void; showSrc: boolean }) {
   const [hover, setHover] = useState(false);
   return (
-    <div className="group cursor-pointer" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onClick={onOpen}>
-      <div className={`relative aspect-[4/5] overflow-hidden rounded-xl bg-[#F5F5F5] ${SHADOW_CARD}`}>
+    <div className="group cursor-pointer overflow-hidden rounded-2xl bg-white" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)} onClick={onOpen}>
+      <div className="relative aspect-[3/2] overflow-hidden bg-[#F5F5F5]">
         <Cover s={s} playing={hover} className="absolute inset-0 size-full transition duration-300 group-hover:scale-[1.03]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] bg-[linear-gradient(to_top,rgba(0,0,0,0.62),transparent)]" />
-        {s.cover?.type === "video" ? (
-          <span className="absolute top-2.5 right-2.5 flex size-6 items-center justify-center rounded-full bg-black/35 text-white">
-            <Play size={11} fill="currentColor" />
-          </span>
-        ) : null}
-        {showSrc ? <span className={`absolute top-2.5 left-2.5 rounded px-1.5 py-0.5 text-[11px] font-semibold ${SRC_TONE[s.src]}`}>{SRC_LABEL[s.src]}</span> : null}
-        <div className="absolute inset-x-3 bottom-3 flex items-end gap-2">
-          <div className="min-w-0 flex-1 text-[15px] leading-[20px] font-bold text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.3)]">{s.name}</div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-[linear-gradient(to_top,rgba(0,0,0,0.78),transparent)]" />
+        {showSrc ? <span className={`absolute top-3 left-3 rounded px-1.5 py-0.5 text-[11px] font-semibold ${SRC_TONE[s.src]}`}>{SRC_LABEL[s.src]}</span> : null}
+        <div className="absolute inset-x-4 bottom-3 flex items-end gap-3">
+          <div className="min-w-0 flex-1 pb-[5px]"><div className="line-clamp-2 text-[15px] leading-5 font-semibold text-white">{s.name}</div></div>
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               onUse();
             }}
-            className="h-7 shrink-0 rounded-full bg-white px-3 text-[12px] font-semibold text-[#250B03] opacity-0 transition group-hover:opacity-100 hover:bg-[#F5F5F5]"
+            className="h-[30px] shrink-0 rounded-lg bg-white px-3 text-[13px] font-medium text-[#250B03] transition hover:bg-[#F5F5F5]"
           >
             Use
           </button>
         </div>
       </div>
-      <div className="mt-2 flex items-center gap-1.5 text-[12px] text-[#6F6C6C]">
-        <Avatar name={s.by} />
-        <span className="truncate">@{s.by}</span>
-        <span className="text-[#9E9E9E]">·</span>
-        <span className="ml-auto inline-flex shrink-0 items-center gap-0.5">
-          <Heart size={12} /> {fmt(likesOf(s))}
-        </span>
-        <span className="shrink-0">{fmt(usesOf(s))} uses</span>
+      <div className="px-4 pt-3 pb-4">
+        <div className="flex h-5 items-center gap-1.5 text-[13px] text-[#6F6C6C]">
+          {s.src === "team" ? <span className="truncate">@{s.by}</span> : null}
+          {s.uses > 0 ? (
+            <span className="truncate">
+              @{s.by} · {fmt(likesOf(s))} likes · {fmt(s.uses)} uses
+            </span>
+          ) : (
+            <span className="rounded bg-[#F5F5F5] px-1.5 text-[12px] leading-5">{s.src === "team" ? "Team" : "Official"}</span>
+          )}
+        </div>
+        <p className="mt-1.5 line-clamp-2 h-10 text-[13px] leading-5 text-[#6F6C6C]">{s.desc}</p>
       </div>
-      <p className="mt-1 line-clamp-2 text-[13px] leading-[19px] text-[#250B03]">{s.desc}</p>
     </div>
   );
 }
@@ -250,7 +252,7 @@ function SkillDetail({ s, onClose, onUse, saved, onSave }: { s: Skill; onClose: 
             <div className="min-w-0 flex-1">
               <div className="text-[13px] font-semibold">@{s.by}</div>
               <div className="text-[12px] text-[#9E9E9E]">
-                {fmt(likesOf(s))} likes · {fmt(usesOf(s))} uses
+                {s.uses > 0 ? `${fmt(likesOf(s))} likes · ${fmt(s.uses)} uses` : s.src === "team" ? "Shared by your team" : "Official skill"}
               </div>
             </div>
             <Btn kind="secondary" icon={saved ? <Heart size={15} fill="#FF5E1A" className="text-[#FF5E1A]" /> : <Heart size={15} />} onClick={onSave}>
@@ -309,7 +311,7 @@ export default function SkillsApp() {
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<"popular" | "new">("popular");
   const [src, setSrc] = useState<Src | "all">("all");
-  const [showSrc, setShowSrc] = useState(true);
+  const [showSrc, setShowSrc] = useState(false);
   const [open, setOpen] = useState<Skill | null>(null);
   const [liked, setLiked] = useState<Set<string>>(new Set());
   const [toast, setToast] = useState<string | null>(null);
@@ -332,13 +334,13 @@ export default function SkillsApp() {
     if (scope === "team") r = r.filter((s) => s.src === "team");
     if (kw) r = r.filter((s) => `${s.name} ${s.desc} ${s.by}`.toLowerCase().includes(kw));
     else if (cat === "trending") r = scope === "team" ? r : r.filter((s) => s.hot);
-    else r = r.filter((s) => s.cat === cat);
-    return sort === "popular" ? [...r].sort((a, b) => usesOf(b) - usesOf(a)) : [...r].reverse();
+    else if (cat !== "discover") r = r.filter((s) => s.cats.includes(cat));
+    return sort === "popular" ? [...r].sort((a, b) => b.uses - a.uses) : [...r].reverse();
   }, [cat, q, scope, sort, src]);
 
   const use = (s: Skill) => {
     setOpen(null);
-    setToast(`“${s.name}” added to Marketing Agent`);
+    setToast(`“${s.name}” added to Super Agent`);
   };
 
   return (
@@ -349,15 +351,15 @@ export default function SkillsApp() {
         onNav={(t) => t !== "explore" && setToast("这个原型只做了 Explore › Skills")}
         onNotice={(t) => setToast(t)}
       />
-      <main className="relative m-2 flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl bg-white shadow-[0_1px_3px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.03)]">
+      <main className="relative m-2 flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl bg-[#F8F9FB] shadow-[0_1px_3px_rgba(0,0,0,0.05),0_1px_2px_rgba(0,0,0,0.03)]">
         <ToolsTopBar credits={35600} />
         <div className="min-h-0 flex-1 overflow-y-auto">
           {/* 标题行：第一版只有 Skills,不放即梦那排内容类型页签(会和下面分类重名，Monica 2026-12-15 定) */}
-          <div className="sticky top-0 z-20 bg-white px-8 pt-[60px]">
+          <div className="sticky top-0 z-20 bg-[#F8F9FB] px-8 pt-[60px]">
             <div className="flex items-center gap-6">
               <h1 className="text-[24px] leading-8 font-bold">Skills</h1>
               {/* 归属切换：全部 / 团队共享(竞品 Higgsfield 也是 Explore / My skills 并列) */}
-              <div className="ml-auto flex shrink-0 rounded-md bg-[#F5F5F5] p-0.5">
+              <div className="ml-auto flex shrink-0 rounded-md bg-[#EFEFF1] p-0.5">
                 {(["all", "team"] as const).map((k) => (
                   <button
                     key={k}
@@ -373,6 +375,18 @@ export default function SkillsApp() {
                   </button>
                 ))}
               </div>
+              <div className="-ml-3 flex shrink-0 rounded-md bg-[#EFEFF1] p-0.5">
+                {(["popular", "new"] as const).map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    onClick={() => setSort(k)}
+                    className={`h-8 rounded px-3 text-[13px] font-medium ${sort === k ? "bg-white text-[#250B03] shadow-[0_1px_2px_rgb(0_0_0/0.08)]" : "text-[#6F6C6C]"}`}
+                  >
+                    {k === "popular" ? "Most used" : "Newest"}
+                  </button>
+                ))}
+              </div>
               <div className="relative -ml-3">
                 <Search size={15} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[#9E9E9E]" />
                 <input
@@ -383,10 +397,10 @@ export default function SkillsApp() {
                 />
               </div>
             </div>
-            {/* 分类胶囊 */}
+            {/* 分类：照即梦一排纯文字，选中才有底色;窄屏放不下就换行 */}
             <div className="flex items-center gap-2 py-4">
-              <div className="flex min-w-0 flex-1 flex-wrap gap-1.5">
-                {CATS.filter((c) => scope === "all" || c.key === "trending" || SKILLS.some((s) => s.src === "team" && s.cat === c.key)).map((c) => {
+              <div className="-mx-2 flex min-w-0 flex-1 flex-wrap">
+                {CATS.filter((c) => scope === "all" || c.key === "trending" || SKILLS.some((s) => s.src === "team" && s.cats.includes(c.key))).map((c) => {
                   const on = !q && cat === c.key;
                   return (
                     <button
@@ -396,25 +410,13 @@ export default function SkillsApp() {
                         setQ("");
                         setCat(c.key);
                       }}
-                      className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium transition ${on ? "bg-[#250B03] text-white" : "bg-[#F5F5F5] text-[#250B03] hover:bg-[#EDEDED]"}`}
+                      className={`inline-flex h-8 shrink-0 items-center gap-1 rounded-full px-2.5 text-[13px] font-medium whitespace-nowrap transition ${on ? "bg-[#EBEBEE] text-[#250B03]" : "text-[#6F6C6C] hover:text-[#250B03]"}`}
                     >
                       {c.key === "trending" && scope === "all" ? <Flame size={14} /> : null}
                       {c.key === "trending" && scope === "team" ? "All" : c.label}
                     </button>
                   );
                 })}
-              </div>
-              <div className="flex shrink-0 rounded-md bg-[#F5F5F5] p-0.5">
-                {(["popular", "new"] as const).map((k) => (
-                  <button
-                    key={k}
-                    type="button"
-                    onClick={() => setSort(k)}
-                    className={`h-7 rounded px-3 text-[12px] font-medium ${sort === k ? "bg-white text-[#250B03] shadow-[0_1px_2px_rgb(0_0_0/0.08)]" : "text-[#6F6C6C]"}`}
-                  >
-                    {k === "popular" ? "Most used" : "Newest"}
-                  </button>
-                ))}
               </div>
             </div>
           </div>
@@ -430,7 +432,7 @@ export default function SkillsApp() {
               </div>
             ) : null}
             {list.length ? (
-              <div className="grid grid-cols-5 gap-x-4 gap-y-7">
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-3">
                 {list.map((s) => (
                   <SkillCard key={s.id} s={s} showSrc={showSrc} onOpen={() => setOpen(s)} onUse={() => use(s)} />
                 ))}
