@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Agent · Skills</title>
+<!--
+  Super Agent 技能广场（Explore › Skills）· 给开发的单文件版本
+  - 由 scripts/super-agent-skills/export_html.py 从 skills.json 生成，别手改数据，改了重新生成。
+  - 只含 Skills 内容区；左侧导航和顶栏沿用产品现有外壳。
+  - 数据结构见文件末尾 SKILLS 前的注释。
+-->
+<style>
+  :root {
+    --ink: #250B03; --muted: #6F6C6C; --faint: #9E9E9E; --line: #E8E8E8;
+    --chip: #F5F5F5; --page: #F8F9FB; --seg: #EFEFF1; --accent: #FF5E1A; --ok: #0B7A2B;
+    --float: 0 8px 24px rgb(37 11 3 / .10), 0 1px 2px rgb(0 0 0 / .05);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif; color: var(--ink); background: var(--page); -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  svg.i { width: var(--s, 16px); height: var(--s, 16px); flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* 头部：标题 + 归属切换 + 排序 + 搜索，下面一排分类；滚动时吸顶 */
+  .head { position: sticky; top: 0; z-index: 20; background: var(--page); padding: 40px 32px 0; }
+  .row { display: flex; align-items: center; gap: 12px; }
+  h1 { font-size: 24px; line-height: 32px; font-weight: 700; margin-right: auto; }
+  .seg { display: flex; border-radius: 6px; background: var(--seg); padding: 2px; }
+  .seg button { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 4px; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+  .seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+  .search { position: relative; }
+  .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--faint); --s: 15px; pointer-events: none; }
+  .search input { height: 36px; width: 200px; border-radius: 6px; border: 1px solid var(--line); background: #fff; padding: 0 12px 0 36px; font: inherit; font-size: 14px; color: var(--ink); outline: none; }
+  .search input::placeholder { color: var(--faint); }
+  .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(255 94 26 / .15); }
+  .cats { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -8px; padding: 16px 0; }
+  .cats button { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 10px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; transition: color .15s; }
+  .cats button:hover { color: var(--ink); }
+  .cats button.on { background: #EBEBEE; color: var(--ink); }
+
+  .body { padding: 0 32px 64px; }
+  .teambar { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; border-radius: 12px; background: #FAFAFA; padding: 12px 16px; font-size: 13px; color: var(--muted); }
+  .teambar > svg { color: var(--ink); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+
+  /* 卡片：3:2 封面，名称压在左下、右下白色 Use；下面一行作者/数据，再两行介绍 */
+  .card { cursor: pointer; overflow: hidden; border-radius: 16px; background: #fff; }
+  .media { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--chip); }
+  .media > img, .media > video, .media > .wave { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+  .card:hover .media > img, .card:hover .media > video { transform: scale(1.03); }
+  .media .shade { position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgba(0,0,0,.78), transparent); pointer-events: none; }
+  .media .over { position: absolute; left: 16px; right: 16px; bottom: 12px; display: flex; align-items: flex-end; gap: 12px; }
+  .media .name { flex: 1; min-width: 0; padding-bottom: 5px; font-size: 15px; line-height: 20px; font-weight: 600; color: #fff; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .use { height: 30px; flex-shrink: 0; border-radius: 8px; background: #fff; padding: 0 12px; font-size: 13px; font-weight: 500; color: var(--ink); }
+  .use:hover { background: var(--chip); }
+  .meta { padding: 12px 16px 16px; }
+  .by { margin-bottom: 6px; display: flex; height: 20px; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+  .tag { border-radius: 4px; background: var(--chip); padding: 0 6px; font-size: 12px; line-height: 20px; }
+  .gh { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; max-width: 100%; font-size: 12px; line-height: 18px; color: var(--muted); }
+  .gh:hover { color: var(--ink); text-decoration: underline; }
+  .gh span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .desc { height: 40px; font-size: 13px; line-height: 20px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .wave { display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #2B1D16, #4A2A1C); }
+  .wave div { display: flex; height: 64px; align-items: flex-end; gap: 3px; }
+  .wave span { width: 4px; border-radius: 999px; background: rgb(255 167 60 / .85); }
+
+  .empty { display: flex; flex-direction: column; align-items: center; padding: 96px 0; text-align: center; }
+  .empty svg { color: var(--faint); --s: 28px; }
+  .empty b { margin-top: 12px; font-size: 15px; }
+  .empty p { margin-top: 4px; font-size: 13px; color: var(--muted); }
+
+  /* 详情弹窗：左封面（视频自动播放带控件），右说明 + 底部作者与操作 */
+  .mask { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; background: rgb(37 11 3 / .35); padding: 32px; }
+  .dlg { display: flex; width: min(1080px, 100%); height: min(720px, 100%); overflow: hidden; border-radius: 12px; background: #fff; box-shadow: var(--float); }
+  .dlg .left { position: relative; width: 46%; flex-shrink: 0; background: #111; }
+  .dlg .left > img, .dlg .left > video, .dlg .left > .wave { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .dlg .right { display: flex; min-width: 0; flex: 1; flex-direction: column; }
+  .dlg .top { display: flex; align-items: flex-start; gap: 12px; padding: 24px 24px 0; }
+  .dlg h2 { font-size: 22px; line-height: 30px; font-weight: 700; }
+  .dlg .en { margin-top: 2px; font-size: 13px; color: var(--faint); }
+  .chips { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+  .chips span { border-radius: 4px; background: var(--chip); padding: 2px 8px; font-weight: 500; }
+  .chips .shared { display: inline-flex; align-items: center; gap: 4px; background: #FFF1EA; color: #C2410C; --s: 12px; }
+  .x { display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 6px; color: var(--muted); --s: 18px; margin-left: auto; }
+  .x:hover { background: var(--chip); }
+  .scroll { min-height: 0; flex: 1; overflow-y: auto; padding: 16px 24px 24px; font-size: 14px; line-height: 20px; }
+  .about { line-height: 22px; }
+  .scroll h3 { margin-top: 24px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .list { margin-top: 8px; list-style: none; display: grid; gap: 6px; }
+  .list li { display: flex; align-items: center; gap: 8px; --s: 14px; }
+  .list li > span:nth-child(2) { flex: 1; }
+  .list .req { font-size: 12px; color: var(--faint); }
+  .tick { color: var(--accent); }
+  .tick.ok { color: var(--ok); }
+  .steps { margin-top: 8px; list-style: none; display: grid; gap: 8px; }
+  .steps li { display: flex; gap: 10px; }
+  .steps b { margin-top: 1px; display: flex; width: 20px; height: 20px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 999px; background: var(--chip); font-size: 11px; font-weight: 600; }
+  .rules { margin-top: 8px; padding-left: 20px; display: grid; gap: 4px; }
+  .rules li::marker { color: var(--faint); }
+  .foot { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding: 16px 24px; }
+  .av { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 999px; font-size: 10px; font-weight: 700; color: #fff; }
+  .foot .who { min-width: 0; flex: 1; }
+  .foot .who b { display: block; font-size: 13px; }
+  .foot .who span { font-size: 12px; color: var(--faint); }
+  .btn { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; font-weight: 500; --s: 15px; }
+  .btn.sec { border: 1px solid var(--line); background: #fff; }
+  .btn.sec:hover { background: var(--chip); }
+  .btn.sm { height: 32px; padding: 0 12px; font-size: 12px; --s: 14px; margin-left: auto; }
+  .btn.dark { height: 40px; padding: 0 24px; gap: 8px; background: var(--ink); color: #fff; }
+  .btn.dark:hover { background: #3a1a10; }
+  .btn.liked svg { fill: var(--accent); color: var(--accent); }
+
+  .toast { position: fixed; left: 50%; top: 16px; z-index: 50; transform: translateX(-50%); display: flex; height: 44px; align-items: center; border-radius: 12px; padding: 0 24px 0 16px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 500; box-shadow: var(--float); }
+  .hide { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div class="row">
+    <h1>Skills</h1>
+    <div class="seg" id="sort" style="margin-left:auto">
+      <button data-v="popular" class="on">Most used</button>
+      <button data-v="new">Newest</button>
+    </div>
+    <label class="search"><svg class="i"><use href="#ic-search"/></svg><input id="q" placeholder="Search skills"></label>
+  </div>
+  <div class="cats" id="cats"></div>
+</div>
+
+<div class="body">
+  <div class="teambar hide" id="teambar">
+    <svg class="i"><use href="#ic-users"/></svg>
+    Skills your teammates built and shared to this workspace. Only people in your workspace can see them.
+    <button class="btn sec sm" id="create"><svg class="i"><use href="#ic-bookmark"/></svg>Create a skill</button>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty hide" id="empty"><svg class="i"><use href="#ic-search"/></svg><b>No skills found</b><p>Try another keyword or browse a category.</p></div>
+</div>
+
+<div class="mask hide" id="mask"></div>
+<div class="toast hide" id="toast"></div>
+
+<!-- 图标（lucide） -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="ic-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="ic-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="ic-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+  <symbol id="ic-sparkles" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0L14.06 8.5A2 2 0 0 0 15.5 9.94l6.14 1.58a.5.5 0 0 1 0 .96L15.5 14.06a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></symbol>
+  <symbol id="ic-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
+</svg>
+
+<script>
+/*
+  SKILLS：技能列表，一项一个技能。
+  id        唯一标识（同 Super Agent 后台 skill id）
+  name_zh   中文名（卡片和详情标题）   name  英文名（详情副标题）
+  desc_zh   卡片上两行中文介绍   desc  英文介绍   about  详情页介绍（英文）
+  cat       主分类 key（详情页标签显示这个）   cats  出现在哪些分类（可多个）
+  kind      产出类型（Video / Image / Carousel …）     ratio  比例与时长
+  by        作者（同事名或 BuzzVideo）       src  team = 团队共享，其它 = 官方
+  inputs    用户要准备的材料 [{label, required}]
+  steps     怎么做（按顺序）   rules  遵守的规则   checks  交付前检查项
+  uses      使用次数，只用于 Most used 排序，页面上不显示
+  hot       是否进 Trending       pin  置顶顺序（有值的排最前，1 最前）
+  cover     封面 {type: image|video|audio, url, poster?(视频静态封面), pos?(object-position)}
+*/
+const SKILLS = __DATA__;
+
+const CATS = [
+  ["trending", "Trending"], ["social", "Social Media"], ["ecom", "E-commerce"], ["ads", "Commercial Ads"], ["film", "Short Films"], ["design", "Graphic Design"], ["anime", "Anime & Games"], ["master", "Master Styles"],
+];
+const AV = ["#5B6CF0", "#E36F4C", "#2E9C6A", "#C9707D", "#8A6CE0", "#D99A2B"];
+
+const st = { scope: "all", cat: "trending", q: "", sort: "popular", open: null, liked: new Set() };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ic = (n, s) => `<svg class="i"${s ? ` style="--s:${s}px"` : ""}><use href="#ic-${n}"/></svg>`;
+function hash(s) { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+/* 图片走 CDN 缩放 */
+const thumb = (u, w) => u.replace("https://assets.presslogic.com/", `https://assets.presslogic.com/cdn-cgi/image/width=${w},quality=78,format=auto,fit=scale-down/`);
+const avatar = (name, size) => `<span class="av" style="width:${size}px;height:${size}px;background:${name === "BuzzVideo" ? "linear-gradient(135deg,#FFA73C,#FF5255)" : AV[hash(name) % AV.length]}">${esc(name[0])}</span>`;
+
+function cover(s, big) {
+  const c = s.cover;
+  if (!c) return "";
+  const pos = c.pos ? ` style="object-position:${c.pos}"` : "";
+  if (c.type === "video") {
+    /* 卡片平时只放静态封面，悬停才换成视频（原片十几 MB）；详情里直接播放 */
+    if (big) return `<video src="${c.url}" poster="${c.poster || ""}" autoplay muted loop playsinline controls></video>`;
+    return c.poster ? `<img src="${c.poster}" alt="" loading="lazy"${pos}>` : `<video src="${c.url}" muted loop playsinline preload="metadata"${pos}></video>`;
+  }
+  if (c.type === "audio") {
+    const bars = Array.from({ length: 22 }, (_, i) => `<span style="height:${10 + (hash(s.id + i) % 50)}px"></span>`).join("");
+    return `<div class="wave"><div>${bars}</div></div>`;
+  }
+  return `<img src="${thumb(c.url, 720)}" alt="" loading="lazy"${pos}>`;
+}
+
+function visible() {
+  const kw = st.q.trim().toLowerCase();
+  let r = SKILLS.slice();
+  if (st.scope === "team") r = r.filter((s) => s.src === "team");
+  if (kw) r = r.filter((s) => `${s.name} ${s.name_zh} ${s.desc} ${s.desc_zh} ${s.by}`.toLowerCase().includes(kw));
+  else if (st.cat === "trending") r = st.scope === "team" ? r : r.filter((s) => s.hot);
+  else if (st.cat !== "discover") r = r.filter((s) => s.cats.includes(st.cat));
+  r = st.sort === "popular" ? r.sort((a, b) => b.uses - a.uses) : r.reverse();
+  /* pin = 置顶顺序，置顶的永远排最前 */
+  return [...r.filter((s) => s.pin).sort((a, b) => a.pin - b.pin), ...r.filter((s) => !s.pin)];
+}
+
+function renderCats() {
+  /* Team 视图只显示有团队技能的分类，Trending 改叫 All */
+  const cats = CATS.filter(([k]) => k === "trending" || SKILLS.some((s) => s.cats.includes(k)));
+  $("cats").innerHTML = cats.map(([k, label]) => {
+    const on = !st.q && st.cat === k;
+    const text = k === "trending" && st.scope === "team" ? "All" : label;
+    return `<button data-k="${k}" class="${on ? "on" : ""}">${k === "trending" && st.scope === "all" ? ic("flame", 14) : ""}${text}</button>`;
+  }).join("");
+}
+
+function renderGrid() {
+  const list = visible();
+  $("empty").classList.toggle("hide", list.length > 0);
+  $("teambar").classList.toggle("hide", st.scope !== "team");
+  $("grid").innerHTML = list.map((s) => `
+    <div class="card" data-id="${s.id}">
+      <div class="media">${cover(s)}<div class="shade"></div>
+        <div class="over"><div class="name">${esc(s.name_zh)}</div><button class="use" data-use="${s.id}">Use</button></div>
+      </div>
+      <div class="meta">
+        ${s.src === "team" ? `<div class="by">@${esc(s.by)}<span class="tag">Team</span></div>` : ""}
+        <p class="desc">${esc(s.desc_zh)}</p>
+        ${s.github ? `<a class="gh" href="${esc(s.github)}" target="_blank" rel="noopener" data-gh>${ghIcon}<span>${esc(ghLabel(s.github))}</span></a>` : ""}
+      </div>
+    </div>`).join("");
+}
+
+const ghIcon = `<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>`;
+const ghLabel = (u) => u.replace(/^https:\/\/github\.com\//, "").split("/").slice(0, 2).join("/");
+
+function renderDetail() {
+  const s = st.open;
+  $("mask").classList.toggle("hide", !s);
+  if (!s) { $("mask").innerHTML = ""; return; }
+  const liked = st.liked.has(s.id);
+  const catLabel = (CATS.find(([k]) => k === s.cat) || [, ""])[1];
+  $("mask").innerHTML = `
+    <div class="dlg">
+      <div class="left">${cover(s, true)}</div>
+      <div class="right">
+        <div class="top">
+          <div style="min-width:0;flex:1">
+            <h2>${esc(s.name_zh)}</h2><div class="en">${esc(s.name)}</div>
+            <div class="chips"><span>${esc(s.kind)}</span><span>${esc(s.ratio)}</span><span>${catLabel}</span>${s.src === "team" ? `<span class="shared">${ic("users")}Shared in your workspace</span>` : ""}</div>
+          </div>
+          <button class="x" data-close title="Close">${ic("x")}</button>
+        </div>
+        <div class="scroll">
+          <p class="about">${esc(s.about)}</p>
+          <h3>You provide</h3>
+          <ul class="list">${s.inputs.map((i) => `<li><span class="tick">${ic("check")}</span><span>${esc(i.label)}</span><span class="req">${i.required ? "Required" : "Optional"}</span></li>`).join("")}</ul>
+          <h3>How it works</h3>
+          <ol class="steps">${s.steps.map((t, n) => `<li><b>${n + 1}</b><span>${esc(t)}</span></li>`).join("")}</ol>
+          ${s.rules.length ? `<h3>Rules it follows</h3><ul class="rules">${s.rules.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
+          ${s.checks.length ? `<h3>Checked before delivery</h3><ul class="list">${s.checks.map((c) => `<li><span class="tick ok">${ic("check")}</span><span>${esc(c)}</span></li>`).join("")}</ul>` : ""}
+        </div>
+        <div class="foot">
+          ${avatar(s.by, 28)}
+          <div class="who"><b>@${esc(s.by)}</b><span>${s.src === "team" ? "Shared by your team" : "Official skill"}</span></div>
+          <button class="btn sec${liked ? " liked" : ""}" data-like>${ic("heart")}${liked ? "Liked" : "Like"}</button>
+          <button class="btn dark" data-use="${s.id}">${ic("sparkles")}Use skill</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+let toastT;
+function toast(msg) {
+  $("toast").textContent = msg;
+  $("toast").classList.remove("hide");
+  clearTimeout(toastT);
+  toastT = setTimeout(() => $("toast").classList.add("hide"), 2600);
+}
+function use(id) {
+  const s = SKILLS.find((x) => x.id === id);
+  st.open = null; renderDetail();
+  toast(`“${s.name_zh}” added to Super Agent`);
+}
+const render = () => { renderCats(); renderGrid(); };
+
+/* 事件 */
+if ($("scope")) $("scope").onclick = (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  st.scope = b.dataset.v; st.cat = "trending";
+  [...$("scope").children].forEach((x) => x.classList.toggle("on", x === b));
+  render();
+};
+$("sort").onclick = (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  st.sort = b.dataset.v;
+  [...$("sort").children].forEach((x) => x.classList.toggle("on", x === b));
+  renderGrid();
+};
+$("q").oninput = (e) => { st.q = e.target.value; render(); };
+$("cats").onclick = (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  st.q = ""; $("q").value = ""; st.cat = b.dataset.k; render();
+};
+$("grid").onclick = (e) => {
+  if (e.target.closest("[data-gh]")) return; // GitHub 链接直接新窗口打开，不弹详情
+  const u = e.target.closest("[data-use]"); if (u) { use(u.dataset.use); return; }
+  const c = e.target.closest(".card"); if (!c) return;
+  st.open = SKILLS.find((s) => s.id === c.dataset.id); renderDetail();
+};
+/* 卡片悬停：视频技能换成视频播放 */
+$("grid").addEventListener("mouseover", (e) => {
+  const c = e.target.closest(".card"); if (!c || c.dataset.hov) return;
+  const s = SKILLS.find((x) => x.id === c.dataset.id);
+  if (s.cover?.type !== "video" || !s.cover.poster) return;
+  c.dataset.hov = 1;
+  const img = c.querySelector(".media > img");
+  const v = document.createElement("video");
+  Object.assign(v, { src: s.cover.url, poster: s.cover.poster, muted: true, loop: true, playsInline: true, autoplay: true });
+  if (s.cover.pos) v.style.objectPosition = s.cover.pos;
+  img.replaceWith(v);
+  c.onmouseleave = () => { delete c.dataset.hov; v.replaceWith(img); c.onmouseleave = null; };
+});
+$("mask").onclick = (e) => {
+  if (e.target === $("mask") || e.target.closest("[data-close]")) { st.open = null; renderDetail(); return; }
+  const u = e.target.closest("[data-use]"); if (u) { use(u.dataset.use); return; }
+  if (e.target.closest("[data-like]")) {
+    const id = st.open.id;
+    st.liked.has(id) ? st.liked.delete(id) : st.liked.add(id);
+    renderDetail();
+  }
+};
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && st.open) { st.open = null; renderDetail(); } });
+$("create").onclick = () => toast("Create a skill is not part of this page");
+
+render();
+</script>
+</body>
+</html>

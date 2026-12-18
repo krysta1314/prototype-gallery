@@ -1,1200 +1,673 @@
 [
  {
-  "id": "split-screen-compare",
-  "name": "Split-Screen Comparison Reel",
-  "cat": "ads",
+  "id": "character-voice",
+  "name": "Character Voice Design",
+  "cat": "social",
+  "kind": "Audio",
+  "ratio": "—",
+  "by": "BuzzVideo",
+  "src": "jimeng",
+  "ref": "即梦官方「SeedAudio-角色音色定制」1333次",
+  "desc": "Design distinct voices for your characters and audition them first.",
+  "about": "Designs a distinct, recognizable voice for each character in a drama, animation, game or ad, lets you audition them, then voices the lines.",
+  "inputs": [
+   {
+    "label": "Character list, script or character art",
+    "required": true
+   },
+   {
+    "label": "Existing voice to keep",
+    "required": false
+   },
+   {
+    "label": "Language and accent",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Read the material and confirm the character list with the user",
+   "Propose a voice for each: age, pitch, pace, texture and attitude, making sure no two sound alike",
+   "Generate a short self-introduction for each voice as an audition",
+   "Adjust any voice the user doesn't like",
+   "Voice the full lines with the approved voices"
+  ],
+  "rules": [
+   "Never clone a real person's voice without their own recording and consent",
+   "Voices must be clearly different from each other",
+   "Stop and say so if a needed voice ability isn't available"
+  ],
+  "checks": [
+   "Each character is recognizable with eyes closed",
+   "Pronunciation of names is consistent",
+   "Audio has no clipping or background noise"
+  ],
+  "uses": 1333,
+  "hot": false,
+  "config": "ready",
+  "cats": [
+   "social"
+  ],
+  "name_zh": "角色音色定制",
+  "desc_zh": "给每个角色设计辨识度高的声音，先试听再正式配音。",
+  "github": "https://github.com/chickensintrees/voice-design-skill",
+  "cover": {
+   "type": "image",
+   "id": "jm-character-voice",
+   "url": "/prototypes/super-agent-skills/jimeng/character-voice.jpg"
+  }
+ },
+ {
+  "id": "article-podcast",
+  "name": "Article to Podcast",
+  "cat": "social",
+  "kind": "Audio",
+  "ratio": "—",
+  "by": "BuzzVideo",
+  "src": "jimeng",
+  "ref": "即梦官方「SeedAudio-播客」",
+  "desc": "Turn an article into a multi-host podcast, ready to listen to.",
+  "about": "Rewrites an article, transcript or newsletter into a natural podcast for listening: hosts, opening, chapters and closing, then voices it.",
+  "inputs": [
+   {
+    "label": "Article or transcript",
+    "required": true
+   },
+   {
+    "label": "Number of hosts",
+    "required": false
+   },
+   {
+    "label": "Length",
+    "required": false
+   },
+   {
+    "label": "Tone",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Pull the key points and the story order from the source",
+   "Rewrite as spoken dialogue for 1 to 6 voices, with an opening hook and a clear close",
+   "Make a short audition of each host and get it approved",
+   "Voice the script chapter by chapter, up to 6 minutes each",
+   "Add light intro and outro music if wanted"
+  ],
+  "rules": [
+   "Keep every fact from the source; add no new claims",
+   "Write for the ear: short sentences, no tables or links read aloud",
+   "Each host has a clear role"
+  ],
+  "checks": [
+   "Opening says what the episode is about in 15 seconds",
+   "Hosts don't talk over each other",
+   "Every chapter ends cleanly"
+  ],
+  "uses": 16,
+  "hot": false,
+  "config": "ready",
+  "cats": [
+   "social"
+  ],
+  "name_zh": "文章转播客",
+  "desc_zh": "把一篇文章改写成多人播客脚本，再配成音频。",
+  "github": "https://github.com/inference-sh/skills/tree/main/guides/content/ai-podcast-creation",
+  "cover": {
+   "type": "image",
+   "id": "jm-article-podcast",
+   "url": "/prototypes/super-agent-skills/jimeng/article-podcast.jpg"
+  }
+ },
+ {
+  "id": "drama-dubbing",
+  "name": "Video Dubbing",
+  "cat": "social",
+  "kind": "Audio",
+  "ratio": "—",
+  "by": "BuzzVideo",
+  "src": "jimeng",
+  "ref": "即梦官方「SeedAudio-短剧配音」，12-18 Monica 改成通用的给视频配音",
+  "desc": "Add a voiceover or dub any video, matched to the picture.",
+  "about": "Adds a voiceover or dub to any video: ads, product demos, tutorials, vlogs, short dramas or a translated version. Writes or adapts the script, picks voices, then syncs every line to the picture.",
+  "inputs": [
+   {
+    "label": "Video",
+    "required": true
+   },
+   {
+    "label": "Script, or what the voiceover should say",
+    "required": false
+   },
+   {
+    "label": "Language and accent",
+    "required": false
+   },
+   {
+    "label": "Voice style",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Watch the video and note where speech should go and how long each gap is",
+   "Write the script, or adapt or translate the user's script to fit those gaps",
+   "Pick a voice for the narrator or each speaker and get it approved with a short sample",
+   "Voice every line",
+   "Sync each line to the picture (and to mouth movement when someone speaks on screen), then mix it above the music"
+  ],
+  "rules": [
+   "Never clone a real person's voice without their own recording and consent",
+   "Keep every claim from the user's script; add no new product facts",
+   "Dialogue always sits above music"
+  ],
+  "checks": [
+   "Lines start and end on the right shot",
+   "Nothing is cut off at the end",
+   "Loudness is even from start to end"
+  ],
+  "uses": 9,
+  "hot": false,
+  "config": "ready",
+  "cats": [
+   "social"
+  ],
+  "name_zh": "视频配音",
+  "desc_zh": "给任意视频加旁白或配音，写稿、选音色、对准画面一步到位。",
+  "github": "https://github.com/elevenlabs/skills/tree/main/dubbing",
+  "cover": {
+   "type": "video",
+   "url": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-12-07/766b6c12-b656-42ae-b704-2af4b675c014.mp4",
+   "id": "4946e105d6",
+   "prompt": "A cozy three-person video podcast studio with warm lamps, a wooden table, three studio microphones on arms, headphones. ",
+   "poster": "/prototypes/super-agent-skills/posters/4946e105d6.jpg"
+  }
+ },
+ {
+  "id": "fan-blade-outfit",
+  "name": "Fan-Blade Outfit Swap",
+  "cat": "social",
   "kind": "Video",
   "ratio": "9:16",
-  "by": "Ruby",
-  "src": "team",
-  "ref": "Ruby「上下分屏比較」產品 Reels(PHYTO/ME vs 一般防曬乳)；有制作复盘 report",
+  "by": "BuzzVideo",
+  "src": "jimeng",
+  "ref": "即梦官方「吊扇扇叶遮挡换装玩法」960次",
+  "desc": "Every fan-blade pass reveals a new outfit, in one take.",
+  "about": "A playful 15-second one-take: the camera looks up past a spinning ceiling fan, and each time a blade passes in front of the person, their outfit changes.",
+  "inputs": [
+   {
+    "label": "Person photo",
+    "required": true
+   },
+   {
+    "label": "Room photo",
+    "required": false
+   },
+   {
+    "label": "Six outfit references",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Set the room and the camera angle under the fan",
+   "Pick six looks, from the user or a ready set",
+   "Write the one-take with a blade pass for every change",
+   "Generate the clip from the person photo",
+   "Check that the face stays the same in every look"
+  ],
+  "rules": [
+   "One continuous shot, no cuts",
+   "The person's face and body stay the same; only the clothes change",
+   "Looks are tasteful and not revealing"
+  ],
+  "checks": [
+   "Six clear changes",
+   "Each change happens behind a blade",
+   "Same face from start to end"
+  ],
+  "uses": 960,
+  "hot": false,
   "config": "ready",
-  "desc": "Your product vs. a generic rival, split top and bottom, point by point.",
-  "about": "A 40-second split-screen reel: your product on top, a fictional 'regular' product below. Each half lights up when the voiceover talks about it, then the reel closes with a review badge, a product drop that fills the frame, a presenter shot and an end card.",
-  "inputs": [
-   {
-    "label": "Product cutout",
-    "required": true
-   },
-   {
-    "label": "Official claims or product page",
-    "required": true
-   },
-   {
-    "label": "Voiceover script, one line per point",
-    "required": true
-   },
-   {
-    "label": "Review badge or award",
-    "required": false
-   },
-   {
-    "label": "End card and retailer logos",
-    "required": false
-   },
-   {
-    "label": "Presenter photos",
-    "required": false
-   }
-  ],
-  "steps": [
-   "Open on both products held up in one hand, with a question headline",
-   "Compare point by point: the half being discussed lights up, the other dims and shrinks",
-   "Show the review badge, only if the user gave one",
-   "Drop dozens of your product from the top until they fill the frame",
-   "Presenter holds and points at the product, without talking",
-   "Brand end card"
-  ],
-  "rules": [
-   "The rival is a fictional brand in colorful packaging, never a real competitor",
-   "Use only the brand's own wording for claims; flag them for brand approval",
-   "Change shot on every voiceover line; every transition gets an effect and a sound",
-   "Same presenter face throughout; avoid mirrors",
-   "Use only the product facts, claims, prices and numbers the user gave. Never add one, reword it into a stronger one, or offer a made-up one as an option",
-   "Say only what the brief says about the regular product; no invented weaknesses"
-  ],
-  "checks": [
-   "No real competitor visible",
-   "Highlight follows the voiceover",
-   "Captions match the script word for word",
-   "Exports with and without captions",
-   "Every claim, price and number is in the user's brief"
-  ],
-  "cats": [
-   "ads",
-   "ecom"
-  ],
-  "cover": {
-   "type": "image",
-   "url": "https://assets.presslogic.com/aigc/tasks/images/11fb762a-09f0-477c-a759-b9e4b72b65c8/2026-11-26/207ab18b-ddbd-4862-ab03-735896f25434.jpg",
-   "id": "03eeac6210",
-   "prompt": "Static 4:5 comparison ad split into two halves: left half pastel mint background with one sleek metal reusable safety ra"
-  },
-  "uses": 0,
-  "hot": false
- },
- {
-  "id": "bundle-promo-post",
-  "name": "Platform-Exclusive Bundle Post",
-  "cat": "ads",
-  "kind": "Image",
-  "ratio": "4:5",
-  "by": "Ruby",
-  "src": "team",
-  "ref": "Ruby「平台限定套裝」優惠 IG 貼文 4:5",
-  "config": "ready",
-  "desc": "Promo post for a retailer-exclusive bundle: hero visual, price and caption.",
-  "about": "One 4:5 hero image plus a ready-to-post caption for a bundle sold on a specific retailer. Big four-word headline, a model applying the product, the bundle lined up with award badges, and an oversized price next to the retailer logo.",
-  "inputs": [
-   {
-    "label": "Product cutouts",
-    "required": true
-   },
-   {
-    "label": "Claims and sizes",
-    "required": true
-   },
-   {
-    "label": "Bundle price, original price, offer dates",
-    "required": true
-   },
-   {
-    "label": "Retailer logo and link",
-    "required": true
-   },
-   {
-    "label": "Award badges",
-    "required": false
-   },
-   {
-    "label": "Model photos",
-    "required": false
-   }
-  ],
-  "steps": [
-   "Headline and small tag across the top",
-   "Model applying the product, with a small inset of a second use if the brief has one",
-   "Bundle lined up in front with product names, and badges only if the user gave them",
-   "Retailer logo, bundle price and struck-through original price bottom right",
-   "Caption: hook → pain point → one paragraph per product → price → CTA and hashtags"
-  ],
-  "rules": [
-   "Prices, dates and links come only from your brief",
-   "Brand colors and three font slots: headline, numbers, handwriting",
-   "Use only the product facts, claims, prices and numbers the user gave. Never add one, reword it into a stronger one, or offer a made-up one as an option",
-   "Never suggest a retailer, price, discount or award; ask the user for it",
-   "No urgency words such as limited edition unless the brief says so"
-  ],
-  "checks": [
-   "Price and dates match the brief",
-   "Retailer logo sits next to the price",
-   "Caption has all six parts",
-   "Every claim, price and number is in the user's brief"
-  ],
-  "cats": [
-   "ads",
-   "ecom",
-   "design"
-  ],
-  "cover": {
-   "type": "image",
-   "url": "https://assets.presslogic.com/buzzvideo/users/system-gemini-generate/2026-04-03/298354690062585856.jpg",
-   "id": "d49dea48c3",
-   "prompt": "A co-branded gift set: a soy candle in an amber jar labeled 'Mellow' next to a bag of specialty coffee beans labeled 'Oa"
-  },
-  "uses": 0,
-  "hot": false
- },
- {
-  "id": "stat-hook-carousel",
-  "name": "Stat-Hook Multi-Benefit Carousel",
-  "cat": "design",
-  "kind": "Carousel",
-  "ratio": "1:1",
-  "by": "Ruby",
-  "src": "team",
-  "ref": "Ruby「數據 hook＋3效合1」產品 IG Album 1:1",
-  "config": "ready",
-  "desc": "5 slides: a stat hook, the formula, vs. regular, how to use it, price.",
-  "about": "A five-slide carousel that opens on a sourced statistic, explains how one product does several jobs, compares it with a regular product, shows how to use it and ends on the price.",
-  "inputs": [
-   {
-    "label": "Product cutout",
-    "required": true
-   },
-   {
-    "label": "A statistic with its source",
-    "required": true
-   },
-   {
-    "label": "Claims and specs",
-    "required": true
-   },
-   {
-    "label": "Price and where to buy",
-    "required": true
-   },
-   {
-    "label": "Model photos",
-    "required": true
-   }
-  ],
-  "steps": [
-   "Cover: the statistic in big type, model using the product",
-   "N-in-1 formula: one tile per ingredient or texture in the brief, three at most",
-   "Regular vs. yours: one row per claim in the brief, four at most",
-   "Ways to use it from the brief, three at most",
-   "Price slide with the offer"
-  ],
-  "rules": [
-   "Slides 2 and 4 share one frame",
-   "Benefit pills in brand color",
-   "The 'regular' product is unbranded",
-   "Quote the statistic in full: number, sample size, who ran it and when",
-   "Use only the product facts, claims, prices and numbers the user gave. Never add one, reword it into a stronger one, or offer a made-up one as an option",
-   "If a slide is short on facts, use fewer points or drop it, and tell the user what is missing"
-  ],
-  "checks": [
-   "Statistic is sourced",
-   "Every claim, price and number on the slides is in the user's brief",
-   "No real competitor",
-   "Caption has five parts"
-  ],
-  "cats": [
-   "design"
-  ],
-  "cover": {
-   "type": "image",
-   "url": "https://assets.presslogic.com/aigc/tasks/images/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-12-10/24851d4d-1c15-4c59-8924-ba863d155604.jpg",
-   "id": "f912b8a376",
-   "prompt": "Vertical 4:5 skincare advertising poster, photorealistic commercial beauty photography. Background: a clear deep-blue su",
-   "pos": "50% 4%"
-  },
-  "uses": 0,
-  "hot": false
- },
- {
-  "id": "brand-carousel-rules",
-  "name": "Brand Carousel Guidelines",
-  "cat": "design",
-  "kind": "Guideline",
-  "ratio": "1:1 · 4:5",
-  "by": "Ruby",
-  "src": "team",
-  "ref": "Ruby「品牌 IG Album 設計」通用规矩；适用于所有轮播 Skill",
-  "config": "guideline",
-  "desc": "Keeps every carousel looking like the brand's past posts, not a template.",
-  "about": "Shared rules every carousel skill follows: read the brand's past carousels first and write down the style, pick a layout by slide role, keep the brand background, only change the accent color, and always use official product cutouts.",
-  "inputs": [
-   {
-    "label": "Past carousels, or the brand's colors, fonts and layout style",
-    "required": true
-   },
-   {
-    "label": "Official product cutouts and logo",
-    "required": false
-   },
-   {
-    "label": "Slide copy from a recent post",
-    "required": false
-   },
-   {
-    "label": "Model reference photos",
-    "required": false
-   }
-  ],
-  "steps": [
-   "Describe the brand style in two or three sentences from what the user shared",
-   "Pick a layout by slide role: cover, steps, explainer, list, hero, price, before/after",
-   "Keep background, pill and frame shapes; swap only the accent color",
-   "Write the guideline as text: frame, colors, type, layout by slide role, do and don't",
-   "List what is still missing from the brand"
-  ],
-  "rules": [
-   "Ask for the brand's colors and fonts instead of choosing them; mark anything you suggest as a suggestion",
-   "No sample claims, numbers or studies, not even as an example",
-   "This skill writes a guideline only; it never generates images",
-   "Add a disclaimer when a study isn't about this product",
-   "No emoji inside the design; keep them for the caption",
-   "No other real brands in backgrounds"
-  ],
-  "checks": [
-   "Colors and fonts come from the user or are marked as suggestions",
-   "No invented claims or numbers"
-  ],
-  "cats": [
-   "design"
-  ],
-  "cover": {
-   "type": "image",
-   "url": "https://assets.presslogic.com/aigc/tasks/images/b2b799ee-144d-4684-b7d7-2735bed6bb3c/2026-12-09/56587eb2-94c2-4365-b6f4-a8726cba4a4e.jpg",
-   "id": "34db967680",
-   "prompt": "[Nano Banana 3 · t1-en] Festival poster, 4:5. A warm overhead photo fills the lower 60%: a wooden table in morning sun w",
-   "pos": "50% 22%"
-  },
-  "uses": 0,
-  "hot": false
- },
- {
-  "id": "age-tier-carousel",
-  "name": "Age-Tier Product Carousel",
-  "cat": "design",
-  "kind": "Carousel",
-  "ratio": "1:1",
-  "by": "Ruby",
-  "src": "team",
-  "ref": "Ruby「年齡分層」產品 IG Album(A醇 20/40/60)",
-  "config": "ready",
-  "desc": "Shows one product works for every age group, tier by tier.",
-  "about": "A carousel of up to eight slides that widens the audience: three generations on the cover, research backing, a three-tier age card, key ingredients, one big number, how to use, price with real reviews when you have them, and an authorized-retailer slide.",
-  "inputs": [
-   {
-    "label": "Slide copy",
-    "required": true
-   },
-   {
-    "label": "Research sources",
-    "required": false
-   },
-   {
-    "label": "Product cutout",
-    "required": true
-   },
-   {
-    "label": "Price",
-    "required": true
-   },
-   {
-    "label": "Real customer review screenshots",
-    "required": false
-   },
-   {
-    "label": "Product color",
-    "required": true
-   }
-  ],
-  "steps": [
-   "Cover with three ages side by side",
-   "Research slide with disclaimer, only if the user gave a source",
-   "Three-tier card: pain point and answer per age",
-   "Ingredient hero",
-   "One big number from the brief, if there is one",
-   "How to use, with warnings, as given in the brief",
-   "Price, with real reviews if the user shared them",
-   "Official retailers from the brief"
-  ],
-  "rules": [
-   "The whole set follows the product's color",
-   "Reviews must be real screenshots",
-   "Never present a study as this product's result",
-   "Use only the product facts, claims, prices and numbers the user gave. Never add one, reword it into a stronger one, or offer a made-up one as an option",
-   "No mock reviews, ratings or testimonials, not even as placeholders or as an option. Without real ones, drop that part",
-   "If a part is short on facts, shorten it or drop it, and tell the user what is missing"
-  ],
-  "checks": [
-   "Disclaimer on the research slide",
-   "Three different people for three ages",
-   "Every claim, price and number is in the user's brief"
-  ],
-  "cats": [
-   "design"
-  ],
-  "cover": {
-   "type": "image",
-   "url": "https://assets.presslogic.com/aigc/tasks/images/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-27/1dfb2f4b-56cc-48d6-a454-406b793f50c5.jpg",
-   "id": "b63ca5929f",
-   "prompt": "Scanned vintage photograph, realistic aged paper texture: A faded water-damaged 1960s photo of a grandmother holding a b",
-   "pos": "50% 35%"
-  },
-  "uses": 0,
-  "hot": false
- },
- {
-  "id": "blacklist-carousel",
-  "name": "Bad-Habits Blacklist Carousel",
-  "cat": "design",
-  "kind": "Carousel",
-  "ratio": "1:1",
-  "by": "Ruby",
-  "src": "team",
-  "ref": "Ruby「N 大黑名單」教育 IG Album(3 個加速脫髮嘅飲食習慣)",
-  "config": "ready",
-  "desc": "N habits to avoid, one per slide, then the fix and your product.",
-  "about": "An educational carousel that lists N bad habits on identical slides, then turns to the solution, the product's selling points and the price.",
-  "inputs": [
-   {
-    "label": "Number of habits",
-    "required": true
-   },
-   {
-    "label": "One hook and two reasons per habit",
-    "required": true
-   },
-   {
-    "label": "Product and its selling points, up to three",
-    "required": true
-   },
-   {
-    "label": "Price",
-    "required": true
-   },
-   {
-    "label": "Sources for health numbers",
-    "required": false
-   }
-  ],
-  "steps": [
-   "Cover: the problem in real life, a worried face, a giant number",
-   "One slide per habit, same layout every time",
-   "Solution slide",
-   "Product with up to three selling points, worded as in the brief",
-   "Price slide"
-  ],
-  "rules": [
-   "Every habit slide uses the exact same layout",
-   "Max two points per info box",
-   "Reasons describe everyday experience. Any health or body claim, with or without a number, needs a source from the user",
-   "Use only the product facts, claims, prices and numbers the user gave. Never add one, reword it into a stronger one, or offer a made-up one as an option",
-   "If a slide is short on facts, use fewer points or drop it, and tell the user what is missing"
-  ],
-  "checks": [
-   "Habit slides identical in layout",
-   "Sources present",
-   "Every claim, price and number on the slides is in the user's brief"
-  ],
-  "cats": [
-   "design"
-  ],
-  "cover": {
-   "type": "image",
-   "url": "https://assets.presslogic.com/aigc/tasks/images/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-12-07/c89f963f-c268-4e96-ac15-e1b91a1b9293.jpg",
-   "id": "c644504311",
-   "prompt": "A tall 473 ml matte electric-blue energy drink can with a bright lime-green diagonal stripe; bold italic white lettering",
-   "pos": "50% 25%"
-  },
-  "uses": 0,
-  "hot": false
- },
- {
-  "id": "self-check-carousel",
-  "name": "Self-Check Grading Carousel",
-  "cat": "design",
-  "kind": "Carousel",
-  "ratio": "1:1",
-  "by": "Ruby",
-  "src": "team",
-  "ref": "Ruby「分級自我檢查」IG Album(頭頂界越闊＝髮量越少)",
-  "config": "ready",
-  "desc": "Readers grade themselves green, amber or red, then see the fix.",
-  "about": "A save-worthy self-test: three photos from the same angle and light show three levels of a problem, followed by why it happens, the ingredients and the prices.",
-  "inputs": [
-   {
-    "label": "Grade descriptions",
-    "required": true
-   },
-   {
-    "label": "Slide copy",
-    "required": true
-   },
-   {
-    "label": "Technology and ingredients",
-    "required": true
-   },
-   {
-    "label": "Bundle photos and prices",
-    "required": true
-   }
-  ],
-  "steps": [
-   "Cover: formula headline and three graded photos",
-   "Why it happens: healthy vs. problem cross-section",
-   "Technology slide, only if the brief explains the technology",
-   "Ingredients from the brief, without promising results",
-   "One price slide per product line"
-  ],
-  "rules": [
-   "The three photos share angle and lighting; only the severity changes",
-   "Numbers without a source are rewritten without numbers",
-   "Use only the product facts, claims, prices and numbers the user gave. Never add one, reword it into a stronger one, or offer a made-up one as an option",
-   "If a slide is short on facts, use fewer points or drop it, and tell the user what is missing"
-  ],
-  "checks": [
-   "Grade colors match the levels",
-   "Every claim, price and number on the slides is in the user's brief",
-   "Product lines use different colors"
-  ],
-  "cats": [
-   "design"
-  ],
-  "cover": {
-   "type": "image",
-   "url": "https://assets.presslogic.com/aigc/tasks/images/11fb762a-09f0-477c-a759-b9e4b72b65c8/2026-11-26/b95789fb-87bb-4d32-9d93-220b2ba1ef34.jpg",
-   "id": "59a1f54491",
-   "prompt": "Vertical photograph of a cluttered closet with clothes piled on the shelves and shoes on the floor, warm interior light"
-  },
-  "uses": 0,
-  "hot": false
- },
- {
-  "id": "explainer-carousel",
-  "name": "Explainer Knowledge Carousel",
-  "cat": "design",
-  "kind": "Carousel",
-  "ratio": "4:5",
-  "by": "Ruby",
-  "src": "team",
-  "ref": "Ruby「科普懶人包」IG Album 4:5(脫髮知識 10 頁)",
-  "config": "ready",
-  "desc": "One fact per slide in a fixed frame, product and price at the end.",
-  "about": "An explainer people save and share, up to ten slides. Every slide uses the same folder-style frame; only the content area changes, picked from ten layouts such as myth vs. truth, steps, timeline or self-test.",
-  "inputs": [
-   {
-    "label": "One fact per slide",
-    "required": true
-   },
-   {
-    "label": "Product image",
-    "required": true
-   },
-   {
-    "label": "Price and offer",
-    "required": true
-   },
-   {
-    "label": "Sources for numbers and testimonials",
-    "required": false
-   }
-  ],
-  "steps": [
-   "Same frame on every slide: headline, sub pill, content area, and a pro tip only when the brief has one",
-   "Pick a content layout for each fact",
-   "Product and price on the last two slides"
-  ],
-  "rules": [
-   "One fact per slide, only the facts the user gave or a source they shared",
-   "Product never covers the content",
-   "Use only the product facts, claims, prices and numbers the user gave. Never add one, reword it into a stronger one, or offer a made-up one as an option",
-   "If a slide is short on facts, use fewer points or drop it, and tell the user what is missing"
-  ],
-  "checks": [
-   "Frame identical on every slide",
-   "Every claim, price and number on the slides is in the user's brief"
-  ],
-  "cats": [
-   "design"
-  ],
-  "cover": {
-   "type": "image",
-   "url": "https://assets.presslogic.com/aigc/tasks/images/b2b799ee-144d-4684-b7d7-2735bed6bb3c/2026-12-09/a5668c00-5577-442a-bbc2-71364d84878d.jpg",
-   "id": "ab298a7780",
-   "prompt": "[Nano Banana 3 · e2-infographic] Editorial infographic, 16:9, titled \"How pour-over coffee works\" in a bold dark serif a",
-   "pos": "0% 50%"
-  },
-  "uses": 0,
-  "hot": false
- },
- {
-  "id": "tech-breakdown-carousel",
-  "name": "Product Tech Breakdown Carousel",
-  "cat": "design",
-  "kind": "Carousel",
-  "ratio": "1:1",
-  "by": "Ruby",
-  "src": "team",
-  "ref": "Ruby「產品黑科技拆解」IG Album(精華入面竟然有針)",
-  "config": "ready",
-  "desc": "A curious question, then how your product's tech works, step by step.",
-  "about": "Opens on a question that makes people stop, explains the technology in a few illustrated steps, lists the formula, answers the most common worry and ends with the price.",
-  "inputs": [
-   {
-    "label": "How the tech works",
-    "required": true
-   },
-   {
-    "label": "Numbers with sources",
-    "required": true
-   },
-   {
-    "label": "Ingredients",
-    "required": true
-   },
-   {
-    "label": "Common concern, e.g. tingling",
-    "required": true
-   },
-   {
-    "label": "Product and price",
-    "required": true
-   }
-  ],
-  "steps": [
-   "Curiosity cover",
-   "How it works, in up to three steps from the brief",
-   "Number comparison, only if the brief has two sourced numbers",
-   "Formula: only the ingredients in the brief",
-   "Q&A on the main worry",
-   "Price, with a bundle only if there is one"
-  ],
-  "rules": [
-   "Bottle color is the benefit color across the set",
-   "Answer side effects honestly",
-   "A study about an ingredient is never shown as this product's result",
-   "Use only the product facts, claims, prices and numbers the user gave. Never add one, reword it into a stronger one, or offer a made-up one as an option",
-   "If a slide is short on facts, use fewer points or drop it, and tell the user what is missing"
-  ],
-  "checks": [
-   "Every number sourced",
-   "Every claim, price and number on the slides is in the user's brief"
-  ],
-  "cats": [
-   "design"
-  ],
-  "cover": {
-   "type": "image",
-   "url": "https://assets.presslogic.com/aigc/tasks/images/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-12-02/1daab50f-aaeb-45e9-a4f4-18ef991a4586.png",
-   "id": "8f9043fc65",
-   "prompt": "Scientific yet luxurious 3D CGI visualization of a cross-section of human skin, like a premium skincare commercial. Seen"
-  },
-  "uses": 0,
-  "hot": false
- },
- {
-  "id": "seasonal-pain-reel",
-  "name": "Seasonal Pain-Point Reel",
-  "cat": "social",
-  "kind": "Video",
-  "ratio": "9:16 · up to 30s",
-  "by": "Ruby",
-  "src": "team",
-  "ref": "Ruby「季節痛點」產品 Reels(踏入 11 月皮膚又粗又暗)",
-  "config": "filled",
-  "filled": "片长 30 秒(7 段、每句旁白一个镜头,按语速推算);关键字泡泡的出现时机",
-  "desc": "Hooks on this season's problem, then sells the set with your own claims.",
-  "about": "A creator-style reel of up to 30 seconds, by a window in natural light. It opens on the problem everyone has this season, shows what the product does in your words, and ends on the bundle price. Parts without facts in the brief are skipped, so the reel gets shorter instead of padded. You also get the caption.",
-  "inputs": [
-   {
-    "label": "Season or problem",
-    "required": true
-   },
-   {
-    "label": "Product cutouts",
-    "required": true
-   },
-   {
-    "label": "Bundle name, price and original price",
-    "required": true
-   },
-   {
-    "label": "Official claims and numbers with sources",
-    "required": true
-   },
-   {
-    "label": "Link and hashtags",
-    "required": true
-   },
-   {
-    "label": "Membership perks",
-    "required": false
-   }
-  ],
-  "steps": [
-   "0–3s · Seasonal hook: she touches her face by the window, slightly annoyed",
-   "3–7s · The usual fix people try, only if the brief names one; otherwise skip",
-   "7–11s · What goes wrong with it, only if the brief says; otherwise skip",
-   "11–15s · What the product does, in the brief's own words",
-   "15–20s · The key number with its source; skip if there is none",
-   "20–25s · Morning and night routine, only if the brief gives one",
-   "25–30s · Bundle price, perks and link"
-  ],
-  "rules": [
-   "Brand bar on top: logo, product name, price and a Shop now pill, in the product color",
-   "About 75 spoken words, one shot per line",
-   "Key words pop up as the voiceover says them, stay about 1.5 seconds, two at most",
-   "Real home and everyday clothes, never a studio",
-   "Captions in a brand-color pill at lower center, never over the face",
-   "A number without a source is left out",
-   "Use only the product facts, claims, prices and numbers the user gave. Never add one, reword it into a stronger one, or offer a made-up one as an option",
-   "Explain the usual mistake as an everyday experience; a claim about skin or health needs a source from the user",
-   "Describe what the product does only in the brief's words: no added mechanism (traps, locks in, absorbs), speed (in seconds) or duration (all day) unless the brief says so",
-   "Options you offer may differ only in wording or layout, never in facts; if a fact is missing, ask for it instead of offering a guess",
-   "If a part is short on facts, shorten it or drop it, and tell the user what is missing"
-  ],
-  "checks": [
-   "The problem is visible in the first 3 seconds",
-   "No mechanism, speed or duration that isn't in the brief",
-   "Caption has price, original price, perks, link and hashtags",
-   "Hashtags match this product",
-   "Every claim, price and number is in the user's brief"
-  ],
   "cats": [
    "social"
   ],
+  "name_zh": "吊扇遮挡换装",
+  "desc_zh": "一张人物照，做成吊扇扇叶每扫过一次就换一套造型的一镜到底视频。",
   "cover": {
    "type": "video",
-   "url": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-27/f83eb8e4-82d3-4200-9788-005b8fbf0e00.mp4",
-   "id": "a93c15e40e",
-   "prompt": "She looks into the phone camera on the tripod and talks warmly like a vlogger, smiling and gesturing with one hand, then",
-   "poster": "/prototypes/super-agent-skills/posters/a93c15e40e.jpg"
-  },
-  "uses": 0,
-  "hot": false
+   "id": "jm-fan-blade-outfit",
+   "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-18/392194952278368256.mp4",
+   "poster": "/prototypes/super-agent-skills/jimeng/fan-blade-outfit.jpg"
+  }
  },
  {
-  "id": "selfie-cam-reel",
-  "name": "Selfie-Cam UGC Reel",
-  "cat": "social",
+  "id": "3d-drama-series",
+  "name": "3D Animated Drama Series",
+  "cat": "anime",
   "kind": "Video",
-  "ratio": "9:16 · 35s",
-  "by": "Ruby",
-  "src": "team",
-  "ref": "Ruby「IG 自拍介面」UGC 痛點 Reels(成面暗瘡只可以靠 Filter)",
-  "config": "filled",
-  "filled": "片长 35 秒(8 段推算);拍摄界面改用通用手机相机样式,不出现 Instagram 的标志和界面,避开授权问题;界面只在开头和结尾出现",
-  "desc": "Looks like a selfie recording: from a visible flaw to the fix.",
-  "about": "A 35-second reel that starts as if she's filming herself on her phone. The hook is an everyday frustration, not the product. The middle shows what's inside, in your words, and the last line comes back to the hook without promising a result.",
+  "ratio": "9:16 · 16:9",
+  "by": "BuzzVideo",
+  "src": "jimeng",
+  "ref": "即梦官方「国漫3D渲染风短剧」1078次",
+  "desc": "A stylized 3D short drama, from script to final cut.",
+  "about": "Makes a short drama in one locked, stylized 3D-rendered look: script breakdown, character and set design, storyboard, shot-by-shot video, voice, music and edit.",
   "inputs": [
    {
-    "label": "Visible problem to solve",
+    "label": "Story or script",
     "required": true
    },
    {
-    "label": "Product name, cutout and price",
-    "required": true
-   },
-   {
-    "label": "Key ingredients",
-    "required": true
-   },
-   {
-    "label": "How it feels to use",
-    "required": true
-   },
-   {
-    "label": "Official results with sources",
+    "label": "Genre",
     "required": false
    },
    {
-    "label": "Product color",
+    "label": "Number of episodes",
     "required": false
    },
    {
-    "label": "Link and hashtags",
-    "required": true
+    "label": "Aspect ratio",
+    "required": false
    }
   ],
   "steps": [
-   "0–4s · Hook on the frustration, inside a phone-camera frame",
-   "4–8s · Fixes she has tried, only if the brief names them; otherwise skip",
-   "8–13s · Meet the product",
-   "13–19s · Key ingredients, one line each",
-   "19–23s · The worry people have, answered honestly",
-   "23–27s · What the brief says it does, word for word; skip if nothing",
-   "27–31s · Price and link",
-   "31–35s · Phone-camera frame returns; the last line comes back to the hook as a feeling or an invite, never a result"
+   "Break the script into scenes and list every character, set and prop",
+   "Design character, set and prop sheets in the locked 3D look and get them approved",
+   "Storyboard each scene",
+   "Generate each shot from the approved sheets",
+   "Voice, score and cut each episode"
   ],
   "rules": [
-   "Brand bar on top: logo, product name, price and a Shop now pill, in the product color",
-   "Generic camera frame: record dot, timer and shutter; no Instagram logo or interface",
-   "About 85 spoken words, one shot per line",
-   "Key words in glass bubbles in the product color, four words max, one or two at a time",
-   "Nothing covers the face or the captions",
-   "Time-based results such as 'after 28 days' need an official source",
-   "Use only the product facts, claims, prices and numbers the user gave. Never add one, reword it into a stronger one, or offer a made-up one as an option",
-   "She is a character, not a real customer: no 'this worked for me', 'so I switched' or invented results",
-   "No before-and-after lines such as 'no more…' or 'finally…' unless the brief says so",
-   "Describe what the product does only in the brief's words: no added mechanism (traps, locks in, absorbs), speed (in seconds) or duration (all day) unless the brief says so",
-   "Options you offer may differ only in wording or layout, never in facts; if a fact is missing, ask for it instead of offering a guess",
-   "If a part is short on facts, shorten it or drop it, and tell the user what is missing"
+   "One render style across every shot; never drift to 2D or photo-real",
+   "Characters keep the same face, outfit and proportions",
+   "Only use this look when the user asks for it"
   ],
   "checks": [
-   "First line doesn't mention the product",
-   "Last line returns to the hook without promising a result",
-   "Same face in every shot",
-   "No third-party app branding",
-   "Every claim, price and number is in the user's brief"
+   "Same look in every shot",
+   "Characters match their sheets",
+   "Each episode ends on a hook"
   ],
-  "cats": [
-   "social"
-  ],
-  "cover": {
-   "type": "image",
-   "url": "https://assets.presslogic.com/aigc/tasks/images/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-26/8ed19490-f2b7-4eeb-85b5-09c0e478bd10.png",
-   "id": "e713a4f569",
-   "prompt": "The same woman as in the portrait reference: same face, warm light-tan skin, dark brown wavy shoulder-length hair, brown"
-  },
-  "uses": 0,
-  "hot": false
- },
- {
-  "id": "talking-head-reel",
-  "name": "Talking-Head Explainer Reel",
-  "cat": "social",
-  "kind": "Video",
-  "ratio": "9:16 · 35s",
-  "by": "Ruby",
-  "src": "team",
-  "ref": "Ruby「模特兒對鏡講」知識型 Reels(大家知唔知過咗 25 歲…)",
-  "config": "filled",
-  "filled": "片长 35 秒(8 段推算);口播和产品镜头的穿插位置;关键字泡泡的出现时机",
-  "desc": "Vlog-style host with a mic shares a fact, then your product.",
-  "about": "A 35-second reel with a host holding a wireless mic close to a wide-angle lens, like a vlog. It opens with a question most people can't answer, explains the idea simply, then shows how the product does it at home.",
-  "inputs": [
-   {
-    "label": "Fact to share, with its source",
-    "required": true
-   },
-   {
-    "label": "Key ingredients, up to three",
-    "required": true
-   },
-   {
-    "label": "Product name, cutout and price",
-    "required": true
-   },
-   {
-    "label": "How it feels to use",
-    "required": true
-   },
-   {
-    "label": "Official results with sources",
-    "required": false
-   },
-   {
-    "label": "Link and hashtags",
-    "required": true
-   }
-  ],
-  "steps": [
-   "0–4s · Question hook, host close to the lens",
-   "4–8s · The idea behind the fact, from its source",
-   "8–12s · Cut to the product and how it works",
-   "12–20s · The ingredients from the brief, one line each, over close-ups",
-   "20–24s · Back to the host: the common worry, answered",
-   "24–28s · The result, with its source, or skip it",
-   "28–32s · Price on a product shot",
-   "32–35s · Host signs off with the link"
-  ],
-  "rules": [
-   "Brand bar on top: logo, product name, price and a Shop now pill, in the product color",
-   "About 85 spoken words, one shot per line",
-   "Tense when describing the problem, relaxed for the solution",
-   "Host on camera for the hook, the worry and the sign-off; product shots in between",
-   "Key words pop up as they're said, stay about 1.5 seconds",
-   "Captions never cover the face or the mic",
-   "Use only the product facts, claims, prices and numbers the user gave. Never add one, reword it into a stronger one, or offer a made-up one as an option",
-   "If the user gave fewer than three ingredients, use only those",
-   "Describe what the product does only in the brief's words: no added mechanism (traps, locks in, absorbs), speed (in seconds) or duration (all day) unless the brief says so",
-   "Options you offer may differ only in wording or layout, never in facts; if a fact is missing, ask for it instead of offering a guess",
-   "If a part is short on facts, shorten it or drop it, and tell the user what is missing"
-  ],
-  "checks": [
-   "Opens with a question, not a pitch",
-   "Mic stays in the same hand between host shots",
-   "Every result has a source, or it's removed",
-   "Every claim, price and number is in the user's brief",
-   "No ingredient, price, speed or duration that isn't in the brief"
-  ],
-  "cats": [
-   "social"
-  ],
-  "cover": {
-   "type": "video",
-   "url": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-25/d62d2562-5fbf-4f40-9b59-d3288260b8c6.mp4",
-   "id": "558688bc7d",
-   "prompt": "Video podcast recording, 16:9, locked-off wide shot of a cozy podcast studio: two hosts sit at a round wooden table faci",
-   "poster": "/prototypes/super-agent-skills/posters/558688bc7d.jpg"
-  },
-  "uses": 0,
-  "hot": false
- },
- {
-  "id": "ig-shooting-plan",
-  "name": "IG Video Shooting Plan",
-  "cat": "social",
-  "kind": "Plan",
-  "ratio": "9:16",
-  "by": "Tinnie",
-  "src": "team",
-  "ref": "Tinnie「美妝品牌 IG 影片 Shooting Plan」",
+  "uses": 1078,
+  "hot": false,
   "config": "ready",
-  "desc": "A detailed, creative shot-by-shot plan for a beauty brand's IG video.",
-  "about": "Acts as a social content creator: reads the client brief and product info, then writes a shooting plan with set seconds per shot, matched to the mood and tone you choose.",
-  "inputs": [
-   {
-    "label": "Client and product info",
-    "required": true
-   },
-   {
-    "label": "Video requirements",
-    "required": true
-   },
-   {
-    "label": "Seconds per shot",
-    "required": true
-   },
-   {
-    "label": "Mood and tone reference",
-    "required": false
-   },
-   {
-    "label": "Product photos",
-    "required": false
-   }
-  ],
-  "steps": [
-   "Summarize the client and goal",
-   "Split products into key groups",
-   "Write each shot: seconds, framing, action, on-screen text",
-   "Match the overall mood and tone"
-  ],
-  "rules": [
-   "Respect the time limit per shot",
-   "Use only the product facts, claims, prices and numbers the user gave. Never add one, reword it into a stronger one, or offer a made-up one as an option",
-   "On-screen text uses the brief's own product wording"
-  ],
-  "checks": [
-   "Every product group covered",
-   "Every claim, price and number is in the user's brief"
-  ],
   "cats": [
-   "social"
-  ],
-  "cover": {
-   "type": "image",
-   "url": "https://assets.presslogic.com/aigc/tasks/images/b2b799ee-144d-4684-b7d7-2735bed6bb3c/2026-12-09/4d4d8d04-2c0e-4664-a4df-53bd6f784440.jpg",
-   "id": "dd19239ce1",
-   "prompt": "[Nano Banana 3 · n-storyboard] A hand-drawn film storyboard sheet for a summer soda commercial, 3:4 vertical, photograph",
-   "pos": "50% 0%"
-  },
-  "uses": 0,
-  "hot": false
- },
- {
-  "id": "idea-to-reference",
-  "name": "Idea to Video Reference",
-  "cat": "film",
-  "kind": "Video",
-  "ratio": "9:16 · 5–10s",
-  "by": "Tinnie",
-  "src": "team",
-  "ref": "Tinnie「把我幻想中的畫面變成小影片，當作 video reference 給客人參考」",
-  "config": "filled",
-  "filled": "具体步骤、规则、检查项和片长(Tinnie 只写了目的、材料和「给 mood & tone 参考」)",
-  "desc": "Turns the scene in your head into a short reference clip for clients.",
-  "about": "Describe the shot you're picturing and get a 5–10 second clip to show the client before the real shoot, so everyone agrees on the look early. You approve a still frame before any video is made.",
-  "inputs": [
-   {
-    "label": "The scene in your own words",
-    "required": true
-   },
-   {
-    "label": "Client and product",
-    "required": true
-   },
-   {
-    "label": "Product photo",
-    "required": false
-   },
-   {
-    "label": "Mood and tone reference",
-    "required": false
-   }
-  ],
-  "steps": [
-   "Restate the scene in one line: who, where, action, camera, mood",
-   "Ask only about what's missing, two questions at most",
-   "Make two still frames with different framing",
-   "You pick one",
-   "Animate it with a single camera move",
-   "Add a short note for the client: what's fixed and what's still open"
-  ],
-  "rules": [
-   "One scene, one action, one camera move",
-   "No video before a still is approved",
-   "With a product photo, keep its shape, color and label",
-   "No logos or on-screen text; this is a reference, not the final ad",
-   "Don't invent product details or claims; leave them open in the note to the client"
-  ],
-  "checks": [
-   "Matches the scene as described",
-   "Product looks right",
-   "Marked as a concept reference",
-   "The shot can really be filmed",
-   "No invented product details"
-  ],
-  "cats": [
-   "film"
-  ],
-  "cover": {
-   "type": "video",
-   "url": "https://assets.presslogic.com/aigc/tasks/videos/11fb762a-09f0-477c-a759-b9e4b72b65c8/2026-12-10/6abbf3ba-bf96-4d4b-b36a-a58b96271e83.mp4",
-   "id": "89c82e2a36",
-   "prompt": "Restaurant ad 8s: slow push-in from her candlelit smile to a pasta twirl lifted on a fork (Seedance 2.5 Flash 720p, from",
-   "poster": "/prototypes/super-agent-skills/posters/89c82e2a36.jpg",
-   "pos": "50% 35%"
-  },
-  "uses": 0,
-  "hot": false
- },
- {
-  "id": "beauty-launch-caption",
-  "name": "Beauty Launch Post Copy",
-  "cat": "social",
-  "kind": "Copy",
-  "ratio": "Up to 8 slides",
-  "by": "Tinnie",
-  "src": "team",
-  "ref": "Tinnie「幫美妝新品寫 IG 貼圖文案」",
-  "config": "filled",
-  "filled": "逐页写法和规则(参考收集模板里的示例,再加上 Tinnie 的工作习惯:先定身份、再给客户简介和要求、最后给语气参考);caption 和两版标题",
-  "desc": "Slide copy and caption for a new beauty product's IG post.",
-  "about": "Writes as a social content creator: reads the client brief and product info, matches the tone you give it, then delivers copy for up to eight slides plus the caption. Each slide makes one point, in the voice of a friend's recommendation.",
-  "inputs": [
-   {
-    "label": "Client intro and what this post is for",
-    "required": true
-   },
-   {
-    "label": "Product info and official claims",
-    "required": true
-   },
-   {
-    "label": "Price, launch date and where to buy",
-    "required": true
-   },
-   {
-    "label": "Tone reference, such as a past post",
-    "required": false
-   },
-   {
-    "label": "Product photos",
-    "required": false
-   },
-   {
-    "label": "Trial notes",
-    "required": false
-   }
-  ],
-  "steps": [
-   "Sum up the client, product and goal in one line",
-   "Sort the selling points and keep the strongest, six at most",
-   "Slide 1: the strongest claim from the brief, in two wordings to choose from",
-   "Middle slides: one benefit each, under 30 words",
-   "Last slide: price, launch date and where to buy",
-   "Caption: hook, why it's worth trying, details, hashtags"
-  ],
-  "rules": [
-   "Spoken and friendly, never press-release wording",
-   "No 'best' or 'No.1' claims",
-   "Only official claims; nothing invented",
-   "Medical-aesthetic products: describe how it feels, promise no results",
-   "Use only the product facts, claims, prices and numbers the user gave. Never add one, reword it into a stronger one, or offer a made-up one as an option",
-   "Never suggest a store, price or launch date; ask the user for it",
-   "Write dates exactly as given; never add a weekday or turn them into 'this Friday'",
-   "Describe what the product does only in the brief's words: no added mechanism (traps, locks in, absorbs), speed (in seconds) or duration (all day) unless the brief says so",
-   "Options you offer may differ only in wording or layout, never in facts; if a fact is missing, ask for it instead of offering a guess",
-   "If a part is short on facts, shorten it or drop it, and tell the user what is missing"
-  ],
-  "checks": [
-   "Slide 1 is a claim from the brief, not ingredients",
-   "No middle slide has more than one point",
-   "Price, date and store match the brief word for word",
-   "No weekday added to a date",
-   "Tone matches the reference",
-   "Every claim, price and number is in the user's brief"
-  ],
-  "cats": [
-   "social"
-  ],
-  "cover": {
-   "type": "image",
-   "url": "https://assets.presslogic.com/aigc/tasks/images/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-12-14/236c5bce-4427-49b4-8931-581afefde26e.jpg",
-   "id": "956c899aa0",
-   "prompt": "Photograph, 16:9, of a clean white-tiled subway station escalator wall lit by soft daylight, three framed backlit advert"
-  },
-  "uses": 0,
-  "hot": false
- },
- {
-  "id": "mascot-social",
-  "name": "Mascot Social Post & Motion",
-  "cat": "social",
-  "kind": "Image + Video",
-  "ratio": "1:1 · 9:16",
-  "by": "Fox",
-  "src": "team",
-  "ref": "Fox「JC Fit City 社交媒體圖片及 Motion Graphic」",
-  "config": "ready",
-  "desc": "New poses, outfits and scenes for a client mascot, still or animated.",
-  "about": "Keeps the client's mascot exactly on model while generating new poses, outfits and scenes for social posts. Each character is generated separately, the best poses are combined, and motion is built from the approved still.",
-  "inputs": [
-   {
-    "label": "Mascot design file (2D or 3D)",
-    "required": true
-   },
-   {
-    "label": "Headline copy",
-    "required": true
-   },
-   {
-    "label": "Past posts for type style",
-    "required": true
-   },
-   {
-    "label": "Layout or pose reference",
-    "required": false
-   },
-   {
-    "label": "Size, still or motion",
-    "required": true
-   }
-  ],
-  "steps": [
-   "Generate each character's pose separately, more than needed",
-   "Pick the accurate ones and compose by headline › hero › supporting cast › info",
-   "Fix only what's wrong, keep the rest",
-   "Animate from the approved still via storyboard"
-  ],
-  "rules": [
-   "Never change the mascot's face, proportions or colors",
-   "Logo and final text are added by hand, never generated",
-   "Max three accent colors per image",
-   "Use only the headline, offer and dates the user gave; never add or suggest one"
-  ],
-  "checks": [
-   "Mascot instantly recognizable",
-   "No extra limbs or blank shapes",
-   "Readable on a phone",
-   "Headline, offer and dates match the brief"
-  ],
-  "cats": [
-   "social",
    "anime"
   ],
+  "name_zh": "3D 动画短剧",
+  "desc_zh": "统一的 3D 渲染画风，从剧本、设定、分镜一路做到成片。",
+  "github": "https://github.com/minimax-ai/minimax-h3/tree/main/skills/3d-animation-short-generator",
   "cover": {
    "type": "image",
-   "url": "https://assets.presslogic.com/aigc/tasks/images/11fb762a-09f0-477c-a759-b9e4b72b65c8/2026-11-26/4a7d8a1d-0a3b-4fe3-b7a5-ca0cd9ea08ec.jpg",
-   "id": "ecde974e06",
-   "prompt": "Vertical 3D render of a cute round teal owl mascot with big eyes standing on a phone screen-shaped platform, bright pas",
-   "pos": "50% 30%"
-  },
-  "uses": 0,
-  "hot": false
+   "id": "jm-3d-drama-series",
+   "url": "/prototypes/super-agent-skills/jimeng/3d-drama-series.jpg"
+  }
  },
  {
-  "id": "hotel-festive-carousel",
-  "name": "Hotel Holiday Carousel",
-  "cat": "ads",
-  "kind": "Carousel",
-  "ratio": "4:5 · 5 slides",
-  "by": "Brenda",
-  "src": "team",
-  "ref": "Brenda「幫酒店做節日宣傳寫 IG 貼圖文案」(Google Doc,附一条已发布的圣诞 IG 作品)",
-  "config": "filled",
-  "filled": "版式、编号标题、固定外框、配图标签、caption 结构(都按 Brenda 附的作品归纳);正文字数由中文 100–150 字换算成英文 60–90 词;检查项",
-  "desc": "Turns a hotel's holiday brief into a 5-slide post with copy and caption.",
-  "about": "For hotels and resorts with a holiday event. The cover sells the season with two big headlines and festive decoration, then slides 2 to 5 cover one highlight each with two or three photos and a short write-up. You also get the caption.",
+  "id": "science-explainer",
+  "name": "Science Explainer Video",
+  "cat": "social",
+  "kind": "Video",
+  "ratio": "9:16 · 16:9",
+  "by": "BuzzVideo",
+  "src": "jimeng",
+  "ref": "即梦官方「科普视频制作」(热门推荐第一位)",
+  "desc": "Turn a science question or article into a clear, visual explainer video.",
+  "about": "Turns a science question, study or article into a short explainer that a curious non-expert can follow. Each step of the idea gets its own clear visual, so viewers see it instead of just hearing it.",
   "inputs": [
    {
-    "label": "Holiday or event brief",
+    "label": "The question or source material",
     "required": true
    },
    {
-    "label": "Event, room or food photos",
-    "required": true
-   },
-   {
-    "label": "Highlights, up to four",
-    "required": true
-   },
-   {
-    "label": "Dates, prices and booking details",
-    "required": true
-   },
-   {
-    "label": "Hotel and publisher logos",
+    "label": "Who it's for",
     "required": false
    },
    {
-    "label": "Past posts for style",
+    "label": "Length and aspect ratio",
+    "required": false
+   },
+   {
+    "label": "Voice and language",
     "required": false
    }
   ],
   "steps": [
-   "Pick up to four highlights from the brief and rank them",
-   "Cover: two headlines, the occasion and what's on, over the best photos with festive decoration",
-   "Slides 2–5: one highlight each, with a numbered title, up to 90 words and two or three photos",
-   "Give a big highlight two slides if there are fewer than four",
-   "Caption: hook, who it's for, one emoji-led line per highlight, hashtags"
+   "Find the one idea the video must land, and the common misconception to clear up",
+   "Write a script of 5 to 8 beats: hook question, simple explanation, a picture for each step, a takeaway",
+   "Turn each beat into a visual: diagram, macro shot, animation or everyday comparison, and get the storyboard approved",
+   "Generate the visuals, then voice the script and add captions",
+   "Cut so every visual sits under the line it explains"
   ],
   "rules": [
-   "No details on the cover, only the two headlines and an optional short tagline",
-   "Same frame, colors and logo position on every slide",
-   "Text sits in a solid box, never over faces or food",
-   "Label food photos with the restaurant name",
-   "Use the client's real venue photos; never generate the hotel, rooms or dishes",
-   "Use only the events, prices, dates, menus and venue details the user gave. Never add one or offer a made-up one as an option",
-   "If a highlight is short on details, write less and tell the user what is missing"
+   "Every fact comes from the user's source or a well-known basic fact; flag anything unsure instead of guessing",
+   "No made-up numbers, studies or expert quotes",
+   "Simplify without saying anything wrong"
   ],
   "checks": [
-   "Every slide covers one highlight",
-   "Dates, prices and venue names match the brief",
-   "Highlights are in the same order on the cover, slides and caption",
-   "Text is readable on a phone",
-   "Every event, dish and detail is in the user's brief"
+   "The hook question is answered by the end",
+   "Each visual matches the line spoken over it",
+   "No fact appears that isn't in the source or common knowledge"
   ],
+  "uses": 0,
+  "hot": true,
+  "config": "ready",
   "cats": [
-   "ads",
+   "social"
+  ],
+  "name_zh": "科普视频制作",
+  "desc_zh": "把一个科学问题或一篇资料，做成画面直观、讲得明白的科普视频。",
+  "pin": 2,
+  "github": "https://github.com/YANG985-CMD/science-explainer-video-skill/tree/main/science-explainer-video",
+  "cover": {
+   "type": "video",
+   "id": "jm-science-explainer",
+   "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-18/392195137922457600.mp4",
+   "poster": "/prototypes/super-agent-skills/jimeng/science-explainer.jpg"
+  }
+ },
+ {
+  "id": "realistic-person",
+  "name": "Professional Headshot",
+  "cat": "design",
+  "kind": "Image",
+  "ratio": "1:1 · 4:5",
+  "by": "BuzzVideo",
+  "src": "jimeng",
+  "ref": "即梦「超真实AI人物」3427次，12-18 Monica 改成职业头像",
+  "desc": "Studio-quality professional headshots from a few selfies.",
+  "about": "Turns a few everyday selfies into studio-quality professional headshots for LinkedIn, résumés, team pages, speaker bios and press kits, in the looks you pick.",
+  "inputs": [
+   {
+    "label": "3 to 10 clear photos of the same person",
+    "required": true
+   },
+   {
+    "label": "Use: LinkedIn, team page, speaker bio, etc.",
+    "required": false
+   },
+   {
+    "label": "Style: corporate, creative or casual",
+    "required": false
+   },
+   {
+    "label": "Outfit and background",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Check the photos: clear face, different angles, no sunglasses or heavy filters; ask for more if needed",
+   "Agree on the style, outfit, background and crop for where the headshot will be used",
+   "Generate a first set of headshots in two or three looks",
+   "Let the user pick favourites and fix anything (smile, collar, lighting)",
+   "Deliver the final headshots in square and portrait crops"
+  ],
+  "rules": [
+   "Only use photos of the user, or of someone who agreed to it",
+   "Keep the real face: no reshaping features, changing age, skin tone or body",
+   "Natural retouching only, like a real studio photo",
+   "Never make a headshot of a public figure"
+  ],
+  "checks": [
+   "Looks like the same person in every shot",
+   "Eyes sharp, skin natural, no extra fingers or odd ears",
+   "Clean background and even light that suits the use"
+  ],
+  "uses": 3427,
+  "hot": true,
+  "config": "ready",
+  "cats": [
    "design"
   ],
+  "name_zh": "AI 职业头像",
+  "desc_zh": "上传几张自拍，生成影棚级职业头像，用于领英、简历、团队页。",
+  "github": "https://github.com/beatra-ai/beatra-skills/tree/main/skills/ai-headshot-studio",
   "cover": {
    "type": "image",
-   "url": "https://assets.presslogic.com/aigc/tasks/images/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-12-02/cd73ec3d-eb87-4b4a-9202-248b61496e94.png",
-   "id": "5f2ac296c4",
-   "prompt": "Using this photo as reference for the place, the lit tree and the woman's outfit, create a new vertical photo: a high-an"
-  },
-  "uses": 0,
-  "hot": false
+   "id": "jm-realistic-person",
+   "url": "/prototypes/super-agent-skills/jimeng/realistic-person.jpg"
+  }
+ },
+ {
+  "id": "tech-product-ad",
+  "name": "Futuristic Tech Product Ad",
+  "cat": "ads",
+  "kind": "Video",
+  "ratio": "16:9 · 9:16",
+  "by": "BuzzVideo",
+  "src": "jimeng",
+  "ref": "即梦「高能未来电子产品广告视频」3590次",
+  "desc": "A sleek, light-driven ad that shows off a gadget's details.",
+  "about": "A sleek, futuristic ad for a gadget: dark set, precise light sweeps and slow camera moves that land on the details that matter. Ends on a clean hero shot.",
+  "inputs": [
+   {
+    "label": "Product photos from several angles",
+    "required": true
+   },
+   {
+    "label": "Three features to show",
+    "required": true
+   },
+   {
+    "label": "Brand colors",
+    "required": false
+   },
+   {
+    "label": "Length and aspect ratio",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Pick the three details that prove the features, such as a button, a seam or a screen",
+   "Design the look: background, light color and how light travels over the product",
+   "Storyboard 5 to 7 shots, each one move and one reveal, and get it approved",
+   "Generate each shot from the product photos so the shape never changes",
+   "Cut to the music's hits and end on the hero shot with the name"
+  ],
+  "rules": [
+   "The product's shape, ports, buttons and logo match the photos exactly",
+   "Show only features the user listed",
+   "No fake screens or UI the product doesn't have"
+  ],
+  "checks": [
+   "Product looks identical in every shot",
+   "Each feature has its own shot",
+   "The hero shot is sharp and centered"
+  ],
+  "uses": 3590,
+  "hot": true,
+  "config": "ready",
+  "cats": [
+   "ads"
+  ],
+  "name_zh": "未来感电子产品广告",
+  "desc_zh": "用光影和运镜突出产品细节，做出未来感的电子产品广告。",
+  "github": "https://github.com/SamurAIGPT/Generative-Media-Skills/tree/main/library/motion/product-ad-cinematic",
+  "cover": {
+   "type": "video",
+   "id": "jm-tech-product-ad",
+   "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-18/392195148823453696.mp4",
+   "poster": "/prototypes/super-agent-skills/jimeng/tech-product-ad.jpg"
+  }
+ },
+ {
+  "id": "pop-art-ad",
+  "name": "Pop-Art Quick-Cut Ad",
+  "cat": "ads",
+  "kind": "Video",
+  "ratio": "9:16",
+  "by": "BuzzVideo",
+  "src": "jimeng",
+  "ref": "即梦「顶级波普视觉广告导演」3198次",
+  "desc": "A bold, saturated 12-second quick-cut ad for an everyday product.",
+  "about": "A loud, high-saturation quick-cut ad for everyday products: flat color backgrounds, bold shapes and a cut on every beat. Built to stop the scroll in 12 seconds.",
+  "inputs": [
+   {
+    "label": "Product photo",
+    "required": true
+   },
+   {
+    "label": "Brand colors",
+    "required": false
+   },
+   {
+    "label": "One line of copy",
+    "required": false
+   },
+   {
+    "label": "Music style",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Pick a 2 to 3 color palette that works with the packaging",
+   "Storyboard 6 to 8 cuts: product drops, spins, splits, repeats and a final pack shot",
+   "Get the storyboard approved",
+   "Generate each cut with the product photo as reference",
+   "Cut on the beat and end on the pack shot with the line"
+  ],
+  "rules": [
+   "The pack and label stay exactly like the photo",
+   "Bold, flat colors; no clutter behind the product",
+   "Copy only from the user"
+  ],
+  "checks": [
+   "A new cut at least every 2 seconds",
+   "Label readable in the final shot",
+   "Colors stay inside the chosen palette"
+  ],
+  "uses": 3198,
+  "hot": true,
+  "config": "ready",
+  "cats": [
+   "ads"
+  ],
+  "name_zh": "波普风快剪广告",
+  "desc_zh": "给日用快消品做一条高饱和波普风的 12 秒快剪广告。",
+  "cover": {
+   "type": "video",
+   "id": "jm-pop-art-ad",
+   "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-18/392194967835041792.mp4",
+   "poster": "/prototypes/super-agent-skills/jimeng/pop-art-ad.jpg"
+  }
+ },
+ {
+  "id": "runway-short",
+  "name": "Fashion Runway Short",
+  "cat": "ecom",
+  "kind": "Video",
+  "ratio": "9:16",
+  "by": "BuzzVideo",
+  "src": "jimeng",
+  "ref": "即梦「时尚走秀短视频导演」3125次",
+  "desc": "Your outfits as a 15-second high-fashion runway film.",
+  "about": "Turns your outfits into a 15-second high-fashion runway film: a designed set, a confident walk and close-ups of fabric and cut.",
+  "inputs": [
+   {
+    "label": "Outfit photos",
+    "required": true
+   },
+   {
+    "label": "Model look",
+    "required": false
+   },
+   {
+    "label": "Set idea",
+    "required": false
+   },
+   {
+    "label": "Music style",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Set the show: venue, light, mood and audience",
+   "Storyboard the walk: wide entrance, mid walk, detail close-ups and the turn",
+   "Get the storyboard approved",
+   "Generate each shot with the outfit photos as reference",
+   "Cut to the music, ending on the pose at the end of the runway"
+  ],
+  "rules": [
+   "Clothes match the photos in color, cut and details",
+   "Natural walk with a believable gait",
+   "Attractive models; never copy a real person"
+  ],
+  "checks": [
+   "The outfit is the same in every shot",
+   "At least one fabric close-up",
+   "The walk looks natural"
+  ],
+  "uses": 3125,
+  "hot": true,
+  "config": "ready",
+  "cats": [
+   "ecom"
+  ],
+  "name_zh": "时尚走秀短片",
+  "desc_zh": "把模特、服装和场景做成 15 秒的高级时装走秀短片。",
+  "github": "https://github.com/beshuaxian/higgsfield-seedance2-jineng/tree/main/skills/13-fashion-lookbook",
+  "cover": {
+   "type": "video",
+   "id": "jm-runway-short",
+   "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-18/392194973333774336.mp4",
+   "poster": "/prototypes/super-agent-skills/jimeng/runway-short.jpg"
+  }
+ },
+ {
+  "id": "twist-hook-ad",
+  "name": "Plot-Twist Product Ad",
+  "cat": "social",
+  "kind": "Video",
+  "ratio": "9:16",
+  "by": "BuzzVideo",
+  "src": "jimeng",
+  "ref": "即梦「反差开头带货视频」1995次",
+  "desc": "Open with a surprise, then twist the story to reveal your product.",
+  "about": "A product short that opens with something unexpected to stop the scroll, builds a little story, then twists so the product turns out to be the answer.",
+  "inputs": [
+   {
+    "label": "Product photos",
+    "required": true
+   },
+   {
+    "label": "Selling points",
+    "required": true
+   },
+   {
+    "label": "Who it's for",
+    "required": false
+   },
+   {
+    "label": "Length",
+    "required": false
+   }
+  ],
+  "steps": [
+   "Brainstorm three surprising openings tied to a real problem the product solves, and pick one with the user",
+   "Write the story in three beats: the surprise, the build-up and the twist that reveals the product",
+   "Make sure the twist uses one real selling point",
+   "Storyboard and get it approved",
+   "Generate, cut fast and end on the product with the call to action"
+  ],
+  "rules": [
+   "The surprise must be safe and not mean or dangerous",
+   "The twist reveals a real selling point from the user",
+   "No made-up claims or results"
+  ],
+  "checks": [
+   "Something unexpected happens in the first 2 seconds",
+   "The product appears by the twist",
+   "The ending says what to do next"
+  ],
+  "uses": 1995,
+  "hot": true,
+  "config": "ready",
+  "cats": [
+   "social"
+  ],
+  "name_zh": "反差开头带货视频",
+  "desc_zh": "开头一个意外举动制造悬念，再用剧情反转自然带出产品。",
+  "github": "https://github.com/beshuaxian/higgsfield-seedance2-jineng/tree/main/skills/11-social-hook",
+  "cover": {
+   "type": "image",
+   "id": "jm-twist-hook-ad",
+   "url": "/prototypes/super-agent-skills/jimeng/twist-hook-ad.jpg"
+  }
  },
  {
   "id": "story-short-director",
@@ -1250,12 +723,15 @@
   "cats": [
    "film"
   ],
+  "name_zh": "叙事短片导演",
+  "desc_zh": "把一个故事想法拍成 30 到 60 秒短片，先给你确认分镜。",
+  "pin": 3,
+  "github": "https://github.com/vargHQ/skills/tree/main/kling-4-keyframe-film",
   "cover": {
    "type": "video",
-   "url": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-12-07/4cf54a09-2644-4fe6-b5be-0035b9dc7512.mp4",
-   "id": "471eda45bb",
-   "prompt": "Cinematic 35mm film shot with visible grain and warm golden-hour color. Low late-afternoon sun shines sideways into an o",
-   "poster": "/prototypes/super-agent-skills/posters/471eda45bb.jpg"
+   "id": "jm-story-short-director",
+   "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-18/392195142871736320.mp4",
+   "poster": "/prototypes/super-agent-skills/jimeng/story-short-director.jpg"
   }
  },
  {
@@ -1308,84 +784,91 @@
   "hot": true,
   "config": "ready",
   "cats": [
-   "film",
-   "ads",
-   "master"
+   "film"
   ],
+  "name_zh": "一图成片",
+  "desc_zh": "从一张图里提取视觉风格，做成短片或广告。",
   "cover": {
    "type": "video",
-   "url": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-26/3140f1f7-6144-437d-af1c-4c8762c27b8a.mp4",
-   "id": "43f8e1fd54",
-   "prompt": "Cinematic 16:9. Shot 1, aerial: a vintage mint-green convertible drives along a winding coastal cliff road at golden hou",
-   "poster": "/prototypes/super-agent-skills/posters/43f8e1fd54.jpg"
+   "id": "jm-image-to-film",
+   "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-18/392194963305193472.mp4",
+   "poster": "/prototypes/super-agent-skills/jimeng/image-to-film.jpg"
   }
  },
  {
   "id": "viral-remake",
-  "name": "Recreate a Viral Video",
+  "name": "Viral Video Cloning",
   "cat": "social",
   "kind": "Video",
   "ratio": "9:16",
   "by": "BuzzVideo",
   "src": "jimeng",
-  "ref": "即梦「创意视频复刻」2.6万次；GitHub video2seedance / omnimux clip-recreate",
-  "desc": "Rebuild the rhythm of a trending video with your own product and people.",
-  "about": "Studies why a trending video works, shot by shot, then rebuilds its structure with your own product, people and setting. You get a new video with the same rhythm, not a copy.",
+  "ref": "GitHub Yf040528/video-recreation-skill(爆款视频二创工作流 V2.2：保守 / 中度 / 大胆三档、人物商品一致性锚点、五级质检、品牌片尾);即梦「创意视频复刻」2.6万次",
+  "desc": "Break down a viral video and clone it with your own product and people.",
+  "about": "Breaks a trending video down shot by shot, then rebuilds it with your own product, people and setting at the strength you choose. Every shot keeps the original's job and timing, while the look, lines and brand are yours.",
   "inputs": [
    {
     "label": "Reference video or link",
     "required": true
    },
    {
-    "label": "Product or person photos",
+    "label": "Product photos",
     "required": true
    },
    {
-    "label": "The one message to land",
-    "required": true
+    "label": "Person or outfit photos",
+    "required": false
    },
    {
-    "label": "Claims you can support",
+    "label": "How close to the original: light, medium or bold",
+    "required": false
+   },
+   {
+    "label": "Your selling points or script changes",
     "required": false
    }
   ],
   "steps": [
-   "Break the reference into a table: seconds, shot size, action, on-screen text, sound and the job of each shot",
-   "Name the hook, the turning point and the payoff in one line each",
-   "Map every shot to your product and mark what has to change",
-   "Write new dialogue and captions, and get the table approved",
-   "Generate shot by shot at the same lengths, then cut to the same beat"
+   "Break the reference into a shot table: seconds, shot size, camera, action, lines, on-screen text, sound and the job of each shot",
+   "Confirm the structure with you before rewriting anything",
+   "Rewrite lines and captions for your product at the chosen strength, each line over its own shot",
+   "Lock the person, outfit and product from the first approved shots so every shot matches",
+   "Make each shot's image, check it, then animate it with matching voice and sound",
+   "Cut to the original timing and beat, and swap any brand or shop end card for a clean one of yours"
   ],
   "rules": [
-   "Use the reference for structure only; never reuse its footage, music, faces, logos or exact lines",
-   "The hook has to fit your product; if it doesn't, suggest another reference",
+   "Light keeps the shots and wording nearly as they are; medium keeps structure, palette and theme but swaps the product, person and place for new ones of the same kind; bold keeps only the structure and rhythm",
+   "Never reuse the original's footage, faces, logos, music or brand text",
+   "Each line describes only what its own shot shows",
    "Use only claims the user provided"
   ],
   "checks": [
-   "The hook lands in the first 2 seconds",
-   "Shot lengths follow the reference within half a second",
-   "Nothing from the original is recognizable"
+   "The key action in each shot really happens, in order",
+   "Person, outfit and product stay the same in every shot",
+   "Lines start within their own shot",
+   "No text, logo or account from the original remains"
   ],
   "uses": 28000,
   "hot": true,
   "config": "ready",
   "cats": [
-   "social",
-   "ecom",
-   "general"
+   "social"
   ],
+  "name_zh": "爆款视频复刻",
+  "desc_zh": "拆解一条爆款视频，用你的产品和人物复刻成可发布的新片。",
+  "pin": 1,
+  "github": "https://github.com/Yf040528/video-recreation-skill/tree/main/skills/video-recreation-skill",
   "cover": {
    "type": "video",
-   "url": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-12-07/74629f62-516a-4f11-9c8b-af8f5d81a344.mp4",
-   "id": "190c0a100c",
-   "prompt": "Natural UGC talking video shot on a phone propped on a bathroom counter, 16:9, eye level, locked-off camera. A pretty wo",
-   "poster": "/prototypes/super-agent-skills/posters/190c0a100c.jpg"
+   "id": "jm-viral-remake",
+   "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-18/392195158629736448.mp4",
+   "poster": "/prototypes/super-agent-skills/jimeng/viral-remake.jpg"
   }
  },
  {
   "id": "image-series",
   "name": "Consistent Image Series",
-  "cat": "general",
+  "cat": "ecom",
   "kind": "Image",
   "ratio": "Any",
   "by": "BuzzVideo",
@@ -1436,14 +919,15 @@
   "hot": true,
   "config": "ready",
   "cats": [
-   "general",
-   "design"
+   "ecom"
   ],
+  "name_zh": "系列套图",
+  "desc_zh": "一组风格统一、场景各不相同的图片。",
+  "github": "https://github.com/SamurAIGPT/Generative-Media-Skills/tree/main/library/visual/photo-pack-generator",
   "cover": {
    "type": "image",
-   "url": "https://assets.presslogic.com/aigc/tasks/images/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-26/65ab5fe2-51c2-4880-bed2-7f5b28597942.png",
-   "id": "b79966f5f0",
-   "prompt": "A set of five die-cut stickers on a transparent background, flat vector style with thick white borders: a dumbbell, a wa"
+   "id": "jm-image-series",
+   "url": "/prototypes/super-agent-skills/jimeng/image-series.jpg"
   }
  },
  {
@@ -1501,15 +985,15 @@
   "hot": true,
   "config": "ready",
   "cats": [
-   "social",
-   "ecom"
+   "social"
   ],
+  "name_zh": "爆款带货短视频",
+  "desc_zh": "15 到 30 秒的产品短片，开场抓人，一个清楚的演示。",
+  "github": "https://github.com/vargHQ/skills/tree/main/varg-product-hook",
   "cover": {
-   "type": "video",
-   "url": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-27/65fb3f06-fd32-486a-abaa-819394712a32.mp4",
-   "id": "01d8615d27",
-   "prompt": "Jewelry product video: a slim gold ring with a small oval emerald slowly rotates a full 360 degrees on a white turntable",
-   "poster": "/prototypes/super-agent-skills/posters/01d8615d27.jpg"
+   "type": "image",
+   "id": "jm-viral-product-short",
+   "url": "/prototypes/super-agent-skills/jimeng/viral-product-short.jpg"
   }
  },
  {
@@ -1565,11 +1049,13 @@
   "cats": [
    "anime"
   ],
+  "name_zh": "角色设计",
+  "desc_zh": "从性格到外形设计一个让人记得住的角色，附设定图。",
+  "github": "https://github.com/inference-sh/skills/tree/main/guides/design/character-design-sheet",
   "cover": {
    "type": "image",
-   "url": "https://assets.presslogic.com/aigc/tasks/images/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-25/d5eaec1a-9fb3-4ecc-84e5-7cc466701803.jpg",
-   "id": "c00b8c7fea",
-   "prompt": "Flat vector character sheet, 4:3, clean pastel cream background: a cute corgi mascot with an orange and white coat and a"
+   "id": "jm-character-design",
+   "url": "/prototypes/super-agent-skills/jimeng/character-design.jpg"
   }
  },
  {
@@ -1623,15 +1109,15 @@
   "hot": true,
   "config": "ready",
   "cats": [
-   "social",
-   "ecom"
+   "social"
   ],
+  "name_zh": "电商短视频选题",
+  "desc_zh": "一个产品出 8 个不同角度的视频创意，并挑出最好的 3 个。",
+  "github": "https://github.com/vargHQ/skills/tree/main/ecommerce-video-ads",
   "cover": {
-   "type": "video",
-   "url": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-12-07/15aca068-7c26-42d6-8758-7ffe90837893.mp4",
-   "id": "fe4505227a",
-   "prompt": "Surreal FOOH-style vertical ad, realistic. In a polished marble hotel lobby the elevator doors slide open and a huge wav",
-   "poster": "/prototypes/super-agent-skills/posters/fe4505227a.jpg"
+   "type": "image",
+   "id": "jm-ecom-video-ideas",
+   "url": "/prototypes/super-agent-skills/jimeng/ecom-video-ideas.jpg"
   }
  },
  {
@@ -1688,71 +1174,13 @@
   "cats": [
    "film"
   ],
+  "name_zh": "剧本到成片一条龙",
+  "desc_zh": "从想法或剧本出发，经过角色、场景、分镜做成完整短片。",
+  "github": "https://github.com/zenstory-ai/drama-skills/tree/main/skills/short-drama",
   "cover": {
-   "type": "video",
-   "url": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-12-07/b893e57a-fe98-481b-8541-45c53ddf75bd.mp4",
-   "id": "7bfc53c023",
-   "prompt": "Realistic reality dating show scene at night in a luxury villa garden: a fire pit, string lights, a pool glowing turquoi",
-   "poster": "/prototypes/super-agent-skills/posters/7bfc53c023.jpg"
-  }
- },
- {
-  "id": "micro-expression",
-  "name": "Micro-Expression Acting",
-  "cat": "film",
-  "kind": "Video",
-  "ratio": "16:9",
-  "by": "BuzzVideo",
-  "src": "jimeng",
-  "ref": "即梦「AI演员微表情导演」1.2万次",
-  "desc": "Direct subtle facial acting beat by beat on a timeline.",
-  "about": "Directs a close-up performance beat by beat, so the feeling shows in the eyes, brow, mouth and breath instead of big acting.",
-  "inputs": [
-   {
-    "label": "Character image",
-    "required": true
-   },
-   {
-    "label": "The moment and the feeling, from start to end",
-    "required": true
-   },
-   {
-    "label": "A line to say",
-    "required": false
-   }
-  ],
-  "steps": [
-   "Break the moment into 3 or 4 beats of 1 to 3 seconds",
-   "For each beat, describe eyes, brow, mouth and breath, plus where the character is looking",
-   "Make a close-up start frame from the character image and get it approved",
-   "Generate one locked-off close-up with the beats on a timeline",
-   "If a beat is missing, shorten the list and try again"
-  ],
-  "rules": [
-   "One feeling changes into one other feeling",
-   "Nearly still camera; a slow push at most",
-   "Head movement stays small",
-   "Keep the face identical to the image"
-  ],
-  "checks": [
-   "The change is readable without sound",
-   "Blinks and breath look natural",
-   "Teeth and eyes have no distortion"
-  ],
-  "uses": 12000,
-  "hot": true,
-  "config": "ready",
-  "cats": [
-   "film",
-   "general"
-  ],
-  "cover": {
-   "type": "video",
-   "url": "https://assets.presslogic.com/buzzvideo/public/2026-07-29/340778900600709120.mp4",
-   "id": "6eecf9359e",
-   "prompt": "“15-Second UGC Makeup Tutorial Script (Natural, Fast-Paced, Viral Style)\n\n0.0 – 1.5s | Hook (Front Camera, natural light",
-   "pos": "50% 30%",
-   "poster": "/prototypes/super-agent-skills/posters/6eecf9359e.jpg"
+   "type": "image",
+   "id": "jm-script-to-film",
+   "url": "/prototypes/super-agent-skills/jimeng/script-to-film.jpg"
   }
  },
  {
@@ -1808,70 +1236,14 @@
   "cats": [
    "ecom"
   ],
+  "name_zh": "穿搭上身试穿视频",
+  "desc_zh": "15 秒自然的模特上身试穿视频，展示你的服装。",
+  "github": "https://github.com/vargHQ/skills/tree/main/varg-tryon-video",
   "cover": {
    "type": "video",
-   "url": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-25/310bc300-1969-4533-ae0d-928870e24267.mp4",
-   "id": "66173929f0",
-   "prompt": "The young woman from the first reference image walks toward the camera down a sunny city sidewalk wearing the glossy red",
-   "poster": "/prototypes/super-agent-skills/posters/66173929f0.jpg",
-   "pos": "50% 24%"
-  }
- },
- {
-  "id": "home-video-realism",
-  "name": "Home-Video Realism",
-  "cat": "film",
-  "kind": "Video",
-  "ratio": "4:3",
-  "by": "BuzzVideo",
-  "src": "jimeng",
-  "ref": "即梦「真实活人感美学」2830次",
-  "desc": "Life moments with the warm, imperfect look of an old family camcorder.",
-  "about": "Makes a life moment look like it was filmed by a family member on an old camcorder: warm, slightly shaky and unposed.",
-  "inputs": [
-   {
-    "label": "The moment: who, where and what happens",
-    "required": true
-   },
-   {
-    "label": "People or pet photos",
-    "required": false
-   },
-   {
-    "label": "Era: 90s, 2000s or early phone",
-    "required": false
-   }
-  ],
-  "steps": [
-   "Choose the camera and era, and write its look: grain, soft focus, washed color and date stamp",
-   "Write one small unplanned action, such as a laugh, a spill or a look at the camera",
-   "Make a still that looks like a paused tape and get it approved",
-   "Generate 5 to 10 seconds, handheld, with a late zoom or a missed focus",
-   "Add room sound with a little tape hiss"
-  ],
-  "rules": [
-   "One flaw at a time; the faces must stay readable",
-   "Clothes, phones and furniture fit the era",
-   "No beauty lighting, posing or smooth camera moves",
-   "Ask for permission before using a real person's photo"
-  ],
-  "checks": [
-   "Feels caught, not staged",
-   "Date stamp matches the era and isn't garbled",
-   "Nothing modern in an old scene"
-  ],
-  "uses": 2836,
-  "hot": false,
-  "config": "ready",
-  "cats": [
-   "film",
-   "fun"
-  ],
-  "cover": {
-   "type": "image",
-   "url": "https://assets.presslogic.com/aigc/tasks/images/11fb762a-09f0-477c-a759-b9e4b72b65c8/2026-11-05/b34571f8-e223-4642-adbb-54163601d343.png",
-   "id": "71406080cd",
-   "prompt": "A still frame from an old VHS home video tape. Scene: a young woman with shoulder-length dark hair stands on a city sid"
+   "id": "jm-tryon-video",
+   "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-18/392195154045362176.mp4",
+   "poster": "/prototypes/super-agent-skills/jimeng/tryon-video.jpg"
   }
  },
  {
@@ -1923,15 +1295,16 @@
   "hot": false,
   "config": "ready",
   "cats": [
-   "anime",
-   "fun",
-   "master"
+   "anime"
   ],
+  "name_zh": "3D 卡通风格",
+  "desc_zh": "圆润、温暖的 3D 动画电影风格角色和场景。",
+  "github": "https://github.com/learnprompt/awesome-seedance/tree/main/agents/skills/seedance-3d-cartoon",
   "cover": {
-   "type": "image",
-   "url": "https://assets.presslogic.com/aigc/tasks/images/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-25/e2eb20a0-9eb4-41bf-ab55-a0b11f3bca2b.jpg",
-   "id": "8c10343765",
-   "prompt": "High-quality 3D animated film still, 4:3, Pixar-like quality. An original cute mascot: a small orange fox with big frien"
+   "type": "video",
+   "id": "jm-3d-cartoon",
+   "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-18/392194946335039488.mp4",
+   "poster": "/prototypes/super-agent-skills/jimeng/3d-cartoon.jpg"
   }
  },
  {
@@ -1985,9 +1358,12 @@
   "hot": true,
   "config": "ready",
   "cats": [
-   "film",
-   "camera"
+   "film"
   ],
+  "name_zh": "电影级长镜头",
+  "desc_zh": "一个连续运镜讲完一个故事，中间不剪。",
+  "pin": 4,
+  "github": "https://github.com/SamurAIGPT/Generative-Media-Skills/tree/main/library/motion/one-shot-video",
   "cover": {
    "type": "video",
    "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-08/388565459261251584.mp4",
@@ -2042,9 +1418,11 @@
   "hot": true,
   "config": "ready",
   "cats": [
-   "film",
-   "master"
+   "film"
   ],
+  "name_zh": "15 秒风格短片",
+  "desc_zh": "借参考片的风格，写一条三段式 15 秒短片。",
+  "github": "https://github.com/LeoYeAI/seedance-skills/tree/main/skills/seedance-style",
   "cover": {
    "type": "video",
    "url": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-26/66917c6d-2acd-45a8-a2cc-1308004eadfc.mp4",
@@ -2104,9 +1482,11 @@
   "hot": true,
   "config": "ready",
   "cats": [
-   "ecom",
-   "design"
+   "ecom"
   ],
+  "name_zh": "电商详情页",
+  "desc_zh": "用真实产品图做一组信息清楚、排版好的详情页图片。",
+  "github": "https://github.com/liangdabiao/ecom-details-image",
   "cover": {
    "type": "image",
    "url": "https://assets.presslogic.com/aigc/tasks/images/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-25/15b201f3-8560-4859-b5dd-f36b35f563ec.png",
@@ -2167,6 +1547,9 @@
   "cats": [
    "social"
   ],
+  "name_zh": "TikTok 达人带货视频",
+  "desc_zh": "达人风格的产品广告：直接开场、快速演示、自然收尾。",
+  "github": "https://github.com/vargHQ/skills/tree/main/ai-ugc-ad-video",
   "cover": {
    "type": "video",
    "url": "https://assets.presslogic.com/aigc/tasks/videos/11fb762a-09f0-477c-a759-b9e4b72b65c8/2026-12-01/140f00ea-93be-4370-ae39-416790417f68.mp4",
@@ -2234,6 +1617,9 @@
   "cats": [
    "ecom"
   ],
+  "name_zh": "电商平台主图套图",
+  "desc_zh": "7 张商品图：白底主图、卖点、细节、尺寸、用法和包装内容。",
+  "github": "https://github.com/higgsfield-ai/skills/tree/main/higgsfield-marketplace-cards",
   "cover": {
    "type": "image",
    "url": "https://assets.presslogic.com/aigc/tasks/images/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-26/1985cf41-1049-4570-a62e-cbdc40c41185.png",
@@ -2294,6 +1680,9 @@
   "cats": [
    "ads"
   ],
+  "name_zh": "15 秒产品快剪广告",
+  "desc_zh": "上传一张产品图，生成一条节奏紧凑的 15 秒广告。",
+  "github": "https://github.com/vargHQ/skills/tree/main/product-photo-to-video",
   "cover": {
    "type": "video",
    "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-15/391173583549816832.mp4",
@@ -2359,6 +1748,9 @@
   "cats": [
    "design"
   ],
+  "name_zh": "海报设计",
+  "desc_zh": "围绕一个强概念做活动、上新、节日海报。",
+  "github": "https://github.com/anthropics/skills/tree/main/skills/canvas-design",
   "cover": {
    "type": "image",
    "url": "https://assets.presslogic.com/aigc/tasks/images/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-25/a33f105d-83a6-4df5-9711-bfebc6acf535.png",
@@ -2420,6 +1812,9 @@
   "cats": [
    "design"
   ],
+  "name_zh": "品牌设计",
+  "desc_zh": "给新品牌做标志、配色、字体和样机，先出三个方向。",
+  "github": "https://github.com/higgsfield-ai/skills/tree/main/higgsfield-brandkit",
   "cover": {
    "type": "image",
    "url": "https://assets.presslogic.com/aigc/tasks/images/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-26/8f0b2429-76ec-47da-bce2-8825ad4e7833.png",
@@ -2430,7 +1825,7 @@
  {
   "id": "street-interview",
   "name": "Funny Street Interview",
-  "cat": "fun",
+  "cat": "social",
   "kind": "Video",
   "ratio": "9:16",
   "by": "BuzzVideo",
@@ -2474,9 +1869,11 @@
   "hot": false,
   "config": "ready",
   "cats": [
-   "fun",
    "social"
   ],
+  "name_zh": "搞笑街头采访",
+  "desc_zh": "15 秒的搞笑街头采访短片，附脚本和镜头。",
+  "github": "https://github.com/mikefutia/street-interview-skill",
   "cover": {
    "type": "video",
    "url": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-26/82d3599f-f8f2-4936-a14f-97f7a48f4fc6.mp4",
@@ -2489,7 +1886,7 @@
  {
   "id": "camera-moves",
   "name": "Camera Move Presets",
-  "cat": "general",
+  "cat": "social",
   "kind": "Video",
   "ratio": "Any",
   "by": "BuzzVideo",
@@ -2533,9 +1930,11 @@
   "hot": false,
   "config": "ready",
   "cats": [
-   "general",
-   "camera"
+   "social"
   ],
+  "name_zh": "运镜预设",
+  "desc_zh": "给任意一张图加环绕、希区柯克变焦、FPV、摇臂等运镜。",
+  "github": "https://github.com/neuregex/freefield/tree/main/apps/camera-moves",
   "cover": {
    "type": "video",
    "url": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-12-16/7324985b-3ce4-4e23-b56d-74f8e14b1a84.mp4",
@@ -2595,9 +1994,11 @@
   "hot": false,
   "config": "ready",
   "cats": [
-   "ecom",
-   "ads"
+   "ecom"
   ],
+  "name_zh": "产品棚拍图",
+  "desc_zh": "多角度、干净的产品棚拍图。",
+  "github": "https://github.com/higgsfield-ai/skills/tree/main/higgsfield-product-photoshoot",
   "cover": {
    "type": "image",
    "url": "https://assets.presslogic.com/aigc/tasks/images/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-12-08/6a017be2-4fd4-416e-a49b-a038a1f4d884.jpg",
@@ -2608,7 +2009,7 @@
  {
   "id": "long-to-shorts",
   "name": "Long Video to Shorts",
-  "cat": "general",
+  "cat": "social",
   "kind": "Video",
   "ratio": "9:16",
   "by": "BuzzVideo",
@@ -2656,9 +2057,11 @@
   "hot": false,
   "config": "ready",
   "cats": [
-   "general",
    "social"
   ],
+  "name_zh": "长视频切短视频",
+  "desc_zh": "把长视频切成带字幕的竖屏短片。",
+  "github": "https://github.com/social-media-skills/video-to-shorts-skill/tree/main/skills/video-to-shorts-skill",
   "cover": {
    "type": "video",
    "url": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-11-26/5299fc0b-04e5-458c-af73-137c812e4121.mp4",

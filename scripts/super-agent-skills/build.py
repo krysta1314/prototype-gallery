@@ -7,9 +7,11 @@ import json, re, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from catalog_team import TEAM
 from catalog_market import MARKET
-from removed import KEEP, HOT, USES, cats_of
+from removed import KEEP, HOT, USES, PIN, cats_of
+from github import GITHUB
 from details import D, DESC
-from covers import COVER, POS
+from covers import COVER, POS, JIMENG
+from zh import ZH
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 assets = json.load(open(os.path.join(ROOT, "src/app/prototypes/(video-library)/material-library/assets.json")))["assets"]
@@ -45,26 +47,32 @@ dst = os.path.join(ROOT, "src/app/prototypes/(v1.12.1)/super-agent-skills/skills
 prev = {}
 if os.path.exists(dst) and "--repick" not in sys.argv:
     prev = {x["id"]: x["cover"] for x in json.load(open(dst)) if x.get("cover")}
-    for c in prev.values(): used.add(c["url"]); used_p.add(c["prompt"][:45])
+    for c in prev.values(): used.add(c["url"]); used_p.add(c.get("prompt", "")[:45])
 
 ALL = [s["id"] for s in TEAM + MARKET]
-assert KEEP <= set(ALL) and KEEP == set(D), KEEP ^ set(D)
+assert KEEP <= set(ALL) and KEEP <= set(D), KEEP - set(D)  # D 里可以留撤下技能的内容，方便恢复
 out = []
 for s in TEAM + MARKET:
-    if s["src"] != "team" and s["id"] not in KEEP: continue
+    # 12-18 Monica:同事给的技能都不放，只放市场的
+    if s["src"] == "team" or s["id"] not in KEEP: continue
     s = dict(s)
-    s["cats"] = cats_of(s["id"]); s["cat"] = s["cats"][0]
+    # 12-18 Monica:一个技能只放一个分类(主分类)
+    s["cat"] = cats_of(s["id"])[0]; s["cats"] = [s["cat"]]
     if s["id"] in USES: s["uses"], s["hot"] = USES[s["id"]], s["id"] in HOT
     if s["id"] in D: s["about"], s["inputs"], s["steps"], s["rules"], s["checks"] = D[s["id"]]
     s["desc"] = DESC.get(s["id"], s["desc"])
+    s["name_zh"], s["desc_zh"] = ZH[s["id"]]
+    if s["id"] in PIN: s["pin"] = PIN.index(s["id"]) + 1
+    if GITHUB.get(s["id"]): s["github"] = GITHUB[s["id"]]
     cid = COVER.get(s["id"]) or s.pop("cover_id", None); s.pop("cover_id", None)  # 指定封面(素材库 id),不参与自动挑选
-    if cid:
+    if s["id"] in JIMENG: s["cover"] = dict(JIMENG[s["id"]])  # 即梦来的用即梦原封面
+    elif cid:
         a = next(x for x in assets if x["id"] == cid)
         s["cover"] = {"type": a["type"], "url": a["url"], "id": a["id"], "prompt": (a.get("prompt") or "")[:120]}
     elif s["id"] in prev: s["cover"] = prev[s["id"]]
     else: s["cover"] = pick(s)
     s["cover"].pop("pos", None)
-    if s["id"] in POS: s["cover"]["pos"] = POS[s["id"]]
+    if s["id"] in POS and s["id"] not in JIMENG: s["cover"]["pos"] = POS[s["id"]]
     s["inputs"] = [{"label": l, "required": bool(r)} for l, r in s["inputs"]]
     s.pop("q", None)
     s.setdefault("rules", []); s.setdefault("checks", []); s.setdefault("uses", 0); s.setdefault("hot", False)
@@ -78,7 +86,7 @@ from concurrent.futures import ThreadPoolExecutor
 PD = os.path.join(ROOT, "public/prototypes/super-agent-skills/posters"); os.makedirs(PD, exist_ok=True)
 def poster(s):
     c = s["cover"]
-    if not c or c["type"] != "video": return
+    if not c or c["type"] != "video" or c.get("poster"): return
     f = os.path.join(PD, c["id"] + ".jpg")
     if not os.path.exists(f):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-i", c["url"], "-frames:v", "1", "-vf", "scale='min(720,iw)':-2", "-q:v", "4", f], timeout=120)

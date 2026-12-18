@@ -3,7 +3,7 @@
 /* v1.12.1 Super Agent · Skills 技能广场。
    版式照即梦「探索 › 技能」:标题 Skills + All / Team 切换 → 分类胶囊(照即梦) → 横图卡片(封面叠标题 + Use)→ 详情弹窗。
    数据 skills.json 由 scripts/super-agent-skills/build.py 生成(同事 / 即梦改编 / GitHub 三个来源),封面全部取自素材库。
-   产品画面文字一律英文;右下角「演示面板」和详情里的「来源 · 配置说明」是给评审看的，用中文。 */
+   卡片名称和介绍先用中文(Monica 2026-12-18),英文名放详情副标题;其余产品画面文字英文;右下角「演示面板」和详情里的「来源 · 配置说明」是给评审看的，用中文。 */
 
 import { useEffect, useMemo, useState } from "react";
 import { Bookmark, Check, ChevronDown, Flame, Heart, Search, Sparkles, Users, X } from "lucide-react";
@@ -14,9 +14,19 @@ import { APPLE_FONT } from "../super-agent-brand-kit/ui";
 import RAW from "./skills.json";
 
 type Src = "team" | "jimeng" | "github";
+function GithubMark() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className="shrink-0">
+      <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+    </svg>
+  );
+}
+
 type Skill = {
   id: string;
   name: string;
+  name_zh: string;
+  desc_zh: string;
   cat: string;
   cats: string[];
   kind: string;
@@ -34,6 +44,8 @@ type Skill = {
   checks: string[];
   uses: number;
   hot: boolean;
+  pin?: number;
+  github?: string;
   cover: { type: "image" | "video" | "audio"; url: string; poster?: string; pos?: string } | null;
 };
 const SKILLS = RAW as unknown as Skill[];
@@ -43,18 +55,15 @@ const SKILLS = RAW as unknown as Skill[];
 /* 分类照即梦「探索 › 技能」那一排(Monica 2026-12-16 定),顺序和它一致;一个技能可以在几类里同时出现。
    只收非常热门的、常用的和同事的。即梦的「发现」= 其余全部，这里就是全部技能。 */
 const CATS: { key: string; label: string }[] = [
+  // 12-18 按 Ryan「AI agent 产品＝电商，一切为了 sales」+ 市场调研(社媒最常用 > 产品/电商 > 付费广告 > 品牌故事)排序
   { key: "trending", label: "Trending" },
-  { key: "film", label: "Short Films" },
+  { key: "social", label: "Social Media" },
   { key: "ecom", label: "E-commerce" },
   { key: "ads", label: "Commercial Ads" },
-  { key: "general", label: "General Creation" },
+  { key: "film", label: "Short Films" },
   { key: "design", label: "Graphic Design" },
-  { key: "social", label: "Social Media" },
-  { key: "fun", label: "Entertainment" },
   { key: "anime", label: "Anime & Games" },
   { key: "master", label: "Master Styles" },
-  { key: "camera", label: "Camera Moves" },
-  { key: "discover", label: "Discover" },
 ];
 const SRC_LABEL: Record<Src, string> = { team: "同事", jimeng: "即梦改编", github: "GitHub" };
 const SRC_TONE: Record<Src, string> = { team: "bg-[#E7F6EC] text-[#0B7A2B]", jimeng: "bg-[#EEF0FF] text-[#4B54C9]", github: "bg-[#F2F2F2] text-[#250B03]" };
@@ -68,8 +77,6 @@ function hash(s: string) {
   for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return h;
 }
-const likesOf = (s: Skill) => Math.round(s.uses * (0.05 + (hash(s.id + "l") % 40) / 1000));
-const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "")}K` : String(n));
 const AV_COLORS = ["#5B6CF0", "#E36F4C", "#2E9C6A", "#C9707D", "#8A6CE0", "#D99A2B"];
 
 function Avatar({ name, size = 18 }: { name: string; size?: number }) {
@@ -124,7 +131,7 @@ function SkillCard({ s, onOpen, onUse, showSrc }: { s: Skill; onOpen: () => void
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[45%] bg-[linear-gradient(to_top,rgba(0,0,0,0.78),transparent)]" />
         {showSrc ? <span className={`absolute top-3 left-3 rounded px-1.5 py-0.5 text-[11px] font-semibold ${SRC_TONE[s.src]}`}>{SRC_LABEL[s.src]}</span> : null}
         <div className="absolute inset-x-4 bottom-3 flex items-end gap-3">
-          <div className="min-w-0 flex-1 pb-[5px]"><div className="line-clamp-2 text-[15px] leading-5 font-semibold text-white">{s.name}</div></div>
+          <div className="min-w-0 flex-1 pb-[5px]"><div className="line-clamp-2 text-[15px] leading-5 font-semibold text-white">{s.name_zh}</div></div>
           <button
             type="button"
             onClick={(e) => {
@@ -138,17 +145,27 @@ function SkillCard({ s, onOpen, onUse, showSrc }: { s: Skill; onOpen: () => void
         </div>
       </div>
       <div className="px-4 pt-3 pb-4">
-        <div className="flex h-5 items-center gap-1.5 text-[13px] text-[#6F6C6C]">
-          {s.src === "team" ? <span className="truncate">@{s.by}</span> : null}
-          {s.uses > 0 ? (
-            <span className="truncate">
-              @{s.by} · {fmt(likesOf(s))} likes · {fmt(s.uses)} uses
-            </span>
-          ) : (
-            <span className="rounded bg-[#F5F5F5] px-1.5 text-[12px] leading-5">{s.src === "team" ? "Team" : "Official"}</span>
-          )}
-        </div>
-        <p className="mt-1.5 line-clamp-2 h-10 text-[13px] leading-5 text-[#6F6C6C]">{s.desc}</p>
+        {/* 作者 · 赞 · 使用次数这一行去掉(Monica 2026-12-18):数字是即梦的，不是我们的;团队技能保留作者 */}
+        {s.src === "team" ? (
+          <div className="mb-1.5 flex h-5 items-center gap-1.5 text-[13px] text-[#6F6C6C]">
+            <span className="truncate">@{s.by}</span>
+            <span className="rounded bg-[#F5F5F5] px-1.5 text-[12px] leading-5">Team</span>
+          </div>
+        ) : null}
+        <p className="line-clamp-2 h-10 text-[13px] leading-5 text-[#6F6C6C]">{s.desc_zh}</p>
+        {/* 12-18 Monica:放对应的 GitHub Skill 链接;新窗口打开，不触发卡片详情 */}
+        {s.github ? (
+          <a
+            href={s.github}
+            target="_blank"
+            rel="noopener"
+            onClick={(e) => e.stopPropagation()}
+            className="mt-1.5 inline-flex max-w-full items-center gap-1 text-[12px] leading-[18px] text-[#6F6C6C] hover:text-[#250B03] hover:underline"
+          >
+            <GithubMark />
+            <span className="truncate">{s.github.replace(/^https:\/\/github\.com\//, "").split("/").slice(0, 2).join("/")}</span>
+          </a>
+        ) : null}
       </div>
     </div>
   );
@@ -170,7 +187,8 @@ function SkillDetail({ s, onClose, onUse, saved, onSave }: { s: Skill; onClose: 
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex items-start gap-3 px-6 pt-6">
             <div className="min-w-0 flex-1">
-              <h2 className="text-[22px] leading-[30px] font-bold">{s.name}</h2>
+              <h2 className="text-[22px] leading-[30px] font-bold">{s.name_zh}</h2>
+              <div className="mt-0.5 text-[13px] text-[#9E9E9E]">{s.name}</div>
               <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[12px]">
                 <span className="rounded bg-[#F5F5F5] px-2 py-0.5 font-medium">{s.kind}</span>
                 <span className="rounded bg-[#F5F5F5] px-2 py-0.5 font-medium">{s.ratio}</span>
@@ -252,7 +270,7 @@ function SkillDetail({ s, onClose, onUse, saved, onSave }: { s: Skill; onClose: 
             <div className="min-w-0 flex-1">
               <div className="text-[13px] font-semibold">@{s.by}</div>
               <div className="text-[12px] text-[#9E9E9E]">
-                {s.uses > 0 ? `${fmt(likesOf(s))} likes · ${fmt(s.uses)} uses` : s.src === "team" ? "Shared by your team" : "Official skill"}
+                {s.src === "team" ? "Shared by your team" : "Official skill"}
               </div>
             </div>
             <Btn kind="secondary" icon={saved ? <Heart size={15} fill="#FF5E1A" className="text-[#FF5E1A]" /> : <Heart size={15} />} onClick={onSave}>
@@ -332,15 +350,17 @@ export default function SkillsApp() {
     const kw = q.trim().toLowerCase();
     let r = SKILLS.filter((s) => (src === "all" ? true : s.src === src));
     if (scope === "team") r = r.filter((s) => s.src === "team");
-    if (kw) r = r.filter((s) => `${s.name} ${s.desc} ${s.by}`.toLowerCase().includes(kw));
+    if (kw) r = r.filter((s) => `${s.name} ${s.name_zh} ${s.desc} ${s.desc_zh} ${s.by}`.toLowerCase().includes(kw));
     else if (cat === "trending") r = scope === "team" ? r : r.filter((s) => s.hot);
     else if (cat !== "discover") r = r.filter((s) => s.cats.includes(cat));
-    return sort === "popular" ? [...r].sort((a, b) => b.uses - a.uses) : [...r].reverse();
+    const sorted = sort === "popular" ? [...r].sort((a, b) => b.uses - a.uses) : [...r].reverse();
+    /* 置顶的(pin)排最前，例如爆款视频复刻(Monica 2026-12-18) */
+    return [...sorted.filter((s) => s.pin).sort((a, b) => (a.pin ?? 0) - (b.pin ?? 0)), ...sorted.filter((s) => !s.pin)];
   }, [cat, q, scope, sort, src]);
 
   const use = (s: Skill) => {
     setOpen(null);
-    setToast(`“${s.name}” added to Super Agent`);
+    setToast(`“${s.name_zh}” added to Super Agent`);
   };
 
   return (
@@ -358,24 +378,8 @@ export default function SkillsApp() {
           <div className="sticky top-0 z-20 bg-[#F8F9FB] px-8 pt-[60px]">
             <div className="flex items-center gap-6">
               <h1 className="text-[24px] leading-8 font-bold">Skills</h1>
-              {/* 归属切换：全部 / 团队共享(竞品 Higgsfield 也是 Explore / My skills 并列) */}
+              {/* 12-18 同事技能不放了，All / Team 切换去掉 */}
               <div className="ml-auto flex shrink-0 rounded-md bg-[#EFEFF1] p-0.5">
-                {(["all", "team"] as const).map((k) => (
-                  <button
-                    key={k}
-                    type="button"
-                    onClick={() => {
-                      setScope(k);
-                      setCat("trending");
-                    }}
-                    className={`inline-flex h-8 items-center gap-1.5 rounded px-3 text-[13px] font-medium whitespace-nowrap ${scope === k ? "bg-white text-[#250B03] shadow-[0_1px_2px_rgb(0_0_0/0.08)]" : "text-[#6F6C6C]"}`}
-                  >
-                    {k === "team" ? <Users size={14} /> : null}
-                    {k === "all" ? "All skills" : "Team skills"}
-                  </button>
-                ))}
-              </div>
-              <div className="-ml-3 flex shrink-0 rounded-md bg-[#EFEFF1] p-0.5">
                 {(["popular", "new"] as const).map((k) => (
                   <button
                     key={k}
@@ -397,10 +401,10 @@ export default function SkillsApp() {
                 />
               </div>
             </div>
-            {/* 分类：照即梦一排纯文字，选中才有底色;窄屏放不下就换行 */}
+            {/* 分类：照即梦一排纯文字，选中才有底色;只排一行，放不下横向滑动;没有技能的分类不显示 */}
             <div className="flex items-center gap-2 py-4">
-              <div className="-mx-2 flex min-w-0 flex-1 flex-wrap">
-                {CATS.filter((c) => scope === "all" || c.key === "trending" || SKILLS.some((s) => s.src === "team" && s.cats.includes(c.key))).map((c) => {
+              <div className="-mx-2 flex min-w-0 flex-1 flex-nowrap overflow-x-auto [scrollbar-width:none]">
+                {CATS.filter((c) => c.key === "trending" || SKILLS.some((s) => s.cats.includes(c.key))).map((c) => {
                   const on = !q && cat === c.key;
                   return (
                     <button

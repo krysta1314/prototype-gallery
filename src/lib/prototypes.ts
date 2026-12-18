@@ -126,10 +126,19 @@ export const PROTOTYPES: Prototype[] = [
   {
     slug: "super-agent-skills",
     title: "Super Agent · Skills 技能广场",
-    desc: "照即梦「探索 › 技能」做的技能广场：分类照即梦那一排(Trending、Short Films、E-commerce 等 12 个，一个技能可在几类里出现)、All / Team 切换、卡片、详情弹窗(需要提供什么 / 怎么做 / 规则 / 检查项)。只收热门的、常用的和同事的，共 41 个：同事交的 17 个(Ruby、Tinnie、Fox、Brenda，已去掉客户品牌)，即梦使用量 5000 次以上的 13 个，营销和各分类常用的 11 个。右下角演示面板可按来源筛选。",
+    desc: "照即梦「探索 › 技能」做的技能广场：分类按 Ryan 的销售优先和市场调研排成 7 个(Trending、社媒、电商、广告、短片、平面设计、动漫游戏;一个技能只放一个分类)、卡片、详情弹窗(需要提供什么 / 怎么做 / 规则 / 检查项)。12-18 起只收即梦的热门和官方技能、营销常用技能，共 33 个，同事的技能不放;即梦来的技能直接用即梦卡片封面。前四个按 Monica 指定置顶：爆款视频复刻、科普视频制作、叙事短片导演、电影级长镜头。30 个技能卡片附 GitHub 上对应的 Skill 链接。",
     date: "2026-12-15",
     href: "/prototypes/super-agent-skills",
     version: "v1.13",
+  },
+  {
+    slug: "super-agent-skills-dev",
+    title: "Super Agent · Skills 技能广场(给开发的单文件 HTML)",
+    desc: "技能广场的开发交付版：一个 HTML 文件，数据和视频封面小图都内嵌，双击就能打开。只有 Skills 内容区(导航和顶栏沿用产品外壳),去掉了评审用的演示面板和来源说明;卡片名称和介绍先用中文，英文名在详情副标题。文件开头注释写了每个字段。由 scripts/super-agent-skills/export_html.py 生成，数据改了重跑。",
+    date: "2026-12-18",
+    href: "/prototypes/super-agent-skills/dev.html",
+    version: "v1.13",
+    legacy: true, // 静态 HTML,新标签页打开
   },
   {
     slug: "super-agent-brand-kit",
