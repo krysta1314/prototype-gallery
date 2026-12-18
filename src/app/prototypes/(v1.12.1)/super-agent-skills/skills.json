@@ -181,63 +181,6 @@
   }
  },
  {
-  "id": "fan-blade-outfit",
-  "name": "Fan-Blade Outfit Swap",
-  "cat": "social",
-  "kind": "Video",
-  "ratio": "9:16",
-  "by": "BuzzVideo",
-  "src": "jimeng",
-  "ref": "即梦官方「吊扇扇叶遮挡换装玩法」960次",
-  "desc": "Every fan-blade pass reveals a new outfit, in one take.",
-  "about": "A playful 15-second one-take: the camera looks up past a spinning ceiling fan, and each time a blade passes in front of the person, their outfit changes.",
-  "inputs": [
-   {
-    "label": "Person photo",
-    "required": true
-   },
-   {
-    "label": "Room photo",
-    "required": false
-   },
-   {
-    "label": "Six outfit references",
-    "required": false
-   }
-  ],
-  "steps": [
-   "Set the room and the camera angle under the fan",
-   "Pick six looks, from the user or a ready set",
-   "Write the one-take with a blade pass for every change",
-   "Generate the clip from the person photo",
-   "Check that the face stays the same in every look"
-  ],
-  "rules": [
-   "One continuous shot, no cuts",
-   "The person's face and body stay the same; only the clothes change",
-   "Looks are tasteful and not revealing"
-  ],
-  "checks": [
-   "Six clear changes",
-   "Each change happens behind a blade",
-   "Same face from start to end"
-  ],
-  "uses": 960,
-  "hot": false,
-  "config": "ready",
-  "cats": [
-   "social"
-  ],
-  "name_zh": "吊扇遮挡换装",
-  "desc_zh": "一张人物照，做成吊扇扇叶每扫过一次就换一套造型的一镜到底视频。",
-  "cover": {
-   "type": "video",
-   "id": "jm-fan-blade-outfit",
-   "url": "https://assets.presslogic.com/buzzvideo/users/271472545172074496/2026-12-18/392194952278368256.mp4",
-   "poster": "/prototypes/super-agent-skills/jimeng/fan-blade-outfit.jpg"
-  }
- },
- {
   "id": "3d-drama-series",
   "name": "3D Animated Drama Series",
   "cat": "anime",
@@ -1881,66 +1824,6 @@
    "prompt": "Vertical street-interview video on a sunny city sidewalk. An off-camera interviewer holds a small microphone toward a st",
    "poster": "/prototypes/super-agent-skills/posters/20604194ea.jpg",
    "pos": "50% 16%"
-  }
- },
- {
-  "id": "camera-moves",
-  "name": "Camera Move Presets",
-  "cat": "social",
-  "kind": "Video",
-  "ratio": "Any",
-  "by": "BuzzVideo",
-  "src": "github",
-  "ref": "GitHub dramaclaw camera-presets(22 种)/ freefield camera-moves",
-  "desc": "Orbit, dolly zoom, FPV or crane moves on any still image.",
-  "about": "Adds one professional camera move to a still image: push in, orbit, crane, dolly zoom, flythrough, bullet time and more. Tell it the feeling and it picks the move.",
-  "inputs": [
-   {
-    "label": "Image",
-    "required": true
-   },
-   {
-    "label": "Move or feeling you want",
-    "required": true
-   },
-   {
-    "label": "Length",
-    "required": false
-   }
-  ],
-  "steps": [
-   "Read the image: subject, depth, what's hidden and how much room the camera has",
-   "Suggest two moves that fit and say what each one feels like",
-   "Write the move as start frame, path, speed and end frame",
-   "Generate 5 seconds and check the subject's shape",
-   "If the background bends, shorten the path or slow down and try again"
-  ],
-  "rules": [
-   "One move per clip",
-   "Subject stays the same size in a dolly zoom and stays centered in an orbit",
-   "Limit an orbit to 90 degrees unless there are photos of the other sides",
-   "People and text must not warp"
-  ],
-  "checks": [
-   "The move matches its name",
-   "Speed starts and stops smoothly",
-   "No melted edges or new objects"
-  ],
-  "uses": 0,
-  "hot": false,
-  "config": "ready",
-  "cats": [
-   "social"
-  ],
-  "name_zh": "运镜预设",
-  "desc_zh": "给任意一张图加环绕、希区柯克变焦、FPV、摇臂等运镜。",
-  "github": "https://github.com/neuregex/freefield/tree/main/apps/camera-moves",
-  "cover": {
-   "type": "video",
-   "url": "https://assets.presslogic.com/aigc/tasks/videos/f12a2d26-35f1-4902-b6dc-724149abac7f/2026-12-16/7324985b-3ce4-4e23-b56d-74f8e14b1a84.mp4",
-   "id": "c7d332cb7c",
-   "prompt": "Photorealistic funny pet clip for social media, one continuous low tracking shot at dog height, the camera gliding backw",
-   "poster": "/prototypes/super-agent-skills/posters/c7d332cb7c.jpg"
   }
  },
  {

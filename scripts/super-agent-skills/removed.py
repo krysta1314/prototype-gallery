@@ -56,3 +56,10 @@ for _i in ("fan-blade-outfit", "street-interview"):
     MAIN[_i] = "social"
     if _i not in CATS["social"]: CATS["social"].append(_i)
 CATS["fun"] = []
+
+# 12-18 Monica:吊扇遮挡换装、运镜预设去掉
+for _i in ("fan-blade-outfit", "camera-moves"):
+    for _v in CATS.values():
+        if _i in _v: _v.remove(_i)
+    MAIN.pop(_i, None); HOT.pop(_i, None); USES.pop(_i, None)
+KEEP = set(USES)
