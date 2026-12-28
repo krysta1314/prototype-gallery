@@ -222,6 +222,10 @@ dims = json.load(open(DIMS_F)) if os.path.exists(DIMS_F) else {}
 for o in out:
     d = dims.get(o['url'])
     if d: o['w'], o['h'] = d
+# 不公开的素材：hidden.txt 每行一个素材 id（仓库公开，只写 id，不写链接）
+HIDE_F = os.path.join(HERE, 'hidden.txt')
+hidden = {l.split('#')[0].strip() for l in open(HIDE_F, encoding='utf-8')} - {''} if os.path.exists(HIDE_F) else set()
+out = [x for x in out if x['id'] not in hidden]
 out.sort(key=lambda x: (x['date'], x['id']), reverse=True)
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 json.dump({'generated': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'assets': out}, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
